@@ -4,26 +4,62 @@
 
 // Z-index scale for consistent layering
 $z-index-scale: (
+  'behind': -1,
   'hide': -1,
   'base': 0,
+  'content': 1,
   'docked': 10,
-  'dropdown': 1000,
-  'sticky': 1020,
-  'banner': 1030,
-  'overlay': 1040,
+  'dropdown': 1010,
+  'sticky': 100,
+  'navbar': 1000,
+  'banner': 1015,
+  'overlay': 1020,
+  'backdrop': 1020,
+  'drawer-backdrop': 1020,
+  'drawer': 1030,
+  'modal-backdrop': 1040,
   'modal': 1050,
-  'popover': 1060,
-  'skipLink': 1070,
+  'command-palette-backdrop': 1060,
+  'command-palette': 1070,
+  'popover': 1065,
   'toast': 1080,
   'tooltip': 1090,
+  'skipLink': 1100,
+  'skip-link': 1100,
+  // Compatibility values historically exported by abstracts/tokens.
+  'legacy-base': 1,
+  'legacy-dropdown': 10,
+  'legacy-sticky': 20,
+  'legacy-fixed': 30,
+  'legacy-modal-backdrop': 40,
+  'legacy-modal': 50,
+  'legacy-popover': 60,
+  'legacy-tooltip': 70,
+  'legacy-toast': 80,
+  'legacy-drawer': 90,
+  'legacy-backdrop': 100,
+  'legacy-command-palette': 110,
 );
 
 // Semantic z-index tokens
+$z-behind: map.get($z-index-scale, 'behind');
+$z-base: map.get($z-index-scale, 'base');
+$z-content: map.get($z-index-scale, 'content');
+$z-sticky: map.get($z-index-scale, 'sticky');
+$z-navbar: map.get($z-index-scale, 'navbar');
 $z-dropdown: map.get($z-index-scale, 'dropdown');
+$z-backdrop: map.get($z-index-scale, 'backdrop');
+$z-drawer-backdrop: map.get($z-index-scale, 'drawer-backdrop');
+$z-modal-backdrop: map.get($z-index-scale, 'modal-backdrop');
 $z-modal: map.get($z-index-scale, 'modal');
+$z-drawer: map.get($z-index-scale, 'drawer');
+$z-command-palette-backdrop: map.get($z-index-scale, 'command-palette-backdrop');
+$z-command-palette: map.get($z-index-scale, 'command-palette');
+$z-popover: map.get($z-index-scale, 'popover');
 $z-toast: map.get($z-index-scale, 'toast');
 $z-tooltip: map.get($z-index-scale, 'tooltip');
 $z-overlay: map.get($z-index-scale, 'overlay');
+$z-skip-link: map.get($z-index-scale, 'skip-link');
 
 // Z-index utility function
 @function z($layer) {

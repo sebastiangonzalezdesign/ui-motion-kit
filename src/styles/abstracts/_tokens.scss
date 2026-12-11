@@ -1,6 +1,8 @@
 @use 'sass:map';
 @use 'colors' as colors;
 @use '../functions/colors' as color-fn;
+@use 'z-index' as z-index;
+@use 'motion' as motion;
 
 // PRO: Design System Tokens
 // ==============================================
@@ -11,6 +13,7 @@ $themes: (
   light: (
     // Background tokens
     background-primary: map.get(colors.$gray, 50),
+    background-primary-rgb: 249 250 251,
     background-secondary: map.get(colors.$gray, 200),
     background-tertiary: map.get(colors.$gray, 300),
     background-accent: map.get(colors.$blue, 600),
@@ -38,8 +41,32 @@ $themes: (
     accent-primary: map.get(colors.$blue, 600),
     accent-primary-hover: map.get(colors.$blue, 700),
     accent-primary-light: map.get(colors.$blue, 50),
+    accent-primary-rgb: 37 99 235,
     accent-secondary: map.get(colors.$purple, 600),
     accent-secondary-hover: map.get(colors.$purple, 700),
+    accent-secondary-light: map.get(colors.$purple, 50),
+    // Surface tokens
+    surface-base: map.get(colors.$gray, 50),
+    surface-raised: map.get(colors.$gray, 50),
+    surface-overlay: rgba(0, 0, 0, 0.8),
+    surface-sheet: rgba(255, 255, 255, 0.95),
+    // Border and focus tokens
+    border-secondary: rgba(0, 0, 0, 0.05),
+    focus-ring: rgba(37, 99, 235, 0.3),
+    focus-ring-offset: 2px,
+    // Shadow tokens
+    shadow-card: (
+        0 1px 3px 0 rgba(0, 0, 0, 0.1),
+        0 1px 2px 0 rgba(0, 0, 0, 0.06),
+      ),
+    shadow-modal: (
+        0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04),
+      ),
+    shadow-dropdown: (
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -2px rgba(0, 0, 0, 0.05),
+      ),
     // Feedback contextual tokens
     feedback-success-light: map.get(colors.$green, 50),
     feedback-warning-light: map.get(colors.$yellow, 50),
@@ -50,6 +77,7 @@ $themes: (
   dark: (
     // Background tokens
     background-primary: map.get(colors.$gray, 900),
+    background-primary-rgb: 17 24 39,
     background-secondary: map.get(colors.$gray, 800),
     background-tertiary: map.get(colors.$gray, 700),
     background-accent: map.get(colors.$blue, 500),
@@ -77,8 +105,32 @@ $themes: (
     accent-primary: map.get(colors.$blue, 500),
     accent-primary-hover: map.get(colors.$blue, 400),
     accent-primary-light: map.get(colors.$blue, 900),
+    accent-primary-rgb: 59 130 246,
     accent-secondary: map.get(colors.$purple, 500),
     accent-secondary-hover: map.get(colors.$purple, 400),
+    accent-secondary-light: map.get(colors.$purple, 900),
+    // Surface tokens
+    surface-base: map.get(colors.$gray, 900),
+    surface-raised: map.get(colors.$gray, 800),
+    surface-overlay: rgba(0, 0, 0, 0.9),
+    surface-sheet: rgba(15, 23, 42, 0.95),
+    // Border and focus tokens
+    border-secondary: rgba(255, 255, 255, 0.05),
+    focus-ring: rgba(96, 165, 250, 0.4),
+    focus-ring-offset: 2px,
+    // Shadow tokens
+    shadow-card: (
+        0 1px 3px 0 rgba(0, 0, 0, 0.4),
+        0 1px 2px 0 rgba(0, 0, 0, 0.2),
+      ),
+    shadow-modal: (
+        0 20px 25px -5px rgba(0, 0, 0, 0.4),
+        0 10px 10px -5px rgba(0, 0, 0, 0.15),
+      ),
+    shadow-dropdown: (
+        0 10px 15px -3px rgba(0, 0, 0, 0.4),
+        0 4px 6px -2px rgba(0, 0, 0, 0.2),
+      ),
     // Feedback contextual tokens (dark backgrounds)
     feedback-success-light: map.get(colors.$green, 900),
     feedback-warning-light: map.get(colors.$yellow, 900),
@@ -150,6 +202,9 @@ $themes: (
   // Typography tokens
   --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-family-code: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
+  --font-family-ui: var(--font-family-base);
+  --font-family-mono: var(--font-family-code);
+  --font-mono: var(--font-family-code);
 
   --font-size-xs: 0.75rem; // 12px
   --font-size-sm: 0.875rem; // 14px
@@ -159,6 +214,7 @@ $themes: (
   --font-size-xl: 1.25rem; // 20px
   --font-size-2xl: 1.5rem; // 24px
   --font-size-3xl: 2rem; // 32px
+  --text-xs: var(--font-size-xs);
 
   // Heading sizes (larger than body text)
   --font-size-heading-sm: 1.25rem; // 20px
@@ -178,11 +234,63 @@ $themes: (
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.625;
   --line-height-loose: 2;
+  --line-height-sm: var(--line-height-snug);
+  --line-height-md: var(--line-height-normal);
+
+  // Compatibility aliases
+  --primary: var(--accent-primary);
+  --primary-rgb: var(--accent-primary-rgb);
+  --success: var(--feedback-success);
+  --success-rgb: 22 163 74;
+  --success-primary: var(--feedback-success);
+  --success-background: var(--feedback-success-light);
+  --warning-primary: var(--feedback-warning);
+  --warning-background: var(--feedback-warning-light);
+  --error: var(--feedback-error);
+  --error-rgb: 220 38 38;
+  --error-primary: var(--feedback-error);
+  --text-success: var(--feedback-success);
+  --text-warning: var(--feedback-warning);
+  --text-info: var(--feedback-info);
+  --accent-contrast: var(--background-white);
+  --background-success: var(--feedback-success-light);
+  --background-warning: var(--feedback-warning-light);
+  --background-info: var(--feedback-info-light);
+  --background-accent-subtle: var(--accent-primary-light);
+  --border-color: var(--border-primary);
+  --color-primary: var(--accent-primary);
+  --color-secondary: var(--accent-secondary);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-soft: var(--accent-primary-light);
+  --color-background-subtle: var(--background-primary);
+  --color-background-muted: var(--background-secondary);
+  --color-background-secondary: var(--background-secondary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --surface-primary: var(--surface-base);
+  --surface-secondary: var(--background-secondary);
+  --surface-tertiary: var(--background-tertiary);
+
+  // Compatibility spacing aliases
+  --space-xs: var(--spacing-xs);
+  --space-sm: var(--spacing-sm);
+  --space-lg: var(--spacing-lg);
+  --space-2: var(--spacing-2);
+  --space-4: var(--spacing-4);
+  --space-6: var(--spacing-6);
+  --space-8: var(--spacing-8);
+
+  // Compatibility shadow aliases
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: var(--shadow-dropdown);
 
   // Motion tokens
-  --transition-fast: all 0.15s ease-in-out;
-  --transition-normal: all 0.2s ease-in-out;
-  --transition-slow: all 0.3s ease-in-out;
+  --transition-fast: all #{motion.motion-duration('fast')} #{motion.motion-easing('ease-in-out')};
+  --transition-normal: all #{motion.motion-duration('transition-normal')}
+    #{motion.motion-easing('ease-in-out')};
+  --transition-slow: all #{motion.motion-duration('transition-slow')}
+    #{motion.motion-easing('ease-in-out')};
 
   // Border radius tokens
   --border-radius-none: 0;
@@ -334,9 +442,11 @@ $shadow-xl-dark:
 $shadow-2xl-dark: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 
 // Transition tokens
-$transition-fast: all 0.15s ease-in-out;
-$transition-normal: all 0.2s ease-in-out;
-$transition-slow: all 0.3s ease-in-out;
+$transition-fast: all #{motion.motion-duration('fast')} #{motion.motion-easing('ease-in-out')};
+$transition-normal: all #{motion.motion-duration('transition-normal')}
+  #{motion.motion-easing('ease-in-out')};
+$transition-slow: all #{motion.motion-duration('transition-slow')}
+  #{motion.motion-easing('ease-in-out')};
 
 // Legacy compatibility tokens
 $white: var(--background-primary);
@@ -567,16 +677,16 @@ $focus-ring-dark: rgba(96, 165, 250, 0.4); // Blue-400 with opacity
 $focus-ring-offset: 2px;
 
 // Z-index tokens
-$z-base: 1;
-$z-dropdown: 10;
-$z-sticky: 20;
-$z-fixed: 30;
-$z-modal-backdrop: 40;
-$z-modal: 50;
-$z-popover: 60;
-$z-tooltip: 70;
-$z-toast: 80;
+$z-base: z-index.z('legacy-base');
+$z-dropdown: z-index.z('legacy-dropdown');
+$z-sticky: z-index.z('legacy-sticky');
+$z-fixed: z-index.z('legacy-fixed');
+$z-modal-backdrop: z-index.z('legacy-modal-backdrop');
+$z-modal: z-index.z('legacy-modal');
+$z-popover: z-index.z('legacy-popover');
+$z-tooltip: z-index.z('legacy-tooltip');
+$z-toast: z-index.z('legacy-toast');
 
-$z-drawer: 90;
-$z-backdrop: 100;
-$z-command-palette: 110;
+$z-drawer: z-index.z('legacy-drawer');
+$z-backdrop: z-index.z('legacy-backdrop');
+$z-command-palette: z-index.z('legacy-command-palette');

@@ -2,6 +2,7 @@
 @use '../../../styles/abstracts/tokens' as *;
 @use '../../../styles/abstracts/spacing' as *;
 @use '../../../styles/helpers/components' as *;
+@use '../../../styles/abstracts/z-index' as z-index;
 
 .modal-overlay {
   position: fixed;
@@ -13,10 +14,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: z-index.z('modal-backdrop');
 }
 
 .modal-content {
+  z-index: z-index.z('modal');
   background-color: $background-primary;
   border-radius: 0.5rem;
   padding: 2rem;

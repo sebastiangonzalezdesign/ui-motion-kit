@@ -232,6 +232,7 @@ const CommandPalettePage: React.FC = () => {
 
       <CommandPalette
         isOpen={commandPalette.isOpen}
+        onOpen={commandPalette.open}
         onClose={commandPalette.close}
         commands={commands}
         placeholder="Search commands..."

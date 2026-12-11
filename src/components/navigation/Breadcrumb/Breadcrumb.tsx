@@ -3,9 +3,11 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronRightIcon, HomeIcon } from '@heroicons/react/24/outline';
 import './Breadcrumb.scss';
 
-interface BreadcrumbItem {
+export interface BreadcrumbItem {
   label: string;
-  path: string;
+  path?: string;
+  href?: string;
+  current?: boolean;
 }
 
 export interface BreadcrumbProps {
@@ -14,7 +16,7 @@ export interface BreadcrumbProps {
   preventNavigation?: boolean;
 }
 
-const Breadcrumb: React.FC<BreadcrumbProps> = ({
+export const Breadcrumb: React.FC<BreadcrumbProps> = ({
   items,
   className = '',
   preventNavigation = false,
@@ -94,14 +96,15 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
         {breadcrumbItems.map((item, index) => {
           const isLast = index === breadcrumbItems.length - 1;
           const isFirst = index === 0;
+          const destination = item.path ?? item.href;
+          const isCurrent = item.current === true || (item.path !== undefined && isLast);
 
           return (
-            <li key={item.path} className="breadcrumb__item">
-              {!isLast ? (
+            <li key={destination ?? `${item.label}-${index}`} className="breadcrumb__item">
+              {!isCurrent && destination ? (
                 <Link
-                  to={item.path}
+                  to={destination}
                   className="breadcrumb__link"
-                  aria-current={isLast ? 'page' : undefined}
                   onClick={preventNavigation ? (e) => e.preventDefault() : undefined}
                 >
                   {isFirst && <HomeIcon className="breadcrumb__home-icon" />}
@@ -113,7 +116,9 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
                 </span>
               )}
 
-              {!isLast && <ChevronRightIcon className="breadcrumb__separator" />}
+              {index < breadcrumbItems.length - 1 && (
+                <ChevronRightIcon className="breadcrumb__separator" />
+              )}
             </li>
           );
         })}

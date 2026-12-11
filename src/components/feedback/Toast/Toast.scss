@@ -1,10 +1,11 @@
 // Toast Component Styles
 @use '../../../styles/abstracts' as *;
+@use '../../../styles/abstracts/z-index' as z-index;
 
 // Toast Container positioning
 .toast-container {
   position: fixed;
-  z-index: $z-toast;
+  z-index: z-index.z('toast');
   pointer-events: none;
   display: flex;
   flex-direction: column;

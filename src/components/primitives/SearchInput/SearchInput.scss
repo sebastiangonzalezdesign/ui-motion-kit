@@ -1,4 +1,5 @@
 @use '../../../styles/abstracts/tokens' as *;
+@use '../../../styles/abstracts/z-index' as z-index;
 
 .search-input {
   position: relative;
@@ -72,7 +73,7 @@
     top: 100%;
     left: 0;
     right: 0;
-    z-index: 1000;
+    z-index: z-index.z('dropdown');
     margin-top: 4px;
     background: var(--background-primary);
     border: 1px solid var(--border-primary);

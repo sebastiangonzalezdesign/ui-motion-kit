@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { forwardRef, useId, useState } from 'react';
+import type { MouseEvent } from 'react';
 import {
   CheckIcon,
   XMarkIcon,
@@ -11,11 +12,19 @@ import {
   WifiIcon,
   SignalSlashIcon,
 } from '@heroicons/react/24/outline';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import type { HTMLMotionProps } from 'framer-motion';
 import './Toggle.scss';
 
-interface ToggleProps {
+interface ToggleProps
+  extends Omit<
+    HTMLMotionProps<'button'>,
+    'children' | 'onChange' | 'onToggle' | 'ref' | 'size'
+  > {
   initialState?: boolean;
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onChange?: (state: boolean) => void;
   onToggle?: (state: boolean) => void;
   size?: 'sm' | 'md' | 'lg';
   variant?: 'default' | 'pill' | 'square';
@@ -26,124 +35,186 @@ interface ToggleProps {
   description?: string;
 }
 
-const Toggle: React.FC<ToggleProps> = ({
-  initialState = false,
-  onToggle,
-  size = 'md',
-  variant = 'default',
-  iconType = 'check',
-  disabled = false,
-  loading = false,
-  label,
-  description,
-}) => {
-  const [isOn, setIsOn] = useState(initialState);
+const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
+  (
+    {
+      initialState = false,
+      checked,
+      defaultChecked,
+      onChange,
+      onToggle,
+      size = 'md',
+      variant = 'default',
+      iconType = 'check',
+      disabled = false,
+      loading = false,
+      label,
+      description,
+      id,
+      className = '',
+      onClick,
+      type = 'button',
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      ...props
+    },
+    ref
+  ) => {
+    const generatedId = useId();
+    const toggleId = id || `toggle-${generatedId}`;
+    const labelId = `${toggleId}-label`;
+    const descriptionId = `${toggleId}-description`;
+    const [uncontrolledChecked, setUncontrolledChecked] = useState(
+      defaultChecked ?? initialState
+    );
+    const isControlled = checked !== undefined;
+    const isOn = checked ?? uncontrolledChecked;
+    const shouldReduceMotion = useReducedMotion() ?? false;
+    const labelledBy =
+      [ariaLabelledBy, label ? labelId : undefined].filter(Boolean).join(' ') || undefined;
+    const describedBy =
+      [ariaDescribedBy, description ? descriptionId : undefined].filter(Boolean).join(' ') ||
+      undefined;
 
-  const handleToggle = () => {
-    if (disabled || loading) return;
+    const handleToggle = (event: MouseEvent<HTMLButtonElement>) => {
+      onClick?.(event);
 
-    const newState = !isOn;
-    setIsOn(newState);
-    onToggle?.(newState);
-  };
+      if (disabled || loading || event.defaultPrevented) return;
 
-  const getIcons = () => {
-    switch (iconType) {
-      case 'theme':
-        return {
-          on: <SunIcon className="toggle-icon" />,
-          off: <MoonIcon className="toggle-icon" />,
-        };
-      case 'notification':
-        return {
-          on: <BellIcon className="toggle-icon" />,
-          off: <BellSlashIcon className="toggle-icon" />,
-        };
-      case 'visibility':
-        return {
-          on: <EyeIcon className="toggle-icon" />,
-          off: <EyeSlashIcon className="toggle-icon" />,
-        };
-      case 'wifi':
-        return {
-          on: <WifiIcon className="toggle-icon" />,
-          off: <SignalSlashIcon className="toggle-icon" />,
-        };
-      default:
-        return {
-          on: <CheckIcon className="toggle-icon" />,
-          off: <XMarkIcon className="toggle-icon" />,
-        };
-    }
-  };
+      const newState = !isOn;
+      if (!isControlled) {
+        setUncontrolledChecked(newState);
+      }
 
-  const icons = getIcons();
+      onChange?.(newState);
+      onToggle?.(newState);
+    };
 
-  const toggleContent = (
-    <motion.button
-      className={`toggle toggle--${size} toggle--${variant} ${isOn ? 'toggle--on' : 'toggle--off'} ${disabled ? 'toggle--disabled' : ''} ${loading ? 'toggle--loading' : ''}`}
-      onClick={handleToggle}
-      whileTap={!disabled && !loading ? { scale: 0.95 } : {}}
-      transition={{ duration: 0.1 }}
-      disabled={disabled || loading}
-    >
-      <motion.div
-        className="toggle__track"
-        animate={{
-          backgroundColor: isOn ? 'var(--primary)' : 'var(--background-tertiary)',
-        }}
-        transition={{ duration: 0.3, ease: 'easeInOut' }}
+    const getIcons = () => {
+      switch (iconType) {
+        case 'theme':
+          return {
+            on: <SunIcon className="toggle-icon" />,
+            off: <MoonIcon className="toggle-icon" />,
+          };
+        case 'notification':
+          return {
+            on: <BellIcon className="toggle-icon" />,
+            off: <BellSlashIcon className="toggle-icon" />,
+          };
+        case 'visibility':
+          return {
+            on: <EyeIcon className="toggle-icon" />,
+            off: <EyeSlashIcon className="toggle-icon" />,
+          };
+        case 'wifi':
+          return {
+            on: <WifiIcon className="toggle-icon" />,
+            off: <SignalSlashIcon className="toggle-icon" />,
+          };
+        default:
+          return {
+            on: <CheckIcon className="toggle-icon" />,
+            off: <XMarkIcon className="toggle-icon" />,
+          };
+      }
+    };
+
+    const icons = getIcons();
+
+    const toggleContent = (
+      <motion.button
+        {...props}
+        ref={ref}
+        id={toggleId}
+        type={type}
+        role="switch"
+        aria-checked={isOn}
+        aria-labelledby={labelledBy}
+        aria-describedby={describedBy}
+        aria-busy={loading || undefined}
+        className={`toggle toggle--${size} toggle--${variant} ${isOn ? 'toggle--on' : 'toggle--off'} ${disabled ? 'toggle--disabled' : ''} ${loading ? 'toggle--loading' : ''} ${className}`}
+        onClick={handleToggle}
+        whileTap={!disabled && !loading && !shouldReduceMotion ? { scale: 0.95 } : {}}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.1 }}
+        disabled={disabled || loading}
       >
         <motion.div
-          className="toggle__thumb"
+          className="toggle__track"
           animate={{
-            x: isOn ? 'var(--thumb-translate)' : 0,
+            backgroundColor: isOn ? 'var(--primary)' : 'var(--background-tertiary)',
           }}
-          transition={{
-            type: 'spring',
-            stiffness: 400,
-            damping: 25,
-            mass: 0.8,
-          }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease: 'easeInOut' }}
         >
-          {loading ? (
-            <motion.div
-              className="toggle__spinner"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-            />
-          ) : (
-            <AnimatePresence mode="wait">
+          <motion.div
+            className="toggle__thumb"
+            animate={{
+              x: isOn ? 'var(--thumb-translate)' : 0,
+            }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : {
+                    type: 'spring',
+                    stiffness: 400,
+                    damping: 25,
+                    mass: 0.8,
+                  }
+            }
+          >
+            {loading ? (
               <motion.div
-                key={isOn ? 'on' : 'off'}
-                initial={{ scale: 0, rotate: -90 }}
-                animate={{ scale: 1, rotate: 0 }}
-                exit={{ scale: 0, rotate: 90 }}
-                transition={{ duration: 0.2, ease: 'easeInOut' }}
-                className="toggle__icon-container"
-              >
-                {isOn ? icons.on : icons.off}
-              </motion.div>
-            </AnimatePresence>
-          )}
+                className="toggle__spinner"
+                animate={{ rotate: shouldReduceMotion ? 0 : 360 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 1,
+                  repeat: shouldReduceMotion ? 0 : Infinity,
+                  ease: 'linear',
+                }}
+              />
+            ) : (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={isOn ? 'on' : 'off'}
+                  initial={shouldReduceMotion ? false : { scale: 0, rotate: -90 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  exit={shouldReduceMotion ? undefined : { scale: 0, rotate: 90 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: 'easeInOut' }}
+                  className="toggle__icon-container"
+                >
+                  {isOn ? icons.on : icons.off}
+                </motion.div>
+              </AnimatePresence>
+            )}
+          </motion.div>
         </motion.div>
-      </motion.div>
-    </motion.button>
-  );
-
-  if (label || description) {
-    return (
-      <div className="toggle-group">
-        <div className="toggle-group__content">
-          {label && <label className="toggle-group__label">{label}</label>}
-          {description && <span className="toggle-group__description">{description}</span>}
-        </div>
-        {toggleContent}
-      </div>
+      </motion.button>
     );
-  }
 
-  return toggleContent;
-};
+    if (label || description) {
+      return (
+        <div className="toggle-group">
+          <div className="toggle-group__content">
+            {label && (
+              <label className="toggle-group__label" id={labelId} htmlFor={toggleId}>
+                {label}
+              </label>
+            )}
+            {description && (
+              <span className="toggle-group__description" id={descriptionId}>
+                {description}
+              </span>
+            )}
+          </div>
+          {toggleContent}
+        </div>
+      );
+    }
+
+    return toggleContent;
+  }
+);
+
+Toggle.displayName = 'Toggle';
 
 export default Toggle;

@@ -2,6 +2,7 @@
 @use '../../../styles/abstracts/tokens' as *;
 @use '../../../styles/abstracts/motion' as *;
 @use '../../../styles/abstracts/breakpoints' as *;
+@use '../../../styles/abstracts/z-index' as z-index;
 
 .navbar {
   display: flex;
@@ -11,7 +12,7 @@
   background-color: $background-primary;
   border-bottom: 1px solid #e5e7eb;
   position: relative; // For absolute positioning of mobile menu
-  z-index: 1000; // High z-index for navbar
+  z-index: z-index.z('navbar'); // High z-index for navbar
 
   // Responsive padding
   @include respond('sm') {

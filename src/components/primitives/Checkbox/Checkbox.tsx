@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import type { InputHTMLAttributes } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckIcon } from '@heroicons/react/24/outline';
@@ -25,53 +25,76 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       className = '',
       disabled = false,
       checked,
+      defaultChecked,
       onChange,
       id,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       ...props
     },
-    ref
+    forwardedRef
   ) => {
     const hasError = !!error;
-    const inputId = id || `checkbox-${Math.random().toString(36).substr(2, 9)}`;
+    const generatedId = useId();
+    const inputId = id || `checkbox-${generatedId}`;
+    const labelId = `${inputId}-label`;
+    const descriptionId = `${inputId}-description`;
+    const errorId = `${inputId}-error`;
+    const inputRef = useRef<HTMLInputElement>(null);
+    const [uncontrolledChecked, setUncontrolledChecked] = useState(defaultChecked ?? false);
+    const isChecked = checked ?? uncontrolledChecked;
+    const describedBy =
+      [ariaDescribedBy, description ? descriptionId : undefined, error ? errorId : undefined]
+        .filter(Boolean)
+        .join(' ') || undefined;
 
-    const handleWrapperClick = (e: React.MouseEvent) => {
-      // Allow clicks on wrapper and checkbox box, but not on input (let native behavior handle input)
-      const target = e.target as HTMLElement;
-      const isInput = target.tagName === 'INPUT' || target.closest('input');
+    useImperativeHandle(forwardedRef, () => inputRef.current as HTMLInputElement);
 
-      if (!isInput && !disabled && onChange) {
-        e.preventDefault();
-        const syntheticEvent = {
-          target: { checked: !checked },
-          currentTarget: { checked: !checked }
-        } as React.ChangeEvent<HTMLInputElement>;
-        onChange(syntheticEvent);
+    useEffect(() => {
+      if (inputRef.current) {
+        inputRef.current.indeterminate = indeterminate;
       }
+    }, [indeterminate]);
+
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+      if (checked === undefined) {
+        setUncontrolledChecked(event.target.checked);
+      }
+
+      onChange?.(event);
     };
 
     return (
       <div
         className={`checkbox-group checkbox-group--${variant} checkbox-group--${size} ${className} ${hasError ? 'checkbox-group--error' : ''} ${disabled ? 'checkbox-group--disabled' : ''}`}
       >
-        <div className="checkbox__wrapper" onClick={handleWrapperClick}>
+        <label className="checkbox__wrapper" htmlFor={inputId}>
           <input
-            ref={ref}
+            ref={inputRef}
             type="checkbox"
             className="checkbox__input"
             id={inputId}
             disabled={disabled}
             checked={checked}
-            onChange={onChange}
+            defaultChecked={defaultChecked}
+            onChange={handleChange}
+            aria-checked={indeterminate ? 'mixed' : undefined}
+            aria-labelledby={
+              [ariaLabelledBy, label ? labelId : undefined].filter(Boolean).join(' ') || undefined
+            }
+            aria-describedby={describedBy}
+            aria-invalid={ariaInvalid ?? (error ? true : undefined)}
             {...props}
           />
 
           <motion.div
-            className={`checkbox__box ${(checked ?? false) || indeterminate ? 'checkbox__box--checked' : ''}`}
+            className={`checkbox__box ${isChecked || indeterminate ? 'checkbox__box--checked' : ''}`}
             whileTap={!disabled ? { scale: 0.95 } : {}}
             transition={{ duration: 0.1 }}
           >
             <AnimatePresence>
-              {((checked ?? false) || indeterminate) && (
+              {(isChecked || indeterminate) && (
                 <motion.div
                   className="checkbox__icon"
                   initial={{ opacity: 0, scale: 0.5 }}
@@ -92,19 +115,25 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           {(label || description) && (
             <div className="checkbox__content">
               {label && (
-                <label className="checkbox__label" htmlFor={inputId}>
+                <span className="checkbox__label" id={labelId}>
                   {label}
-                </label>
+                </span>
               )}
-              {description && <span className="checkbox__description">{description}</span>}
+              {description && (
+                <span className="checkbox__description" id={descriptionId}>
+                  {description}
+                </span>
+              )}
             </div>
           )}
-        </div>
+        </label>
 
         <AnimatePresence>
           {error && (
             <motion.div
               className="checkbox__error"
+              id={errorId}
+              role="alert"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}

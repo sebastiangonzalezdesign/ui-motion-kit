@@ -1,8 +1,9 @@
 @use '../../../styles/abstracts' as *;
+@use '../../../styles/abstracts/z-index' as z-index;
 
 .drawer {
   position: fixed;
-  z-index: $z-drawer;
+  z-index: z-index.z('drawer');
   background: $color-surface;
   border: 1px solid $color-border;
   box-shadow: $shadow-xl;
@@ -18,7 +19,7 @@
     right: 0;
     bottom: 0;
     background: $color-backdrop;
-    z-index: $z-backdrop;
+    z-index: z-index.z('drawer-backdrop');
   }
 
   // Direction-specific positioning

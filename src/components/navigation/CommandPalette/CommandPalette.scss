@@ -2,6 +2,7 @@
 @use '../../../styles/abstracts/tokens' as *;
 @use '../../../styles/abstracts/breakpoints' as *;
 @use '../../../styles/abstracts/motion' as *;
+@use '../../../styles/abstracts/z-index' as z-index;
 
 .command-palette-backdrop {
   position: fixed;
@@ -11,7 +12,7 @@
   bottom: 0;
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(4px);
-  z-index: 1000;
+  z-index: z-index.z('command-palette-backdrop');
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -23,6 +24,7 @@
 }
 
 .command-palette {
+  z-index: z-index.z('command-palette');
   background: $background-primary;
   border: 1px solid $color-border;
   border-radius: 12px;
@@ -331,5 +333,19 @@
     background: rgba(255, 255, 255, 0.05);
     border-color: rgba(255, 255, 255, 0.1);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .command-palette-backdrop,
+  .command-palette,
+  .command-item,
+  .command-item__arrow,
+  .close-button {
+    transition: none;
+  }
+
+  .command-item:active {
+    transform: none;
   }
 }

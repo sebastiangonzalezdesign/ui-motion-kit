@@ -14,4 +14,4 @@ export type { DrawerProps } from './Drawer';
 
 // Breadcrumb Component
 export { Breadcrumb } from './Breadcrumb';
-export type { BreadcrumbProps } from './Breadcrumb';
+export type { BreadcrumbItem, BreadcrumbProps } from './Breadcrumb';

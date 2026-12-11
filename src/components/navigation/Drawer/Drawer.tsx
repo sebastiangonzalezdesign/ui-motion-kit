@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import type { PanInfo } from 'framer-motion';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import './Drawer.scss';
@@ -24,6 +24,9 @@ export interface DrawerProps {
   enableGestures?: boolean;
   preventBodyScroll?: boolean;
   style?: React.CSSProperties;
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
 }
 
 const sizeMap: Record<DrawerSize, string> = {
@@ -32,6 +35,34 @@ const sizeMap: Record<DrawerSize, string> = {
   lg: '640px',
   xl: '768px',
   full: '100%',
+};
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+  '[contenteditable="true"]',
+].join(',');
+
+let scrollLockCount = 0;
+let overflowBeforeScrollLock = '';
+
+const acquireBodyScrollLock = () => {
+  if (scrollLockCount === 0) {
+    overflowBeforeScrollLock = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+
+  scrollLockCount += 1;
+  return () => {
+    scrollLockCount = Math.max(0, scrollLockCount - 1);
+    if (scrollLockCount === 0) {
+      document.body.style.overflow = overflowBeforeScrollLock;
+    }
+  };
 };
 
 export const Drawer: React.FC<DrawerProps> = ({
@@ -50,45 +81,91 @@ export const Drawer: React.FC<DrawerProps> = ({
   enableGestures = true,
   preventBodyScroll = true,
   style,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
 }) => {
   const drawerRef = useRef<HTMLDivElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+  const generatedId = useId();
+  const titleId = `${generatedId}-title`;
+  const shouldReduceMotion = useReducedMotion() ?? false;
+  const labelledBy =
+    ariaLabelledBy || (title ? titleId : undefined);
+  const accessibleLabel = labelledBy ? undefined : (ariaLabel ?? 'Drawer');
+  const onCloseRef = useRef(onClose);
 
-  // Handle escape key
   useEffect(() => {
-    if (!isOpen || !closeOnEscape) return;
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
+  useEffect(() => {
+    if (!isOpen || !preventBodyScroll) return;
+
+    return acquireBodyScrollLock();
+  }, [isOpen, preventBodyScroll]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    previouslyFocusedRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const drawer = drawerRef.current;
+    const initialTarget =
+      drawer?.querySelector<HTMLElement>('[autofocus]') ||
+      drawer?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR) ||
+      drawer;
+    initialTarget?.focus();
+
+    return () => {
+      previouslyFocusedRef.current?.focus();
+      previouslyFocusedRef.current = null;
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const drawer = drawerRef.current;
+      if (!drawer) return;
+
+      if (event.key === 'Escape' && closeOnEscape) {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusableElements = Array.from(
+        drawer.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      ).filter((element) => !element.hasAttribute('hidden'));
+
+      if (focusableElements.length === 0) {
+        event.preventDefault();
+        drawer.focus();
+        return;
+      }
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      const activeElement = document.activeElement;
+
+      if (event.shiftKey) {
+        if (activeElement === firstElement || !drawer.contains(activeElement)) {
+          event.preventDefault();
+          lastElement.focus();
+        }
+      } else if (activeElement === lastElement || !drawer.contains(activeElement)) {
+        event.preventDefault();
+        firstElement.focus();
       }
     };
 
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
-  }, [isOpen, closeOnEscape, onClose]);
-
-  // Prevent body scroll when drawer is open
-  useEffect(() => {
-    if (!preventBodyScroll) return;
-
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isOpen, preventBodyScroll]);
-
-  // Focus management
-  useEffect(() => {
-    if (isOpen && drawerRef.current) {
-      // Focus the drawer container for keyboard navigation
-      drawerRef.current.focus();
-    }
-  }, [isOpen]);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [closeOnEscape, isOpen]);
 
   const getDrawerVariants = () => {
     const sizeValue = sizeMap[size];
@@ -133,11 +210,13 @@ export const Drawer: React.FC<DrawerProps> = ({
     exit: { opacity: 0 },
   };
 
-  const transition = {
-    type: 'spring' as const,
-    damping: 30,
-    stiffness: 300,
-  };
+  const transition = shouldReduceMotion
+    ? { duration: 0 }
+    : {
+        type: 'spring' as const,
+        damping: 30,
+        stiffness: 300,
+      };
 
   const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     if (!enableGestures) return;
@@ -217,7 +296,11 @@ export const Drawer: React.FC<DrawerProps> = ({
         animate="visible"
         exit="exit"
         transition={transition}
-        onClick={closeOnBackdropClick ? onClose : undefined}
+        onClick={(event) => {
+          if (closeOnBackdropClick && event.target === event.currentTarget) {
+            onCloseRef.current();
+          }
+        }}
       >
         <motion.div
           ref={drawerRef}
@@ -239,13 +322,21 @@ export const Drawer: React.FC<DrawerProps> = ({
           }}
           dragElastic={0.1}
           onDragEnd={handleDragEnd}
-          onClick={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-label={accessibleLabel}
+          aria-labelledby={labelledBy}
+          aria-describedby={ariaDescribedBy}
           tabIndex={-1}
         >
           {/* Header */}
           {(title || showCloseButton) && (
             <div className="drawer__header">
-              {title && <h2 className="drawer__title">{title}</h2>}
+              {title && (
+                <h2 className="drawer__title" id={titleId}>
+                  {title}
+                </h2>
+              )}
               {showCloseButton && (
                 <button
                   className="drawer__close-button"

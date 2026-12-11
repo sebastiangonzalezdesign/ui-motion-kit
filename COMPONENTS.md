@@ -153,7 +153,7 @@ const tabs = [
 Accessible modal dialog with backdrop, focus trap, and portal mounting.
 
 ```jsx
-import { Modal } from './components/Modal/Modal';
+import { Modal } from './components/feedback';
 
 // Basic usage
 <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>

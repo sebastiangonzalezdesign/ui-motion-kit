@@ -1,4 +1,4 @@
-import { useState, forwardRef } from 'react';
+import { forwardRef, useId, useState } from 'react';
 import type { SelectHTMLAttributes } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
@@ -35,16 +35,44 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
       placeholder = 'Select an option...',
       className = '',
       disabled = false,
+      id,
+      value,
+      defaultValue,
+      onChange,
+      onFocus,
+      onBlur,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
       ...props
     },
     ref
   ) => {
+    const generatedId = useId();
+    const selectId = id || `select-${generatedId}`;
+    const labelId = `${selectId}-label`;
+    const messageId = `${selectId}-message`;
     const [isFocused, setIsFocused] = useState(false);
-    const [hasValue, setHasValue] = useState(!!props.value || !!props.defaultValue);
+    const [uncontrolledHasValue, setUncontrolledHasValue] = useState(
+      defaultValue !== undefined && String(defaultValue).length > 0
+    );
+    const isControlled = value !== undefined;
+    const hasValue = isControlled
+      ? String(value).length > 0
+      : uncontrolledHasValue;
+    const labelledBy =
+      [ariaLabelledBy, label ? labelId : undefined].filter(Boolean).join(' ') || undefined;
+    const describedBy =
+      [ariaDescribedBy, error || success || hint ? messageId : undefined]
+        .filter(Boolean)
+        .join(' ') || undefined;
 
-    const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-      setHasValue(e.target.value.length > 0);
-      props.onChange?.(e);
+    const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+      if (!isControlled) {
+        setUncontrolledHasValue(event.target.value.length > 0);
+      }
+
+      onChange?.(event);
     };
 
     const hasError = !!error;
@@ -59,7 +87,11 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
         className={`select-group select-group--${variant} select-group--${size} select-group--${labelVariant} ${className}`}
       >
         {shouldShowFixedLabel && (
-          <label className="select__label select__label--fixed" htmlFor={props.id}>
+          <label
+            className="select__label select__label--fixed"
+            id={labelId}
+            htmlFor={selectId}
+          >
             {label}
           </label>
         )}
@@ -70,7 +102,8 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
           {shouldShowFloatingLabel && (
             <label
               className={`select__label select__label--floating ${isFocused || hasValue ? 'select__label--focused' : ''} ${hasError ? 'select__label--error' : ''}`}
-              htmlFor={props.id}
+              id={labelId}
+              htmlFor={selectId}
             >
               {label}
             </label>
@@ -78,11 +111,25 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
 
           <select
             ref={ref}
+            id={selectId}
             className="select"
             disabled={disabled}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
+            value={value}
+            defaultValue={
+              isControlled ? undefined : (defaultValue ?? (placeholder ? '' : undefined))
+            }
+            onFocus={(event) => {
+              setIsFocused(true);
+              onFocus?.(event);
+            }}
+            onBlur={(event) => {
+              setIsFocused(false);
+              onBlur?.(event);
+            }}
             onChange={handleSelectChange}
+            aria-labelledby={labelledBy}
+            aria-describedby={describedBy}
+            aria-invalid={ariaInvalid ?? (error ? true : undefined)}
             {...props}
           >
             {placeholder && !hasValue && (
@@ -106,12 +153,17 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
           {(error || success || hint) && (
             <motion.div
               className="select__message"
+              id={messageId}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
             >
-              {error && <span className="select__error">{error}</span>}
+              {error && (
+                <span className="select__error" role="alert">
+                  {error}
+                </span>
+              )}
               {success && !error && <span className="select__success">{success}</span>}
               {hint && !error && !success && <span className="select__hint">{hint}</span>}
             </motion.div>

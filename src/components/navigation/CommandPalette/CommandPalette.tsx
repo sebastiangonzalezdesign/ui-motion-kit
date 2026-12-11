@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   MagnifyingGlassIcon,
   XMarkIcon,
@@ -22,15 +22,20 @@ export interface Command {
   action: () => void;
   keywords?: string[];
   shortcut?: string;
+  disabled?: boolean;
 }
 
 export interface CommandPaletteProps {
-  isOpen: boolean;
+  isOpen?: boolean;
+  defaultOpen?: boolean;
+  onOpen?: () => void;
   onClose: () => void;
-  commands: Command[];
+  commands?: Command[];
   placeholder?: string;
   maxResults?: number;
   className?: string;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
 }
 
 const defaultCommands: Command[] = [
@@ -104,130 +109,156 @@ function fuzzySearch(query: string, text: string): number {
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
   isOpen,
+  defaultOpen = false,
+  onOpen,
   onClose,
   commands = defaultCommands,
   placeholder = 'Type a command or search...',
   maxResults = 10,
   className = '',
+  'aria-label': ariaLabel = 'Command palette',
+  'aria-describedby': ariaDescribedBy,
 }) => {
+  const generatedId = useId();
+  const inputId = `${generatedId}-search`;
+  const listboxId = `${generatedId}-results`;
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [query, setQuery] = useState('');
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [filteredCommands, setFilteredCommands] = useState<Command[]>([]);
+  const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const shouldReduceMotion = useReducedMotion() ?? false;
+  const isControlled = isOpen !== undefined;
+  const open = isOpen ?? uncontrolledOpen;
+  const onCloseRef = useRef(onClose);
+  const onOpenRef = useRef(onOpen);
 
-  // Filter and sort commands based on query
   useEffect(() => {
-    if (!query.trim()) {
-      setFilteredCommands(commands.slice(0, maxResults));
-    } else {
-      const results = commands
-        .map((command) => {
-          const titleScore = fuzzySearch(query, command.title);
-          const descScore = command.description ? fuzzySearch(query, command.description) : 0;
-          const keywordScore = command.keywords
-            ? Math.max(...command.keywords.map((k) => fuzzySearch(query, k)))
-            : 0;
+    onCloseRef.current = onClose;
+    onOpenRef.current = onOpen;
+  }, [onClose, onOpen]);
 
-          const score = Math.max(titleScore, descScore, keywordScore);
+  const filteredCommands = useMemo(() => {
+    if (!query.trim()) return commands.slice(0, maxResults);
 
-          return { command, score };
-        })
-        .filter(({ score }) => score > 0.1)
-        .sort((a, b) => b.score - a.score)
-        .slice(0, maxResults)
-        .map(({ command }) => command);
+    return commands
+      .map((command) => {
+        const titleScore = fuzzySearch(query, command.title);
+        const descScore = command.description ? fuzzySearch(query, command.description) : 0;
+        const keywordScore = command.keywords
+          ? Math.max(...command.keywords.map((k) => fuzzySearch(query, k)))
+          : 0;
 
-      setFilteredCommands(results);
-    }
+        const score = Math.max(titleScore, descScore, keywordScore);
+
+        return { command, score };
+      })
+      .filter(({ score }) => score > 0.1)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, maxResults)
+      .map(({ command }) => command);
   }, [query, commands, maxResults]);
 
-  // Reset state when opening/closing
-  useEffect(() => {
-    if (isOpen) {
-      setQuery('');
-      setSelectedIndex(0);
-      // Focus input after a brief delay to ensure portal is mounted
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 100);
+  const requestOpen = () => {
+    if (!isControlled) {
+      setUncontrolledOpen(true);
     }
-  }, [isOpen]);
+    onOpenRef.current?.();
+  };
 
-  // Reset selected index when filtered commands change
+  const requestClose = () => {
+    if (!isControlled) {
+      setUncontrolledOpen(false);
+    }
+    onCloseRef.current();
+  };
+
   useEffect(() => {
-    setSelectedIndex(0);
+    if (!open) return;
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setQuery('');
+    inputRef.current?.focus();
+
+    return () => {
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    setSelectedIndex(filteredCommands.findIndex((command) => !command.disabled));
   }, [filteredCommands]);
 
-  // Handle keyboard navigation
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (!isOpen) return;
+  const selectCommand = (index: number) => {
+    const command = filteredCommands[index];
+    if (!command || command.disabled) return;
+
+    command.action();
+    requestClose();
+  };
+
+  const moveSelection = (direction: 1 | -1) => {
+    if (filteredCommands.length === 0) return;
+
+    let nextIndex = selectedIndex;
+    for (let attempts = 0; attempts < filteredCommands.length; attempts += 1) {
+      nextIndex = (nextIndex + direction + filteredCommands.length) % filteredCommands.length;
+      if (!filteredCommands[nextIndex].disabled) {
+        setSelectedIndex(nextIndex);
+        return;
+      }
+    }
+  };
+
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'p')) {
+        e.preventDefault();
+        if (!open) requestOpen();
+        return;
+      }
+
+      if (!open) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        requestClose();
+        return;
+      }
+
+      if (e.target !== inputRef.current) return;
 
       switch (e.key) {
         case 'ArrowDown':
           e.preventDefault();
-          setSelectedIndex((prev) => (prev < filteredCommands.length - 1 ? prev + 1 : 0));
+          moveSelection(1);
           break;
-
         case 'ArrowUp':
           e.preventDefault();
-          setSelectedIndex((prev) => (prev > 0 ? prev - 1 : filteredCommands.length - 1));
+          moveSelection(-1);
           break;
-
         case 'Enter':
           e.preventDefault();
-          if (filteredCommands[selectedIndex]) {
-            filteredCommands[selectedIndex].action();
-            onClose();
-          }
+          selectCommand(selectedIndex);
           break;
-
-        case 'Escape':
-          e.preventDefault();
-          onClose();
-          break;
-      }
-    },
-    [isOpen, filteredCommands, selectedIndex, onClose]
-  );
-
-  // Global keyboard shortcuts
-  useEffect(() => {
-    const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      // Open command palette with Cmd+K or Cmd+P
-      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'p')) {
-        e.preventDefault();
-        if (!isOpen) {
-          setQuery('');
-          setSelectedIndex(0);
-        }
       }
     };
 
     document.addEventListener('keydown', handleGlobalKeyDown);
     return () => document.removeEventListener('keydown', handleGlobalKeyDown);
-  }, [isOpen]);
+  });
 
-  // Add keyboard event listener when open
   useEffect(() => {
-    if (isOpen) {
-      document.addEventListener('keydown', handleKeyDown);
-      return () => document.removeEventListener('keydown', handleKeyDown);
-    }
-  }, [isOpen, handleKeyDown]);
-
-  // Scroll selected item into view
-  useEffect(() => {
-    if (listRef.current) {
-      const selectedElement = listRef.current.children[selectedIndex] as HTMLElement;
-      if (selectedElement) {
-        selectedElement.scrollIntoView({ block: 'nearest' });
-      }
-    }
+    const selectedElement = listRef.current?.querySelector<HTMLElement>(
+      `[data-command-index="${selectedIndex}"]`
+    );
+    selectedElement?.scrollIntoView?.({ block: 'nearest' });
   }, [selectedIndex]);
 
-  if (!isOpen) return null;
+  if (!open) return null;
 
   const backdropVariants = {
     hidden: { opacity: 0 },
@@ -245,8 +276,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       scale: 1,
       y: 0,
       transition: {
-        type: 'spring' as const,
-        duration: 0.3,
+        type: shouldReduceMotion ? ('tween' as const) : ('spring' as const),
+        duration: shouldReduceMotion ? 0 : 0.3,
         bounce: 0.2,
       },
     },
@@ -254,9 +285,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       opacity: 0,
       scale: 0.95,
       y: -20,
-      transition: {
-        duration: 0.2,
-      },
+      transition: { duration: shouldReduceMotion ? 0 : 0.2 },
     },
   };
 
@@ -281,12 +310,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         initial="hidden"
         animate="visible"
         exit="hidden"
-        onClick={onClose}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) requestClose();
+        }}
       >
         <motion.div
           className="command-palette"
+          role="dialog"
+          aria-modal="true"
+          aria-label={ariaLabel}
+          aria-describedby={ariaDescribedBy}
           variants={modalVariants}
-          onClick={(e) => e.stopPropagation()}
+          transition={shouldReduceMotion ? { duration: 0 } : undefined}
         >
           {/* Header with search input */}
           <div className="command-palette__header">
@@ -294,6 +329,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               <MagnifyingGlassIcon className="search-icon" />
               <input
                 ref={inputRef}
+                id={inputId}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -303,8 +339,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck="false"
+                role="combobox"
+                aria-label={placeholder}
+                aria-expanded="true"
+                aria-controls={listboxId}
+                aria-autocomplete="list"
+                aria-activedescendant={
+                  filteredCommands[selectedIndex]
+                    ? `${generatedId}-option-${selectedIndex}`
+                    : undefined
+                }
               />
-              <button onClick={onClose} className="close-button" aria-label="Close command palette">
+              <button
+                onClick={requestClose}
+                className="close-button"
+                aria-label="Close command palette"
+              >
                 <XMarkIcon />
               </button>
             </div>
@@ -313,21 +363,35 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           {/* Results */}
           <div className="command-palette__content">
             {filteredCommands.length > 0 ? (
-              <div ref={listRef} className="command-list">
+              <div
+                ref={listRef}
+                className="command-list"
+                id={listboxId}
+                role="listbox"
+                aria-label="Command results"
+              >
                 {Object.entries(groupedCommands).map(([category, commands]) => (
                   <div key={category} className="command-group">
                     <div className="command-group__header">{category}</div>
                     {commands.map(({ command, index }) => (
                       <button
                         key={command.id}
+                        id={`${generatedId}-option-${index}`}
+                        role="option"
+                        aria-selected={selectedIndex === index}
+                        aria-disabled={command.disabled || undefined}
+                        disabled={command.disabled}
+                        tabIndex={-1}
+                        data-command-index={index}
                         className={`command-item ${
                           selectedIndex === index ? 'command-item--selected' : ''
                         }`}
                         onClick={() => {
-                          command.action();
-                          onClose();
+                          selectCommand(index);
                         }}
-                        onMouseEnter={() => setSelectedIndex(index)}
+                        onMouseEnter={() => {
+                          if (!command.disabled) setSelectedIndex(index);
+                        }}
                       >
                         <div className="command-item__content">
                           <div className="command-item__main">

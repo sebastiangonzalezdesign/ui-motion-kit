@@ -5,39 +5,39 @@
 
 // Base animation classes
 .animate-fade-in {
-  animation: fadeIn duration('normal') easing('ease-out');
+  animation: fadeIn motion-duration('normal') motion-easing('ease-out');
 }
 
 .animate-fade-out {
-  animation: fadeOut duration('normal') easing('ease-out');
+  animation: fadeOut motion-duration('normal') motion-easing('ease-out');
 }
 
 .animate-slide-in-up {
-  animation: slideInUp duration('normal') easing('spring');
+  animation: slideInUp motion-duration('normal') motion-easing('spring');
 }
 
 .animate-slide-in-down {
-  animation: slideInDown duration('normal') easing('spring');
+  animation: slideInDown motion-duration('normal') motion-easing('spring');
 }
 
 .animate-slide-in-left {
-  animation: slideInLeft duration('normal') easing('spring');
+  animation: slideInLeft motion-duration('normal') motion-easing('spring');
 }
 
 .animate-slide-in-right {
-  animation: slideInRight duration('normal') easing('spring');
+  animation: slideInRight motion-duration('normal') motion-easing('spring');
 }
 
 .animate-scale-in {
-  animation: scaleIn duration('fast') easing('bounce');
+  animation: scaleIn motion-duration('fast') motion-easing('bounce');
 }
 
 .animate-bounce {
-  animation: bounce duration('slow') easing('bounce');
+  animation: bounce motion-duration('slow') motion-easing('bounce');
 }
 
 .animate-pulse {
-  animation: pulse 2s easing('ease-in-out') infinite;
+  animation: pulse 2s motion-easing('ease-in-out') infinite;
 }
 
 .animate-spin {
@@ -50,56 +50,56 @@
 }
 
 .transition-all {
-  transition: all duration('normal') easing('ease-out') !important;
+  transition: all motion-duration('normal') motion-easing('ease-out') !important;
 }
 
 .transition-colors {
   transition:
-    color duration('fast') easing('ease-out'),
-    background-color duration('fast') easing('ease-out'),
-    border-color duration('fast') easing('ease-out') !important;
+    color motion-duration('fast') motion-easing('ease-out'),
+    background-color motion-duration('fast') motion-easing('ease-out'),
+    border-color motion-duration('fast') motion-easing('ease-out') !important;
 }
 
 .transition-opacity {
-  transition: opacity duration('normal') easing('ease-out') !important;
+  transition: opacity motion-duration('normal') motion-easing('ease-out') !important;
 }
 
 .transition-transform {
-  transition: transform duration('normal') easing('spring') !important;
+  transition: transform motion-duration('normal') motion-easing('spring') !important;
 }
 
 // Duration utilities
 .duration-instant {
-  transition-duration: duration('instant') !important;
+  transition-duration: motion-duration('instant') !important;
 }
 .duration-fast {
-  transition-duration: duration('fast') !important;
+  transition-duration: motion-duration('fast') !important;
 }
 .duration-normal {
-  transition-duration: duration('normal') !important;
+  transition-duration: motion-duration('normal') !important;
 }
 .duration-slow {
-  transition-duration: duration('slow') !important;
+  transition-duration: motion-duration('slow') !important;
 }
 
 // Easing utilities
 .ease-linear {
-  transition-timing-function: easing('linear') !important;
+  transition-timing-function: motion-easing('linear') !important;
 }
 .ease-in {
-  transition-timing-function: easing('ease-in') !important;
+  transition-timing-function: motion-easing('ease-in') !important;
 }
 .ease-out {
-  transition-timing-function: easing('ease-out') !important;
+  transition-timing-function: motion-easing('ease-out') !important;
 }
 .ease-in-out {
-  transition-timing-function: easing('ease-in-out') !important;
+  transition-timing-function: motion-easing('ease-in-out') !important;
 }
 .ease-spring {
-  transition-timing-function: easing('spring') !important;
+  transition-timing-function: motion-easing('spring') !important;
 }
 .ease-bounce {
-  transition-timing-function: easing('bounce') !important;
+  transition-timing-function: motion-easing('bounce') !important;
 }
 
 // Transform utilities

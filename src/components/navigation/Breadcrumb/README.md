@@ -31,20 +31,35 @@ function Page() {
   );
 }
 
-// Custom configuration
-<Breadcrumb separator=">" showHome={false} maxItems={3} />;
+// Custom items
+<Breadcrumb
+  items={[
+    { label: 'Home', path: '/' },
+    { label: 'Components', path: '/components' },
+    { label: 'Breadcrumb', current: true },
+  ]}
+/>;
 ```
 
 ## Props
 
 ```typescript
 interface BreadcrumbProps {
+  items?: BreadcrumbItem[];
   className?: string;
-  separator?: React.ReactNode; // Default: "/"
-  maxItems?: number; // Maximum breadcrumb items to display
-  showHome?: boolean; // Show home icon (default: true)
+  preventNavigation?: boolean;
+}
+
+interface BreadcrumbItem {
+  label: string;
+  path?: string;
+  href?: string;
+  current?: boolean;
 }
 ```
+
+`path` takes precedence when both `path` and `href` are provided. `current` renders an item
+as the current page; otherwise, the final item is treated as current.
 
 ## Category Mapping
 
@@ -106,18 +121,10 @@ The component uses semantic CSS classes that integrate with the design system:
 // → Home / Components / Navigation / Sidebar
 ```
 
-### Custom Separator
+### Custom Items
 
 ```tsx
-<Breadcrumb separator="›" />
-// → Home › Components › Navigation › Sidebar
-```
-
-### Limited Items
-
-```tsx
-<Breadcrumb maxItems={2} />
-// → ... / Navigation / Sidebar
+<Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Sidebar', current: true }]} />
 ```
 
 ## Technical Details

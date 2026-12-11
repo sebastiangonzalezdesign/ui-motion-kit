@@ -1,9 +1,10 @@
 @use '../../../styles/abstracts' as *;
+@use '../../../styles/abstracts/z-index' as z-index;
 
 // Navbar Component Styles
 .navbar {
   position: relative;
-  z-index: 100 !important;
+  z-index: z-index.z('navbar');
   width: 100%;
   background: var(--surface-primary);
   transition: all 0.3s ease;
@@ -157,7 +158,7 @@
       opacity: 0;
       visibility: hidden;
       transition: all 0.3s ease;
-      z-index: 1000;
+      z-index: z-index.z('dropdown');
 
       &.open {
         max-height: 500px;
@@ -368,7 +369,7 @@
   padding: 0.5rem 0;
   margin-top: 0.5rem;
   list-style: none;
-  z-index: 1000;
+  z-index: z-index.z('dropdown');
   outline: none;
 }
 
@@ -624,7 +625,7 @@
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s ease;
-  z-index: 1000;
+  z-index: z-index.z('dropdown');
 
   &.open {
     max-height: 500px;

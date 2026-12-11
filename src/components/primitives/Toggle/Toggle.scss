@@ -206,4 +206,22 @@
       font-size: 0.75rem;
     }
   }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .toggle__track,
+  .toggle__thumb,
+  .toggle__icon-container {
+    transition: none;
+  }
+
+  .toggle:hover:not(.toggle--disabled):not(.toggle--loading) {
+    transform: none;
+  }
+
+  .toggle__spinner {
+    animation: none;
+  }
 }

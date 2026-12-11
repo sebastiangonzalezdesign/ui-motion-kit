@@ -3,97 +3,146 @@ import { describe, it, expect, vi } from 'vitest';
 import Checkbox from '../components/primitives/Checkbox/Checkbox';
 
 describe('Checkbox', () => {
-  it('renders with label', () => {
+  it('renders a native checkbox with its label', () => {
     render(<Checkbox label="Test Checkbox" />);
-    expect(screen.getByText('Test Checkbox')).toBeInTheDocument();
+
+    expect(screen.getByRole('checkbox', { name: 'Test Checkbox' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox')).not.toBeChecked();
   });
 
-  it('renders with description', () => {
-    render(<Checkbox label="Test Checkbox" description="Test description" />);
-    expect(screen.getByText('Test description')).toBeInTheDocument();
-  });
+  it('associates the label and description with the input', () => {
+    render(<Checkbox id="terms" label="Accept terms" description="Required for registration" />);
 
-  it('handles click on wrapper', () => {
-    const handleChange = vi.fn();
-    render(<Checkbox label="Test Checkbox" onChange={handleChange} />);
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' });
 
-    const wrapper = screen.getByText('Test Checkbox').closest('.checkbox__wrapper');
-    fireEvent.click(wrapper!);
-
-    expect(handleChange).toHaveBeenCalledTimes(1);
-    expect(handleChange).toHaveBeenCalledWith(
-      expect.objectContaining({
-        target: expect.objectContaining({ checked: true }),
-      })
+    expect(checkbox).toHaveAttribute('id', 'terms');
+    expect(checkbox).toHaveAccessibleDescription('Required for registration');
+    expect(screen.getByText('Required for registration')).toHaveAttribute(
+      'id',
+      'terms-description'
     );
   });
 
-  it('handles click on checkbox box', () => {
-    const handleChange = vi.fn();
-    render(<Checkbox label="Test Checkbox" onChange={handleChange} />);
-
-    const checkboxBox = screen
-      .getByText('Test Checkbox')
-      .closest('.checkbox__wrapper')
-      ?.querySelector('.checkbox__box');
-    fireEvent.click(checkboxBox!);
-
-    expect(handleChange).toHaveBeenCalledTimes(1);
-    expect(handleChange).toHaveBeenCalledWith(
-      expect.objectContaining({
-        target: expect.objectContaining({ checked: true }),
-      })
-    );
-  });
-
-  it('toggles checked state correctly', () => {
+  it('preserves controlled checked state until the parent updates it', () => {
     const handleChange = vi.fn();
     const { rerender } = render(
-      <Checkbox label="Test Checkbox" checked={false} onChange={handleChange} />
+      <Checkbox label="Controlled" checked={false} onChange={handleChange} />
     );
 
-    const wrapper = screen.getByText('Test Checkbox').closest('.checkbox__wrapper');
-    fireEvent.click(wrapper!);
+    const checkbox = screen.getByRole('checkbox', { name: 'Controlled' });
+    fireEvent.click(checkbox);
 
-    expect(handleChange).toHaveBeenCalledWith(
-      expect.objectContaining({
-        target: expect.objectContaining({ checked: true }),
-      })
-    );
+    expect(handleChange).toHaveBeenCalledTimes(1);
+    expect(checkbox).not.toBeChecked();
 
-    rerender(<Checkbox label="Test Checkbox" checked={true} onChange={handleChange} />);
-    fireEvent.click(wrapper!);
+    rerender(<Checkbox label="Controlled" checked onChange={handleChange} />);
 
-    expect(handleChange).toHaveBeenCalledWith(
-      expect.objectContaining({
-        target: expect.objectContaining({ checked: false }),
-      })
-    );
+    expect(checkbox).toBeChecked();
   });
 
-  it('does not trigger onChange when disabled', () => {
+  it('updates its native and visual state when used uncontrolled', () => {
+    const { container } = render(<Checkbox label="Uncontrolled" defaultChecked />);
+    const checkbox = screen.getByRole('checkbox', { name: 'Uncontrolled' });
+
+    expect(checkbox).toBeChecked();
+    expect(container.querySelector('.checkbox__box')).toHaveClass('checkbox__box--checked');
+
+    fireEvent.click(checkbox);
+
+    expect(checkbox).not.toBeChecked();
+    expect(container.querySelector('.checkbox__box')).not.toHaveClass('checkbox__box--checked');
+  });
+
+  it('passes a real input change event to onChange', () => {
+    const receivedEvent = vi.fn();
+    let eventCurrentTarget: EventTarget | null = null;
+    render(
+      <Checkbox
+        label="Terms"
+        onChange={(event) => {
+          eventCurrentTarget = event.currentTarget;
+          receivedEvent(event);
+        }}
+      />
+    );
+    const checkbox = screen.getByRole('checkbox', { name: 'Terms' });
+
+    fireEvent.click(screen.getByText('Terms'));
+
+    expect(receivedEvent).toHaveBeenCalledTimes(1);
+    const event = receivedEvent.mock.calls[0][0];
+    expect(event.target).toBe(checkbox);
+    expect(eventCurrentTarget).toBe(checkbox);
+    expect(event.target.checked).toBe(true);
+    expect(event.nativeEvent).toBeInstanceOf(MouseEvent);
+  });
+
+  it('does not change or call onChange when disabled', () => {
     const handleChange = vi.fn();
-    render(<Checkbox label="Test Checkbox" disabled onChange={handleChange} />);
+    render(<Checkbox label="Disabled" disabled onChange={handleChange} />);
+    const checkbox = screen.getByRole('checkbox', { name: 'Disabled' });
 
-    const wrapper = screen.getByText('Test Checkbox').closest('.checkbox__wrapper');
-    fireEvent.click(wrapper!);
+    fireEvent.click(screen.getByText('Disabled'));
 
+    expect(checkbox).toBeDisabled();
+    expect(checkbox).not.toBeChecked();
     expect(handleChange).not.toHaveBeenCalled();
   });
 
-  it('shows error message', () => {
-    render(<Checkbox label="Test Checkbox" error="This field is required" />);
-    expect(screen.getByText('This field is required')).toBeInTheDocument();
+  it('supports native keyboard focus and Space activation', () => {
+    const handleChange = vi.fn();
+    render(<Checkbox label="Keyboard" onChange={handleChange} />);
+    const checkbox = screen.getByRole('checkbox', { name: 'Keyboard' });
+
+    checkbox.focus();
+    expect(checkbox).toHaveFocus();
+
+    fireEvent.keyDown(checkbox, { key: ' ', code: 'Space' });
+    fireEvent.keyUp(checkbox, { key: ' ', code: 'Space' });
+    fireEvent.click(checkbox);
+
+    expect(checkbox).toBeChecked();
+    expect(handleChange).toHaveBeenCalledTimes(1);
   });
 
-  it('applies correct CSS classes', () => {
+  it('reflects and associates its indeterminate state', () => {
+    const { rerender } = render(<Checkbox label="Select all" indeterminate />);
+    const checkbox = screen.getByRole<HTMLInputElement>('checkbox', { name: 'Select all' });
+
+    expect(checkbox.indeterminate).toBe(true);
+    expect(checkbox).toHaveAttribute('aria-checked', 'mixed');
+
+    rerender(<Checkbox label="Select all" indeterminate={false} />);
+
+    expect(checkbox.indeterminate).toBe(false);
+    expect(checkbox).not.toHaveAttribute('aria-checked');
+  });
+
+  it('exposes error state and preserves size, variant, and custom classes', () => {
     const { container } = render(
-      <Checkbox label="Test Checkbox" variant="solid" size="lg" className="custom-class" />
+      <Checkbox
+        id="required"
+        label="Required"
+        error="This field is required"
+        variant="solid"
+        size="lg"
+        className="custom-class"
+      />
     );
+
+    expect(screen.getByRole('checkbox', { name: 'Required' })).toHaveAttribute(
+      'aria-invalid',
+      'true'
+    );
+    expect(screen.getByRole('checkbox', { name: 'Required' })).toHaveAccessibleDescription(
+      'This field is required'
+    );
+    expect(screen.getByRole('alert')).toHaveAttribute('id', 'required-error');
 
     const checkboxGroup = container.querySelector('.checkbox-group');
     expect(checkboxGroup).toHaveClass('checkbox-group--solid');
     expect(checkboxGroup).toHaveClass('checkbox-group--lg');
+    expect(checkboxGroup).toHaveClass('checkbox-group--error');
     expect(checkboxGroup).toHaveClass('custom-class');
   });
 });

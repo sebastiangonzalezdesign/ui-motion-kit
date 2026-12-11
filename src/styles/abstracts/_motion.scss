@@ -6,7 +6,9 @@
 $motion-durations: (
   'instant': 0ms,
   'fast': 150ms,
+  'transition-normal': 200ms,
   'normal': 300ms,
+  'transition-slow': 300ms,
   'slow': 500ms,
   'slower': 700ms,
   'slowest': 1000ms,

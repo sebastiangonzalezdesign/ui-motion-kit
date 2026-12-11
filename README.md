@@ -147,7 +147,7 @@ Components are located in `src/components/` and can be copied directly into your
 ```jsx
 // Copy components from src/components/primitives/
 import { Button } from './components/primitives/Button/Button';
-import { SmartButton } from './components/primitives/SmartButton/SmartButton';
+import { SmartButton } from './components/primitives';
 import { Card } from './components/primitives/Card/Card';
 
 // Use in your React application
