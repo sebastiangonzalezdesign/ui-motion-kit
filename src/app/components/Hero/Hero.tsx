@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import './Hero.scss';
 
 interface HeroProps {
@@ -37,6 +37,7 @@ const Hero: React.FC<HeroProps> = ({
 }) => {
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const shouldReduceMotion = useReducedMotion() ?? false;
 
   return (
     <section
@@ -47,13 +48,17 @@ const Hero: React.FC<HeroProps> = ({
         <div className="hero__illustrations" aria-hidden>
           <motion.div
             className="hero__floating-preview hero__floating-preview--1"
-            animate={{
-              y: [0, -20, 0],
-              rotate: [0, 5, 0],
-            }}
+            animate={
+              shouldReduceMotion
+                ? { y: 0, rotate: 0 }
+                : {
+                    y: [0, -20, 0],
+                    rotate: [0, 5, 0],
+                  }
+            }
             transition={{
-              duration: 6,
-              repeat: Infinity,
+              duration: shouldReduceMotion ? 0 : 6,
+              repeat: shouldReduceMotion ? 0 : Infinity,
               ease: 'easeInOut',
             }}
           >
@@ -72,15 +77,19 @@ const Hero: React.FC<HeroProps> = ({
 
           <motion.div
             className="hero__floating-preview hero__floating-preview--2"
-            animate={{
-              y: [0, 15, 0],
-              rotate: [0, -3, 0],
-            }}
+            animate={
+              shouldReduceMotion
+                ? { y: 0, rotate: 0 }
+                : {
+                    y: [0, 15, 0],
+                    rotate: [0, -3, 0],
+                  }
+            }
             transition={{
-              duration: 8,
-              repeat: Infinity,
+              duration: shouldReduceMotion ? 0 : 8,
+              repeat: shouldReduceMotion ? 0 : Infinity,
               ease: 'easeInOut',
-              delay: 1,
+              delay: shouldReduceMotion ? 0 : 1,
             }}
           >
             <div className="preview-modal">
@@ -97,31 +106,39 @@ const Hero: React.FC<HeroProps> = ({
         </div>
       )}
 
-      <motion.div className="hero__container" style={{ y }}>
+      <motion.div className="hero__container" style={{ y: shouldReduceMotion ? 0 : y }}>
         <div className="hero__content">
           <div className="hero__text">
             <motion.h1
               className="hero__headline"
-              initial={{ opacity: 0, y: 30 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
             >
               {headline}
             </motion.h1>
             <motion.p
               className="hero__description"
-              initial={{ opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.8,
+                ease: 'easeOut',
+                delay: shouldReduceMotion ? 0 : 0.2,
+              }}
             >
               {description}
             </motion.p>
             {actions && (
               <motion.div
                 className="hero__actions"
-                initial={{ opacity: 0, y: 20 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: 'easeOut', delay: 0.4 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.8,
+                  ease: 'easeOut',
+                  delay: shouldReduceMotion ? 0 : 0.4,
+                }}
               >
                 {actions}
               </motion.div>
@@ -130,9 +147,13 @@ const Hero: React.FC<HeroProps> = ({
           {image && (
             <motion.div
               className="hero__image"
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, ease: 'easeOut', delay: 0.3 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.8,
+                ease: 'easeOut',
+                delay: shouldReduceMotion ? 0 : 0.3,
+              }}
             >
               <img src={image} alt={imageAlt} />
             </motion.div>

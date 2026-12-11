@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import './Spinner.scss';
 
 interface SpinnerProps {
@@ -6,11 +6,19 @@ interface SpinnerProps {
 }
 
 const Spinner: React.FC<SpinnerProps> = ({ size = 'md' }) => {
+  const shouldReduceMotion = useReducedMotion() ?? false;
+
   return (
     <motion.div
       className={`spinner spinner-${size}`}
-      animate={{ rotate: 360 }}
-      transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+      role="status"
+      aria-label="Loading"
+      animate={{ rotate: shouldReduceMotion ? 0 : 360 }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 1,
+        repeat: shouldReduceMotion ? 0 : Infinity,
+        ease: 'linear',
+      }}
     >
       <div className="spinner-circle" />
     </motion.div>

@@ -21,16 +21,15 @@ vi.mock('framer-motion', () => {
           if (existingComponent) return existingComponent;
 
           const MotionComponent = React.forwardRef<HTMLElement, MotionProps>(
-            ({ children, transition, drag, onDragEnd, ...props }, ref) => {
+            (
+              { children, transition, drag, onDragEnd, initial, animate, exit, variants, ...props },
+              ref
+            ) => {
               const domProps = { ...props };
               [
                 'dragConstraints',
                 'dragElastic',
-                'animate',
-                'exit',
-                'initial',
                 'layout',
-                'variants',
                 'whileFocus',
                 'whileHover',
                 'whileInView',
@@ -46,7 +45,22 @@ vi.mock('framer-motion', () => {
                   ref,
                   'data-drag': drag || undefined,
                   'data-drag-end': onDragEnd ? 'configured' : undefined,
+                  'data-initial':
+                    initial === false
+                      ? 'false'
+                      : typeof initial === 'string'
+                        ? initial
+                        : undefined,
+                  'data-animate': animate
+                    ? JSON.stringify(
+                        typeof animate === 'string'
+                          ? animate
+                          : animate
+                      )
+                    : undefined,
+                  'data-exit': typeof exit === 'string' ? exit : undefined,
                   'data-transition': transition ? JSON.stringify(transition) : undefined,
+                  'data-variants': variants ? JSON.stringify(variants) : undefined,
                   onDragEnd: onDragEnd
                     ? (event: React.DragEvent<HTMLElement>) =>
                         onDragEnd(event, (
@@ -72,6 +86,9 @@ vi.mock('framer-motion', () => {
     ),
     AnimatePresence: ({ children }: { children?: React.ReactNode }) =>
       React.createElement('div', null, children),
+    easeInOut: 'easeInOut',
+    useScroll: () => ({ scrollYProgress: 0 }),
+    useTransform: () => 0,
     useReducedMotion,
   };
 });

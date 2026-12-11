@@ -1,6 +1,6 @@
 import { useState, forwardRef, useEffect } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   EyeIcon,
   EyeSlashIcon,
@@ -52,6 +52,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const [showPassword, setShowPassword] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
     const [hasValue, setHasValue] = useState(!!props.value || !!props.defaultValue);
+    const shouldReduceMotion = useReducedMotion() ?? false;
 
     // Update hasValue when props.value changes (for controlled components)
     useEffect(() => {
@@ -157,8 +158,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             <div className="input__icon-wrapper input__icon-wrapper--right">
               <motion.div
                 className="input__spinner"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                role="status"
+                aria-label="Loading"
+                animate={{ rotate: shouldReduceMotion ? 0 : 360 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 1,
+                  repeat: shouldReduceMotion ? 0 : Infinity,
+                  ease: 'linear',
+                }}
               />
             </div>
           )}

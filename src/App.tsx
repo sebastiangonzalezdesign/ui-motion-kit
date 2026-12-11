@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { pageVariants, pageTransition } from './utils/motion';
+import { useRouteMotion } from './utils/motion';
 import { ExperienceProvider, type ExperienceSystemConfig } from './utils/experience-context';
 import { Navbar, Footer } from './app/components';
 import { ScrollToTop } from './components/layout';
@@ -29,8 +29,9 @@ import {
   BreadcrumbPage,
 } from './app/pages';
 
-function AnimatedRoutes() {
+export function AnimatedRoutes() {
   const location = useLocation();
+  const routeMotion = useRouteMotion();
 
   return (
     <AnimatePresence mode="wait">
@@ -39,11 +40,11 @@ function AnimatedRoutes() {
           path="/"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <Home />
             </motion.div>
@@ -53,11 +54,11 @@ function AnimatedRoutes() {
           path="/docs/design-tokens"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <DesignTokens />
             </motion.div>
@@ -67,11 +68,11 @@ function AnimatedRoutes() {
           path="/docs/components"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <Components />
             </motion.div>
@@ -81,11 +82,11 @@ function AnimatedRoutes() {
           path="/docs"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <Documentation />
             </motion.div>
@@ -95,11 +96,11 @@ function AnimatedRoutes() {
           path="/docs/changelog"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <Changelog />
             </motion.div>
@@ -110,11 +111,11 @@ function AnimatedRoutes() {
           path="/examples/buttons"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <Buttons />
             </motion.div>
@@ -124,11 +125,11 @@ function AnimatedRoutes() {
           path="/examples/experience-demo"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <ExperienceDemo />
             </motion.div>
@@ -138,11 +139,11 @@ function AnimatedRoutes() {
           path="/examples/confirmation-flow"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <ConfirmationFlow />
             </motion.div>
@@ -152,11 +153,11 @@ function AnimatedRoutes() {
           path="/examples/cards"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <Cards />
             </motion.div>
@@ -166,11 +167,11 @@ function AnimatedRoutes() {
           path="/examples/modals"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <Modals />
             </motion.div>
@@ -180,11 +181,11 @@ function AnimatedRoutes() {
           path="/examples/tabs"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <TabsPage />
             </motion.div>
@@ -194,11 +195,11 @@ function AnimatedRoutes() {
           path="/examples/toast"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <ToastPage />
             </motion.div>
@@ -208,11 +209,11 @@ function AnimatedRoutes() {
           path="/examples/command-palette"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <CommandPalettePage />
             </motion.div>
@@ -222,11 +223,11 @@ function AnimatedRoutes() {
           path="/examples/drawer"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <DrawerPage />
             </motion.div>
@@ -236,11 +237,11 @@ function AnimatedRoutes() {
           path="/examples/inputs"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <InputsPage />
             </motion.div>
@@ -250,11 +251,11 @@ function AnimatedRoutes() {
           path="/examples/toggles"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <TogglesPage />
             </motion.div>
@@ -264,11 +265,11 @@ function AnimatedRoutes() {
           path="/examples/navbar"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <NavbarPage />
             </motion.div>
@@ -278,11 +279,11 @@ function AnimatedRoutes() {
           path="/examples/sidebar"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <SidebarPage />
             </motion.div>
@@ -292,11 +293,11 @@ function AnimatedRoutes() {
           path="/examples/loaders"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <LoadersPage />
             </motion.div>
@@ -306,11 +307,11 @@ function AnimatedRoutes() {
           path="/examples/micro-interactions"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <MicroInteractionsPage />
             </motion.div>
@@ -320,11 +321,11 @@ function AnimatedRoutes() {
           path="/examples/page-transitions"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <PageTransitionsPage />
             </motion.div>
@@ -334,11 +335,11 @@ function AnimatedRoutes() {
           path="/examples/breadcrumb"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <BreadcrumbPage />
             </motion.div>
@@ -349,11 +350,11 @@ function AnimatedRoutes() {
           path="/buttons"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <Buttons />
             </motion.div>
@@ -363,11 +364,11 @@ function AnimatedRoutes() {
           path="/cards"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <Cards />
             </motion.div>
@@ -377,11 +378,11 @@ function AnimatedRoutes() {
           path="/modals"
           element={
             <motion.div
-              initial="initial"
+              initial={routeMotion.initial}
               animate="in"
               exit="out"
-              variants={pageVariants}
-              transition={pageTransition}
+              variants={routeMotion.variants}
+              transition={routeMotion.transition}
             >
               <Modals />
             </motion.div>

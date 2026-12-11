@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import './ProgressIndicator.scss';
 
 interface ProgressIndicatorProps {
@@ -23,6 +23,14 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
   className = '',
 }) => {
   const clampedValue = Math.max(0, Math.min(100, value));
+  const shouldReduceMotion = useReducedMotion() ?? false;
+  const progressProps = {
+    role: 'progressbar' as const,
+    'aria-valuemin': 0,
+    'aria-valuemax': 100,
+    'aria-valuenow': clampedValue,
+    'aria-label': label || 'Progress',
+  };
 
   const getRadius = () => {
     switch (size) {
@@ -54,6 +62,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
   const renderLinearProgress = () => (
     <div
       className={`progress-indicator progress-indicator--linear progress-indicator--${size} ${className}`}
+      {...progressProps}
     >
       {(showLabel || label) && (
         <div className="progress-indicator__label">
@@ -66,7 +75,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
           initial={{ width: 0 }}
           animate={{ width: `${clampedValue}%` }}
           transition={{
-            duration: animated ? 0.5 : 0,
+            duration: animated && !shouldReduceMotion ? 0.5 : 0,
             ease: 'easeOut',
           }}
         />
@@ -84,6 +93,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
     return (
       <div
         className={`progress-indicator progress-indicator--circular progress-indicator--${size} ${className}`}
+        {...progressProps}
       >
         <div className="progress-indicator__circular-wrapper">
           <svg
@@ -121,7 +131,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
                   : circumference - (clampedValue / 100) * circumference,
               }}
               transition={{
-                duration: animated ? 0.5 : 0,
+                duration: animated && !shouldReduceMotion ? 0.5 : 0,
                 ease: 'easeOut',
               }}
             />
@@ -143,6 +153,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
     return (
       <div
         className={`progress-indicator progress-indicator--stepped progress-indicator--${size} ${className}`}
+        {...progressProps}
       >
         {(showLabel || label) && (
           <div className="progress-indicator__label">
@@ -160,8 +171,8 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
                 opacity: index < completedSteps ? 1 : 0.5,
               }}
               transition={{
-                duration: animated ? 0.3 : 0,
-                delay: animated ? index * 0.1 : 0,
+                duration: animated && !shouldReduceMotion ? 0.3 : 0,
+                delay: animated && !shouldReduceMotion ? index * 0.1 : 0,
                 ease: 'easeOut',
               }}
             />

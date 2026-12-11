@@ -1,5 +1,5 @@
 import type { Variants } from 'framer-motion';
-import { easeInOut } from 'framer-motion';
+import { easeInOut, useReducedMotion } from 'framer-motion';
 
 // Page transition variants
 export const pageVariants: Variants = {
@@ -21,6 +21,37 @@ export const pageTransition = {
   type: 'tween' as const,
   ease: easeInOut,
   duration: 0.5,
+};
+
+export const reducedPageVariants: Variants = {
+  initial: {
+    opacity: 1,
+    x: 0,
+  },
+  in: {
+    opacity: 1,
+    x: 0,
+  },
+  out: {
+    opacity: 1,
+    x: 0,
+  },
+};
+
+export const reducedPageTransition = {
+  type: 'tween' as const,
+  ease: easeInOut,
+  duration: 0,
+};
+
+export const useRouteMotion = () => {
+  const shouldReduceMotion = useReducedMotion() ?? false;
+
+  return {
+    initial: shouldReduceMotion ? (false as const) : ('initial' as const),
+    variants: shouldReduceMotion ? reducedPageVariants : pageVariants,
+    transition: shouldReduceMotion ? reducedPageTransition : pageTransition,
+  };
 };
 
 // Fade transition
