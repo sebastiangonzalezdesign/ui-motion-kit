@@ -62,12 +62,13 @@ describe('decorative reduced motion', () => {
     );
 
     expect(
-      screen.getByRole('heading', { name: 'Motion as a First-Class Design Token' })
+      screen.getByRole('heading', { name: 'Motion as a system, not an afterthought' })
     ).toBeVisible();
     expect(
       screen.getByRole('heading', { name: 'Motion Tokens in Action' })
     ).toBeVisible();
-    expect(screen.getByText('Open Source & Community Driven')).toBeVisible();
+    expect(screen.getByText('Explore the source')).toBeVisible();
+    expect(screen.queryByText(/Experience System|Q4 2025|Q1 2026|Join Pro Waitlist/i)).not.toBeInTheDocument();
 
     expect(container.querySelector('.motion-philosophy')).toHaveAttribute(
       'data-initial',

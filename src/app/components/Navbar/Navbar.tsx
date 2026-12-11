@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
-import { Button } from '../../../components/primitives';
 import './Navbar.scss';
 
 const Navbar = () => {
@@ -96,12 +95,6 @@ const Navbar = () => {
 
       {viewport === 'mobile' && (
         <div className="buttons-wrapper">
-          <Button
-            size="sm"
-            onClick={() => window.open('https://sebastiangonzalez.design/motion-ui-kit', '_blank')}
-          >
-            Upgrade to Pro
-          </Button>
           <ThemeToggle />
           <button
             className="menu-toggle mobile-only"
@@ -180,16 +173,6 @@ const Navbar = () => {
         {/* Desktop-only actions (Docs, GitHub, Upgrade) */}
         {viewport === 'desktop' && (
           <ul className="navbar-nav actions">
-            <li>
-              <Button
-                size="sm"
-                onClick={() =>
-                  window.open('https://sebastiangonzalez.design/motion-ui-kit', '_blank')
-                }
-              >
-                Join Pro Waitlist
-              </Button>
-            </li>
             <ThemeToggle />
           </ul>
         )}
@@ -200,14 +183,6 @@ const Navbar = () => {
         {/* Shared buttons wrapper for mobile & tablet: Upgrade, Theme, Menu */}
         {viewport !== 'desktop' && (
           <div className="buttons-wrapper">
-            <Button
-              size="sm"
-              onClick={() =>
-                window.open('https://sebastiangonzalez.design/motion-ui-kit', '_blank')
-              }
-            >
-              Upgrade to Pro
-            </Button>
             <ThemeToggle />
             <button
               className="menu-toggle"

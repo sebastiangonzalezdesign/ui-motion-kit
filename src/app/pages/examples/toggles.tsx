@@ -24,7 +24,7 @@ const Toggles = () => {
       <Breadcrumb />
       <Hero
         headline="Toggle Components"
-        description="Switch toggles with smooth state transitions and morphing animations using Hero Icons."
+        description="Native buttons with switch semantics, controlled and uncontrolled state, and reduced-motion-aware feedback."
         backgroundColor="brand-soft"
         borderRadius="md"
         size="md"
@@ -35,16 +35,20 @@ const Toggles = () => {
         title="Basic Toggle"
         preview={
           <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', flexWrap: 'wrap' }}>
-            <Toggle initialState={toggleStates.basic} onToggle={handleToggle('basic')} />
             <Toggle
-              initialState={toggleStates.basic}
+              checked={toggleStates.basic}
+              onChange={handleToggle('basic')}
+              aria-label="Enable the basic feature"
+            />
+            <Toggle
+              checked={toggleStates.basic}
               onToggle={handleToggle('basic')}
               label="Enable feature"
               description="Turn this on to enable the feature"
             />
           </div>
         }
-        code={`import { Toggle } from '../../../components/primitives';
+        code={`import { Toggle } from './src/components/primitives';
 
 function BasicToggleExample() {
   const [isEnabled, setIsEnabled] = useState(false);
@@ -52,14 +56,15 @@ function BasicToggleExample() {
   return (
     <div style={{ display: 'flex', gap: '2rem' }}>
       {/* Simple toggle */}
-      <Toggle 
-        initialState={isEnabled}
-        onToggle={setIsEnabled}
+      <Toggle
+        checked={isEnabled}
+        onChange={setIsEnabled}
+        aria-label="Enable the basic feature"
       />
       
       {/* Toggle with label */}
       <Toggle 
-        initialState={isEnabled}
+        checked={isEnabled}
         onToggle={setIsEnabled}
         label="Enable feature"
         description="Turn this on to enable the feature"
@@ -76,28 +81,28 @@ function BasicToggleExample() {
             style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: '500px' }}
           >
             <Toggle
-              initialState={toggleStates.theme}
+              checked={toggleStates.theme}
               onToggle={handleToggle('theme')}
               iconType="theme"
               label="Dark Mode"
               description="Switch between light and dark themes"
             />
             <Toggle
-              initialState={toggleStates.notification}
+              checked={toggleStates.notification}
               onToggle={handleToggle('notification')}
               iconType="notification"
               label="Push Notifications"
               description="Receive notifications for important updates"
             />
             <Toggle
-              initialState={toggleStates.visibility}
+              checked={toggleStates.visibility}
               onToggle={handleToggle('visibility')}
               iconType="visibility"
               label="Show Password"
               description="Toggle password visibility"
             />
             <Toggle
-              initialState={toggleStates.wifi}
+              checked={toggleStates.wifi}
               onToggle={handleToggle('wifi')}
               iconType="wifi"
               label="WiFi Connection"
@@ -105,7 +110,7 @@ function BasicToggleExample() {
             />
           </div>
         }
-        code={`import { Toggle } from '../../../components/primitives';
+        code={`import { Toggle } from './src/components/primitives';
 
 function IconToggleExample() {
   const [settings, setSettings] = useState({
@@ -118,7 +123,7 @@ function IconToggleExample() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <Toggle 
-        initialState={settings.darkMode}
+        checked={settings.darkMode}
         onToggle={(state) => setSettings(prev => ({ ...prev, darkMode: state }))}
         iconType="theme"
         label="Dark Mode"
@@ -126,7 +131,7 @@ function IconToggleExample() {
       />
       
       <Toggle 
-        initialState={settings.notifications}
+        checked={settings.notifications}
         onToggle={(state) => setSettings(prev => ({ ...prev, notifications: state }))}
         iconType="notification"
         label="Push Notifications"
@@ -134,7 +139,7 @@ function IconToggleExample() {
       />
       
       <Toggle 
-        initialState={settings.showPassword}
+        checked={settings.showPassword}
         onToggle={(state) => setSettings(prev => ({ ...prev, showPassword: state }))}
         iconType="visibility"
         label="Show Password"
@@ -142,7 +147,7 @@ function IconToggleExample() {
       />
       
       <Toggle 
-        initialState={settings.wifi}
+        checked={settings.wifi}
         onToggle={(state) => setSettings(prev => ({ ...prev, wifi: state }))}
         iconType="wifi"
         label="WiFi Connection"
@@ -168,7 +173,7 @@ function IconToggleExample() {
                     gap: '0.5rem',
                   }}
                 >
-                  <Toggle size="sm" iconType="check" />
+                  <Toggle size="sm" iconType="check" aria-label="Small toggle" />
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Small</span>
                 </div>
                 <div
@@ -179,7 +184,7 @@ function IconToggleExample() {
                     gap: '0.5rem',
                   }}
                 >
-                  <Toggle size="md" iconType="check" />
+                  <Toggle size="md" iconType="check" aria-label="Medium toggle" />
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                     Medium
                   </span>
@@ -192,7 +197,7 @@ function IconToggleExample() {
                     gap: '0.5rem',
                   }}
                 >
-                  <Toggle size="lg" iconType="check" />
+                  <Toggle size="lg" iconType="check" aria-label="Large toggle" />
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Large</span>
                 </div>
               </div>
@@ -209,7 +214,7 @@ function IconToggleExample() {
                     gap: '0.5rem',
                   }}
                 >
-                  <Toggle variant="default" iconType="check" />
+                  <Toggle variant="default" iconType="check" aria-label="Default toggle" />
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                     Default
                   </span>
@@ -222,7 +227,7 @@ function IconToggleExample() {
                     gap: '0.5rem',
                   }}
                 >
-                  <Toggle variant="pill" iconType="check" />
+                  <Toggle variant="pill" iconType="check" aria-label="Pill toggle" />
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Pill</span>
                 </div>
                 <div
@@ -233,7 +238,7 @@ function IconToggleExample() {
                     gap: '0.5rem',
                   }}
                 >
-                  <Toggle variant="square" iconType="check" />
+                  <Toggle variant="square" iconType="check" aria-label="Square toggle" />
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                     Square
                   </span>
@@ -242,7 +247,7 @@ function IconToggleExample() {
             </div>
           </div>
         }
-        code={`import { Toggle } from '../../../components/primitives';
+        code={`import { Toggle } from './src/components/primitives';
 
 function ToggleVariantsExample() {
   return (
@@ -251,9 +256,9 @@ function ToggleVariantsExample() {
       <div>
         <h4>Sizes</h4>
         <div style={{ display: 'flex', gap: '2rem' }}>
-          <Toggle size="sm" iconType="check" />
-          <Toggle size="md" iconType="check" />
-          <Toggle size="lg" iconType="check" />
+          <Toggle size="sm" iconType="check" aria-label="Small toggle" />
+          <Toggle size="md" iconType="check" aria-label="Medium toggle" />
+          <Toggle size="lg" iconType="check" aria-label="Large toggle" />
         </div>
       </div>
 
@@ -261,9 +266,9 @@ function ToggleVariantsExample() {
       <div>
         <h4>Style Variants</h4>
         <div style={{ display: 'flex', gap: '2rem' }}>
-          <Toggle variant="default" iconType="check" />
-          <Toggle variant="pill" iconType="check" />
-          <Toggle variant="square" iconType="check" />
+          <Toggle variant="default" iconType="check" aria-label="Default toggle" />
+          <Toggle variant="pill" iconType="check" aria-label="Pill toggle" />
+          <Toggle variant="square" iconType="check" aria-label="Square toggle" />
         </div>
       </div>
     </div>
@@ -292,12 +297,12 @@ function ToggleVariantsExample() {
             <Toggle
               label="Normal State"
               description="This toggle works normally"
-              initialState={toggleStates.basic}
+              checked={toggleStates.basic}
               onToggle={handleToggle('basic')}
             />
           </div>
         }
-        code={`import { Toggle } from '../../../components/primitives';
+        code={`import { Toggle } from './src/components/primitives';
 
 function ToggleStatesExample() {
   const [isLoading, setIsLoading] = useState(false);
@@ -330,7 +335,7 @@ function ToggleStatesExample() {
       <Toggle 
         label="Normal State"
         description="This toggle works normally"
-        initialState={normalState}
+        checked={normalState}
         onToggle={handleAsyncToggle}
       />
     </div>
@@ -339,20 +344,20 @@ function ToggleStatesExample() {
       />
 
       <CodePreview
-        title="Theme Toggle (Currently Used in Site)"
+        title="Theme-style Toggle"
         preview={
           <div style={{ maxWidth: '400px' }}>
             <Toggle
-              initialState={true}
+              defaultChecked
               onToggle={(state) => console.log('Theme changed:', state ? 'light' : 'dark')}
               iconType="theme"
               size="lg"
               label="Theme Toggle"
-              description="This is the same toggle used in the site's theme switcher"
+              description="A theme-oriented Toggle example using the current icon variant"
             />
           </div>
         }
-        code={`import { Toggle } from '../../../components/primitives';
+        code={`import { Toggle } from './src/components/primitives';
 
 function ThemeToggleExample() {
   const [theme, setTheme] = useState('dark');
@@ -366,7 +371,7 @@ function ThemeToggleExample() {
 
   return (
     <Toggle 
-      initialState={theme === 'light'}
+      checked={theme === 'light'}
       onToggle={handleThemeChange}
       iconType="theme"
       size="lg"

@@ -65,7 +65,7 @@ const ToastPage: React.FC = () => {
   };
 
   // Code examples
-  const basicUsageCode = `import { useToast } from '../../../components/feedback';
+  const basicUsageCode = `import { useToast } from './src/components/feedback';
 
 function MyComponent() {
   const { success, error, warning, info } = useToast();
@@ -86,7 +86,7 @@ function MyComponent() {
   );
 }`;
 
-  const advancedUsageCode = `import { useToast } from '../../../components/feedback';
+  const advancedUsageCode = `import { useToast } from './src/components/feedback';
 
 function MyComponent() {
   const { toast } = useToast();
@@ -109,7 +109,7 @@ function MyComponent() {
   return <button onClick={handleWithAction}>Delete File</button>;
 }`;
 
-  const providerSetupCode = `import { ToastProvider } from '../../../components/feedback';
+  const providerSetupCode = `import { ToastProvider } from './src/components/feedback';
 
 function App() {
   return (
@@ -218,6 +218,7 @@ function App() {
                 </h4>
                 <div className="form-controls">
                   <Input
+                    id="toast-title"
                     labelVariant="fixed"
                     label="Custom Title (optional)"
                     value={customTitle}
@@ -227,6 +228,7 @@ function App() {
                   />
 
                   <Input
+                    id="toast-message"
                     labelVariant="fixed"
                     label="Message"
                     value={customMessage}
@@ -236,6 +238,7 @@ function App() {
                   />
 
                   <Input
+                    id="toast-duration"
                     labelVariant="fixed"
                     label="Auto-dismiss Duration (ms)"
                     type="number"
@@ -298,12 +301,12 @@ function App() {
 
           <Card>
             <h3>Stack Management</h3>
-            <p>Intelligent stacking with configurable maximum limits.</p>
+            <p>Stack management with configurable maximum limits.</p>
           </Card>
 
           <Card>
             <h3>Accessibility</h3>
-            <p>ARIA live regions, keyboard navigation, and screen reader support.</p>
+            <p>Live-region updates and native keyboard focus for actions and dismiss controls.</p>
           </Card>
         </div>
       </section>

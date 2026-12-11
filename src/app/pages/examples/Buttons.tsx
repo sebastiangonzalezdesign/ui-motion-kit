@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button } from '../../../components/primitives';
 import { SmartButton } from '../../../components/primitives';
 import { Toggle } from '../../../components/primitives';
@@ -23,6 +23,7 @@ const Buttons = () => {
   const [count, setCount] = useState(0);
   const [toggleState, setToggleState] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   return (
     <div className="page">
@@ -128,7 +129,7 @@ const Buttons = () => {
       <Breadcrumb />
       <Hero
         headline="Button Components"
-        description="Interactive buttons with smooth hover animations and click feedback."
+        description="Native React buttons with variants, forwarded refs, accessible names, and reduced-motion-aware feedback."
         backgroundColor="brand-medium"
         borderRadius="md"
         size="md"
@@ -139,11 +140,27 @@ const Buttons = () => {
         title="Basic Interactive Button"
         preview={
           <>
-            <Button onClick={() => setIsModalOpen(true)}>Click Me</Button>
-            <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+            <Button
+              ref={buttonRef}
+              type="button"
+              aria-describedby="button-native-attributes"
+              onClick={() => setIsModalOpen(true)}
+            >
+              Click Me
+            </Button>
+            <span id="button-native-attributes" className="sr-only">
+              This button uses native attributes and a forwarded ref.
+            </span>
+            <Modal
+              isOpen={isModalOpen}
+              onClose={() => setIsModalOpen(false)}
+              aria-labelledby="button-example-modal-title"
+            >
               <div className="modal-content-center">
                 <CheckCircleIcon className="success-icon" />
-                <h2 className="modal-title">Button Clicked!</h2>
+                <h2 className="modal-title" id="button-example-modal-title">
+                  Button Clicked!
+                </h2>
                 <p className="modal-description">
                   You successfully clicked the button! This is a custom modal with smooth
                   animations.
@@ -158,22 +175,37 @@ const Buttons = () => {
           </>
         }
         code={`// BasicButtonExample.jsx
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
-import { Button } from '../../../components/primitives';
-import { Modal } from '../../../components/feedback';
+import { Button } from './src/components/primitives';
+import { Modal } from './src/components/feedback';
 
 export default function BasicButtonExample() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   return (
     <div>
-      <Button onClick={() => setIsModalOpen(true)}>Click Me</Button>
+      <Button
+        ref={buttonRef}
+        type="button"
+        aria-describedby="button-native-attributes"
+        onClick={() => setIsModalOpen(true)}
+      >
+        Click Me
+      </Button>
+      <span id="button-native-attributes" className="sr-only">
+        This button uses native attributes and a forwarded ref.
+      </span>
 
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        aria-labelledby="button-example-modal-title"
+      >
         <div className="modal-content-center">
           <CheckCircleIcon className="success-icon" />
-          <h2 className="modal-title">Button Clicked!</h2>
+          <h2 className="modal-title" id="button-example-modal-title">Button Clicked!</h2>
           <p className="modal-description">You successfully clicked the button! This is a custom modal with smooth animations.</p>
           <div className="modal-actions">
             <Button size="md" onClick={() => setIsModalOpen(false)}>Close Modal</Button>
@@ -190,7 +222,7 @@ export default function BasicButtonExample() {
         title="Counter Button with State"
         preview={<Button onClick={() => setCount(count + 1)}>Count: {count}</Button>}
         code={`import { useState } from 'react';
-import { Button } from '../../../components/primitives';
+import { Button } from './src/components/primitives';
 
 const [count, setCount] = useState(0);
 
@@ -209,13 +241,17 @@ const [count, setCount] = useState(0);
               <span>Status: {toggleState ? 'ON' : 'OFF'}</span>
             </div>
             <div>
-              <Toggle initialState={toggleState} onToggle={setToggleState} />
+              <Toggle
+                checked={toggleState}
+                onToggle={setToggleState}
+                label="Enable count action"
+              />
             </div>
           </div>
         }
         code={`// ToggleExample.jsx
 import { useState } from 'react';
-import { Toggle } from '../../../components/primitives';
+import { Toggle } from './src/components/primitives';
 
 export default function ToggleExample() {
   const [state, setState] = useState(false);
@@ -226,7 +262,7 @@ export default function ToggleExample() {
         <span>Status: {state ? 'ON' : 'OFF'}</span>
       </div>
       <div>
-        <Toggle initialState={state} onToggle={setState} />
+        <Toggle checked={state} onToggle={setState} label="Enable count action" />
       </div>
     </div>
   );
@@ -265,7 +301,7 @@ export default function ToggleExample() {
           </div>
         }
         code={`// IconButtonExample.jsx
-import { IconButton } from '../../../components/primitives';
+import { IconButton } from './src/components/primitives';
 import { XMarkIcon, HeartIcon, StarIcon, Cog6ToothIcon, PlayIcon } from '@heroicons/react/24/outline';
 
 export default function IconButtonExample() {
@@ -339,9 +375,8 @@ export default function IconButtonExample() {
                 </div>
                 <div className="mt-6 p-4 tip-box">
                   <p className="text-sm">
-                    <strong>💡 Pro Tip:</strong> For comprehensive Smart Button examples with
-                    adaptive behavior, accessibility features, and real-time configuration, visit
-                    the
+                    <strong>Example:</strong> See current intent metadata and explicit
+                    context-driven adaptations in the
                     <a href="/examples/experience-demo" className="link-primary">
                       Experience Demo
                     </a>{' '}
@@ -353,7 +388,7 @@ export default function IconButtonExample() {
           </div>
         }
         code={`// SmartButtonExample.jsx
-import { SmartButton } from '../../../components/primitives';
+import { SmartButton } from './src/components/primitives';
 
 export default function SmartButtonExample() {
   return (
@@ -401,11 +436,12 @@ export default function SmartButtonExample() {
               marginRight: '0.5rem',
             }}
           />
-          Pro Tip
+          Implementation Note
         </h3>
         <p>
-          The SmartButton component is part of the revolutionary Experience System - buttons that
-          understand user intent and adapt their behavior automatically.
+          SmartButton renders through the MUIK Button, with a focused prop surface for intent,
+          criticality, interaction metadata, and explicit context-derived behavior. It does not
+          provide an AI or autonomous learning service.
         </p>
       </Card>
     </div>

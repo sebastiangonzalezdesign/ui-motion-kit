@@ -24,7 +24,7 @@ const ConfirmationFlow = () => {
       <Breadcrumb />
       <Hero
         headline="Confirmation Flow Examples"
-        description="Intelligent confirmation dialogs that adapt based on user expertise and action criticality using the Experience System."
+        description="Explicit confirmation compositions using Modal, SmartButton intent metadata, and criticality props."
         backgroundColor="brand-medium"
         borderRadius="md"
         size="md"
@@ -32,7 +32,7 @@ const ConfirmationFlow = () => {
       />
 
       <CodePreview
-        title="Adaptive Confirmation - Account Deletion"
+        title="Confirmation with SmartButton Intent"
         preview={
           <>
             <SmartButton
@@ -45,7 +45,11 @@ const ConfirmationFlow = () => {
               Delete Account
             </SmartButton>
 
-            <Modal isOpen={deleteAccountModal} onClose={() => setDeleteAccountModal(false)}>
+            <Modal
+              isOpen={deleteAccountModal}
+              onClose={() => setDeleteAccountModal(false)}
+              aria-label="Delete account confirmation"
+            >
               <div className="modal-content-center">
                 <ExclamationTriangleIcon className="warning-icon" />
                 <h2 className="modal-title">Delete Account Permanently?</h2>
@@ -88,8 +92,8 @@ const ConfirmationFlow = () => {
         }
         code={`// Complete Adaptive Confirmation Flow
 import { useState } from 'react';
-import { SmartButton } from '../../../components/primitives';
-import { Modal } from '../../../components/feedback';
+import { SmartButton } from './src/components/primitives';
+import { Modal } from './src/components/feedback';
 import { ExclamationTriangleIcon } from '@heroicons/react/24/outline';
 
 export default function AdaptiveConfirmation() {
@@ -97,7 +101,7 @@ export default function AdaptiveConfirmation() {
 
   return (
     <div>
-      {/* Trigger Button with Experience System Props */}
+      {/* Trigger button with intent metadata */}
       <SmartButton
         intent="destructive"
         criticality="critical"
@@ -108,8 +112,12 @@ export default function AdaptiveConfirmation() {
         Delete Account
       </SmartButton>
 
-      {/* Adaptive Modal with Smart Buttons */}
-      <Modal isOpen={deleteModal} onClose={() => setDeleteModal(false)}>
+      {/* Accessible modal with SmartButton actions */}
+      <Modal
+        isOpen={deleteModal}
+        onClose={() => setDeleteModal(false)}
+        aria-label="Delete account confirmation"
+      >
         <div className="modal-content-center">
           <ExclamationTriangleIcon className="warning-icon" />
           <h2 className="modal-title">Delete Account Permanently?</h2>
@@ -118,14 +126,14 @@ export default function AdaptiveConfirmation() {
             will be permanently deleted.
           </p>
           
-          {/* Smart Checklist - Adapts based on user type */}
+          {/* Explicit confirmation checklist */}
           <div className="confirmation-checklist">
             <div className="checklist-item">✓ Download any important data first</div>
             <div className="checklist-item">✓ Cancel any active subscriptions</div>
             <div className="checklist-item">✓ Notify team members if applicable</div>
           </div>
           
-          {/* Adaptive Action Buttons */}
+          {/* Intent-labeled action buttons */}
           <div className="modal-actions">
             <SmartButton
               intent="destructive"
@@ -208,10 +216,10 @@ export default function AdaptiveConfirmation() {
             </div>
           </div>
         }
-        code={`// Context-Aware Confirmations with Multiple Actions
+        code={`// Explicit confirmations with multiple intent-labeled actions
 import { useState } from 'react';
-import { SmartButton } from '../../../components/primitives';
-import { Modal } from '../../../components/feedback';
+import { SmartButton } from './src/components/primitives';
+import { Modal } from './src/components/feedback';
 import { TrashIcon, UserMinusIcon, CreditCardIcon } from '@heroicons/react/24/outline';
 
 export default function ContextAwareConfirmations() {
@@ -264,7 +272,11 @@ export default function ContextAwareConfirmations() {
       </div>
 
       {/* Adaptive Modals */}
-      <Modal isOpen={deleteFileModal} onClose={() => setDeleteFileModal(false)}>
+      <Modal
+        isOpen={deleteFileModal}
+        onClose={() => setDeleteFileModal(false)}
+        aria-label="Delete file confirmation"
+      >
         <div className="modal-content-center">
           <TrashIcon className="warning-icon" />
           <h2 className="modal-title">Delete File?</h2>
@@ -301,12 +313,16 @@ export default function ContextAwareConfirmations() {
  * - Criticality levels determine confirmation complexity
  * - Icons and messaging adapt to action context
  * - Button variants automatically adjust based on intent
- * - User journey stage influences interaction patterns
+ * - The demo keeps confirmation rules explicit in application code
  */`}
       />
 
       {/* Simple modals for other examples */}
-      <Modal isOpen={deleteFileModal} onClose={() => setDeleteFileModal(false)}>
+      <Modal
+        isOpen={deleteFileModal}
+        onClose={() => setDeleteFileModal(false)}
+        aria-label="Delete file confirmation"
+      >
         <div className="modal-content-center">
           <TrashIcon className="warning-icon" />
           <h2 className="modal-title">Delete File?</h2>
@@ -334,7 +350,11 @@ export default function ContextAwareConfirmations() {
         </div>
       </Modal>
 
-      <Modal isOpen={removeUserModal} onClose={() => setRemoveUserModal(false)}>
+      <Modal
+        isOpen={removeUserModal}
+        onClose={() => setRemoveUserModal(false)}
+        aria-label="Remove user access confirmation"
+      >
         <div className="modal-content-center">
           <UserMinusIcon className="warning-icon" />
           <h2 className="modal-title">Remove User Access?</h2>
@@ -362,7 +382,11 @@ export default function ContextAwareConfirmations() {
         </div>
       </Modal>
 
-      <Modal isOpen={cancelSubscriptionModal} onClose={() => setCancelSubscriptionModal(false)}>
+      <Modal
+        isOpen={cancelSubscriptionModal}
+        onClose={() => setCancelSubscriptionModal(false)}
+        aria-label="Cancel subscription confirmation"
+      >
         <div className="modal-content-center">
           <CreditCardIcon className="warning-icon" />
           <h2 className="modal-title">Cancel Subscription?</h2>
@@ -397,11 +421,11 @@ export default function ContextAwareConfirmations() {
           <StarIcon
             style={{ width: '1.25rem', height: '1.25rem', color: 'var(--color-accent-primary)' }}
           />
-          Experience System Intelligence
+          Explicit Confirmation Patterns
         </h3>
         <p style={{ margin: '0 0 1rem 0', color: 'var(--color-text-secondary)' }}>
-          These confirmation flows adapt based on user expertise, action criticality, and context.
-          New users get more guidance and safeguards, while experienced users get streamlined flows.
+          These examples compose Modal and SmartButton using explicit action criticality and
+          confirmation content.
         </p>
         <div className="pro-features">
           <div className="pro-feature">
@@ -412,7 +436,7 @@ export default function ContextAwareConfirmations() {
             <strong>Context Awareness:</strong> Different confirmations based on action criticality
           </div>
           <div className="pro-feature">
-            <strong>Learning System:</strong> Adapts to user patterns over time
+            <strong>Local State:</strong> The demo does not persist usage patterns or train a model
           </div>
         </div>
       </Card>

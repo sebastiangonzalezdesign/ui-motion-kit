@@ -47,23 +47,22 @@ const Cards = () => {
           </Card>
         }
         code={`// ProductCardExample.jsx
-import { Card } from '../../../components/primitives';
-import { Button } from '../../../components/primitives';
+import { Card } from './src/components/primitives';
+import { Button } from './src/components/primitives';
 
 export default function ProductCardExample() {
   return (
     <Card
       showImagePlaceholder
-      title="Premium Component Pack"
-      subtitle="$29.99 • Professional UI Kit"
-      badge="Best Seller"
+      title="Reusable Card"
+      subtitle="Product content example"
+      badge="Featured"
       badgeColor="warning"
       rating={5}
-      actions={<Button size="sm">Add to Cart</Button>}
+      actions={<Button size="sm">View Details</Button>}
     >
       <p>
-        Get access to 50+ premium components including advanced animations, dark mode support,
-        and responsive design patterns.
+        Combine imagery, metadata, actions, and ratings with the current Card API.
       </p>
     </Card>
   );
@@ -104,8 +103,8 @@ export default function ProductCardExample() {
         }
         code={`// InteractiveCardExample.jsx
 import { useState } from 'react';
-import { Card } from '../../../components/primitives';
-import { Button } from '../../../components/primitives';
+import { Card } from './src/components/primitives';
+import { Button } from './src/components/primitives';
 import { HeartIcon, ShareIcon } from '@heroicons/react/24/outline';
 
 export default function InteractiveCardExample() {
@@ -144,36 +143,35 @@ export default function InteractiveCardExample() {
         preview={
           <Card
             showImagePlaceholder
-            title="Premium Component Pack"
-            subtitle="$29.99 • Professional UI Kit"
-            badge="Best Seller"
+            title="Reusable Card"
+            subtitle="Product content example"
+            badge="Featured"
             badgeColor="warning"
             rating={5}
-            actions={<Button size="sm">Add to Cart</Button>}
+            actions={<Button size="sm">View Details</Button>}
           >
             <p>
-              Get access to 50+ premium components including advanced animations, dark mode support,
-              and responsive design patterns.
+              Combine imagery, metadata, actions, and ratings with the current Card API.
             </p>
           </Card>
         }
-        code={`import { Card } from '../../../components/primitives';
-import { Button } from '../../../components/primitives';
+        code={`import { Card } from './src/components/primitives';
+import { Button } from './src/components/primitives';
 
 <Card
   showImagePlaceholder
-  title="Premium Component Pack"
-  subtitle="$29.99 • Professional UI Kit"
-  badge="Best Seller"
+  title="Reusable Card"
+  subtitle="Product content example"
+  badge="Featured"
   badgeColor="warning"
   rating={5}
   actions={
     <Button size="sm">
-      Add to Cart
+      View Details
     </Button>
   }
 >
-  <p>Get access to 50+ premium components including advanced animations, dark mode support, and responsive design patterns.</p>
+  <p>Combine imagery, metadata, actions, and ratings with the current Card API.</p>
 </Card>`}
       />
 
@@ -191,7 +189,7 @@ import { Button } from '../../../components/primitives';
             <p>This content won't be visible when loading is true.</p>
           </Card>
         }
-        code={`import { Card } from '../../../components/primitives';
+        code={`import { Card } from './src/components/primitives';
 
 <Card
   loading={true}
@@ -228,7 +226,7 @@ import { Button } from '../../../components/primitives';
             </p>
           </Card>
         }
-        code={`import { Card } from '../../../components/primitives';
+        code={`import { Card } from './src/components/primitives';
 
 <Card
   title="Simple Card"
@@ -287,7 +285,7 @@ import { Button } from '../../../components/primitives';
             </Card>
           </div>
         }
-        code={`import { Card } from '../../../components/primitives';
+        code={`import { Card } from './src/components/primitives';
 
 <div className="grid grid-2">
   <Card
@@ -327,7 +325,7 @@ import { Button } from '../../../components/primitives';
       <Card className="card--highlight">
         <h3>
           <SparklesIcon className="inline-icon" />
-          Pro Tip
+          Implementation Note
         </h3>
         <p>
           Cards support hover animations, dark mode theming, and can be easily customized with your

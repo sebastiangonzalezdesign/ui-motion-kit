@@ -16,14 +16,18 @@ import './breadcrumb.scss';
 const BreadcrumbPage: React.FC = () => {
   const [customItems, setCustomItems] = useState([
     { label: 'Home', path: '/' },
-    { label: 'Components', path: '/docs/components?category=navigation' },
+    { label: 'Components', path: '/docs/components' },
     { label: 'Navigation', path: '/docs/components?category=navigation' },
-    { label: 'Breadcrumbs', path: '/examples/breadcrumbs' },
+    { label: 'Breadcrumbs', path: '/examples/breadcrumb' },
   ]);
 
-  const basicBreadcrumbCode = `<Breadcrumb />`;
+  const basicBreadcrumbCode = `import { Breadcrumb } from './src/components/navigation';
 
-  const customBreadcrumbCode = `<Breadcrumb
+<Breadcrumb />`;
+
+  const customBreadcrumbCode = `import { Breadcrumb } from './src/components/navigation';
+
+<Breadcrumb
   items={[
     { label: 'Home', path: '/' },
     { label: 'Products', path: '/products' },
@@ -35,7 +39,7 @@ const BreadcrumbPage: React.FC = () => {
   const styledBreadcrumbCode = `<Breadcrumb
   className="custom-breadcrumb"
   items={[
-    { label: 'Dashboard', path: '/dashboard' },
+    { label: 'Dashboard', href: '/dashboard' },
     { label: 'Users', path: '/dashboard/users' },
     { label: 'Profile', path: '/dashboard/users/profile' },
   ]}
@@ -47,8 +51,8 @@ const BreadcrumbPage: React.FC = () => {
     { label: 'Documentation', path: '/docs' },
     { label: 'Components', path: '/docs/components' },
     { label: 'Navigation', path: '/docs/components?category=navigation' },
-    { label: 'Breadcrumbs', path: '/examples/breadcrumbs' },
-    { label: 'Advanced Usage', path: '/examples/breadcrumbs/advanced' },
+    { label: 'Breadcrumbs', path: '/examples/breadcrumb' },
+    { label: 'Advanced Usage', path: '/examples/breadcrumb#advanced' },
   ]}
 />`;
 
@@ -73,8 +77,9 @@ const BreadcrumbPage: React.FC = () => {
         <header className="page-header">
           <h1>Breadcrumb Component</h1>
           <p className="page-description">
-            Hierarchical navigation breadcrumbs with automatic path generation and customizable
-            styling. Supports both automatic and manual breadcrumb creation.
+            Hierarchical navigation with automatic route generation or canonical items using
+            <code>label</code> and <code>path</code>. The legacy <code>href</code> item field remains
+            supported.
           </p>
         </header>
 
@@ -145,7 +150,7 @@ const BreadcrumbPage: React.FC = () => {
                   preventNavigation={true}
                   className="styled-breadcrumb"
                   items={[
-                    { label: 'Dashboard', path: '/dashboard' },
+                    { label: 'Dashboard', href: '/dashboard' },
                     { label: 'Users', path: '/dashboard/users' },
                     { label: 'Profile', path: '/dashboard/users/profile' },
                   ]}
@@ -166,8 +171,8 @@ const BreadcrumbPage: React.FC = () => {
                     { label: 'Documentation', path: '/docs' },
                     { label: 'Components', path: '/docs/components' },
                     { label: 'Navigation', path: '/docs/components?category=navigation' },
-                    { label: 'Breadcrumbs', path: '/examples/breadcrumbs' },
-                    { label: 'Advanced Usage', path: '/examples/breadcrumbs/advanced' },
+                    { label: 'Breadcrumbs', path: '/examples/breadcrumb' },
+                    { label: 'Advanced Usage', path: '/examples/breadcrumb#advanced' },
                   ]}
                 />
               </div>
@@ -210,7 +215,9 @@ const BreadcrumbPage: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="benefit-title">Accessible</h4>
-                  <p className="benefit-description">Full ARIA support and keyboard navigation</p>
+                  <p className="benefit-description">
+                    Labeled navigation, semantic list markup, and a current-page marker
+                  </p>
                 </div>
               </div>
             </Card>

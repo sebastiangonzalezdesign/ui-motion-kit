@@ -225,8 +225,8 @@ const ExperienceDemo: React.FC = () => {
     <div className="page experience-demo">
       <Breadcrumb />
       <Hero
-        headline="Smart Button Experience System"
-        description="Context-aware buttons that understand user intent and adapt their behavior automatically based on user expertise, device context, and interaction patterns."
+        headline="SmartButton Demo Patterns"
+        description="Explore intent metadata, criticality, and explicit context-derived button variations. This demo is interactive, but it does not use AI or persistent learning."
         backgroundColor="brand-soft"
         borderRadius="md"
         size="md"
@@ -241,10 +241,8 @@ const ExperienceDemo: React.FC = () => {
             Configuration Panel
           </h2>
           <p className="panel-description">
-            Adjust the settings below and click the Smart Buttons to see how they adapt their
-            behavior.
-            <strong className="highlight"> Open your browser console</strong> to view detailed
-            adaptation metadata.
+            Adjust the settings below to exercise this page's explicit demo adapter. Open the
+            browser console to inspect the emitted interaction metadata.
           </p>
 
           <div className="configuration-grid">
@@ -326,7 +324,7 @@ const ExperienceDemo: React.FC = () => {
       </div>
 
       <CodePreview
-        title="Context-Aware Smart Buttons"
+        title="Explicit SmartButton adaptation patterns"
         preview={
           <div>
             <div className="adaptations-container">
@@ -407,102 +405,34 @@ const ExperienceDemo: React.FC = () => {
             </div>
           </div>
         }
-        code={`// Context-Aware Smart Buttons with Adaptive Behavior
-import { Button } from '../../../components/primitives';
+        code={`import { SmartButton } from './src/components/primitives';
 
-// MockSmartButton with adaptive props and accessibility support
-const MockSmartButton = ({ 
-  intent, 
-  userContext, 
-  variant = 'primary', 
-  size = 'md',
-  children 
-}) => {
-  // Adaptive class names for accessibility
-  const getAdaptiveClassNames = () => {
-    const classNames = [];
-    
-    if (userContext.reducedMotion) {
-      classNames.push('reduced-motion');
-    }
-    
-    if (userContext.highContrast) {
-      classNames.push('high-contrast');
-    }
-    
-    return classNames.join(' ');
-  };
-
-  // Adaptive labels based on user type
-  const getAdaptiveLabel = () => {
-    if (intent === 'primary-action') {
-      switch (userContext.userType) {
-        case 'first-time': return 'Start Your Journey';
-        case 'returning': return 'Continue';
-        case 'power-user': return 'Launch';
-        default: return children;
-      }
-    }
-    return children;
-  };
-
-  return (
-    <Button
-      variant={variant}
-      size={size}
-      className={getAdaptiveClassNames()}
-      onMouseEnter={(e) => {
-        // Disable animations for reduced motion
-        if (userContext.reducedMotion) {
-          e.currentTarget.style.transform = 'none';
-          e.currentTarget.style.transition = 'none';
-        }
-      }}
-    >
-      {getAdaptiveLabel()}
-    </Button>
-  );
-};
-
-// Usage Examples:
-<MockSmartButton
+<SmartButton
   intent="primary-action"
-  userContext={userContext}
-  variant="primary"
-  size="md"
+  criticality="high"
+  userJourneyStage="discovery"
 >
   Get Started
-</MockSmartButton>
+</SmartButton>
 
-<MockSmartButton
+<SmartButton
   intent="navigation"
-  userContext={userContext}
+  criticality="medium"
   variant="outline"
-  size="md"
 >
   Learn More
-</MockSmartButton>
+</SmartButton>
 
-<MockSmartButton
+<SmartButton
   intent="destructive"
-  userContext={userContext}
-  variant="danger"
-  size="md"
+  criticality="critical"
+  flowPosition="confirmation"
+  onInteraction={(type, metadata) => {
+    console.log(type, metadata);
+  }}
 >
   Delete Account
-</MockSmartButton>
-
-/* CSS for Accessibility Features */
-.button.reduced-motion {
-  transition: none !important;
-  animation: none !important;
-  transform: none !important;
-}
-
-.button.high-contrast {
-  filter: contrast(1.5) saturate(1.3) brightness(0.9) !important;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4) !important;
-}`}
+</SmartButton>`}
       />
 
       <div className="benefits-section">
@@ -515,8 +445,7 @@ const MockSmartButton = ({
               <div>
                 <h3 className="heading-sm text-primary mb-2">Intent-Driven Design</h3>
                 <p className="text-secondary margin-0">
-                  Components understand what users are trying to accomplish, not just how they
-                  interact.
+                  Declared intent and criticality props describe the purpose of an action.
                 </p>
               </div>
             </div>
@@ -528,7 +457,7 @@ const MockSmartButton = ({
               <div>
                 <h3 className="heading-sm text-primary mb-2">Context-Aware Adaptation</h3>
                 <p className="text-secondary margin-0">
-                  Automatically adapts to user type, device, accessibility needs, and journey stage.
+                  The provider supplies explicit device, accessibility and usage context.
                 </p>
               </div>
             </div>
@@ -538,9 +467,9 @@ const MockSmartButton = ({
             <div className="benefit-item">
               <ChartBarIcon className="benefit-icon" />
               <div>
-                <h3 className="heading-sm text-primary mb-2">Learning System</h3>
+                <h3 className="heading-sm text-primary mb-2">Usage Counts</h3>
                 <p className="text-secondary margin-0">
-                  Tracks usage patterns and improves interface decisions over time.
+                  The demo provider can count component interactions in memory.
                 </p>
               </div>
             </div>
@@ -550,9 +479,9 @@ const MockSmartButton = ({
             <div className="benefit-item">
               <EyeIcon className="benefit-icon" />
               <div>
-                <h3 className="heading-sm text-primary mb-2">Predictive Interface</h3>
+                <h3 className="heading-sm text-primary mb-2">Explicit Rules</h3>
                 <p className="text-secondary margin-0">
-                  Anticipates user needs and prevents common mistakes before they happen.
+                  Adaptations come from the configured rules, not autonomous prediction.
                 </p>
               </div>
             </div>
@@ -567,12 +496,11 @@ const MockSmartButton = ({
         </h3>
         <p className="description-text">
           Change the configuration settings above, then click any Smart Button below to see
-          real-time adaptation. Each button will automatically adjust its behavior, styling, and
-          interaction patterns based on your selections.
+          explicit adaptation. These controls demonstrate local page rules for button variants,
+          labels, and layout.
         </p>
         <p className="accent-text">
-          💡 Pro Tip: Open your browser's developer console (F12) to see detailed adaptation
-          metadata and interaction tracking logs.
+          Open your browser console to inspect the interaction metadata emitted by this demo.
         </p>
       </Card>
     </div>

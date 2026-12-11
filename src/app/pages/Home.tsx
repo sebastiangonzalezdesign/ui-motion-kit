@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Card, Button } from '../../components/primitives';
 import { Hero, MotionShowcase } from '../components';
 import ProBadge from '../../components/ProBadge';
-import { featureFlags, getProCTAText, getProCTALink } from '../../utils/featureFlags';
+import { featureFlags } from '../../utils/featureFlags';
 import { useReducedMotionPreference } from '../../utils/motion';
 import {
   CursorArrowRaysIcon,
@@ -13,7 +13,6 @@ import {
   ArrowRightIcon,
   StarIcon,
 } from '@heroicons/react/24/outline';
-import { HeartIcon } from '@heroicons/react/24/solid';
 import './Home.scss';
 
 const Home = () => {
@@ -22,8 +21,8 @@ const Home = () => {
   return (
     <main className="home page">
       <Hero
-        headline="Motion UI Kit Free v1.0"
-        description="Context-aware components, motion-first tokens, and adaptive UI patterns — with interactive docs and examples."
+        headline="Build expressive interfaces with systematic motion."
+        description="A React component library combining reusable UI patterns, design-system foundations, and accessible motion. Explore the components, tokens, and implementation examples."
         backgroundColor="brand-gradient"
         borderRadius="lg"
         size="lg"
@@ -68,11 +67,10 @@ const Home = () => {
           transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.2 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-heading-xl">Motion as a First-Class Design Token</h2>
+          <h2 className="text-heading-xl">Motion as a system, not an afterthought</h2>
           <p className="text-body-lg">
-            Every interaction is powered by carefully crafted timing, easing, and transitions that
-            scale across your entire system. Consistent motion scales across every component — no
-            more ad-hoc animations.
+            Explore reusable duration, easing, interaction, and reduced-motion patterns alongside
+            the source that implements them. Motion stays explicit, theme-aware, and reviewable.
           </p>
         </motion.div>
 
@@ -124,10 +122,10 @@ const Home = () => {
         transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
         viewport={{ once: true }}
       >
-        <h2 className="text-heading-xl">Revolutionary Experience System</h2>
+        <h2 className="text-heading-xl">A practical motion UI kit</h2>
         <p className="text-body-lg">
-          Context-aware components that understand user intent and adapt automatically. The future
-          of intelligent UI frameworks.
+          Reusable React components, semantic design tokens, interaction patterns, and developer
+          examples for expressive product interfaces.
         </p>
       </motion.div>
 
@@ -139,8 +137,8 @@ const Home = () => {
           viewport={{ once: true }}
         >
           <Card variant="icon" icon={CursorArrowRaysIcon}>
-            <h3>Smart Motion Buttons</h3>
-            <p>Context-aware animations with intelligent timing based on action criticality.</p>
+            <h3>Reusable components</h3>
+            <p>TypeScript components for forms, feedback, navigation, loading, and layout.</p>
             <Link to="/examples/buttons" style={{ color: 'inherit', textDecoration: 'none' }}>
               <Button variant="ghost" size="sm">
                 View Examples
@@ -156,8 +154,8 @@ const Home = () => {
           viewport={{ once: true }}
         >
           <Card variant="icon" icon={RectangleStackIcon}>
-            <h3>Motion-First Cards</h3>
-            <p>Sophisticated stagger animations and micro-interactions that feel alive.</p>
+            <h3>Design tokens and themes</h3>
+            <p>Semantic Sass and CSS tokens for color, type, spacing, motion, layers, and themes.</p>
             <Link to="/examples/cards" style={{ color: 'inherit', textDecoration: 'none' }}>
               <Button variant="ghost" size="sm">
                 View Examples
@@ -173,8 +171,8 @@ const Home = () => {
           viewport={{ once: true }}
         >
           <Card variant="icon" icon={Squares2X2Icon}>
-            <h3>Intelligent Modals</h3>
-            <p>Context-aware modal animations that adapt timing based on content complexity.</p>
+            <h3>Accessible interaction patterns</h3>
+            <p>Keyboard behavior, focus management, announcements, and reduced-motion support.</p>
             <Link to="/examples/modals" style={{ color: 'inherit', textDecoration: 'none' }}>
               <Button variant="ghost" size="sm">
                 View Examples
@@ -190,16 +188,14 @@ const Home = () => {
           viewport={{ once: true }}
         >
           <Card variant="icon" icon={SparklesIcon}>
-            <h3>
-              Experience System <span className="new-badge">New</span>
-            </h3>
-            <p>Revolutionary context-aware components with adaptive intelligence.</p>
+            <h3>Interactive documentation</h3>
+            <p>Live examples, Storybook stories, source-driven token previews, and focused tests.</p>
             <Link
-              to="/examples/experience-demo"
+              to="/docs"
               style={{ color: 'inherit', textDecoration: 'none' }}
             >
               <Button variant="ghost" size="sm">
-                Try Interactive Demo
+                View Documentation
               </Button>
             </Link>
           </Card>
@@ -217,34 +213,23 @@ const Home = () => {
         viewport={{ once: true }}
       >
         <div className="section-header">
-          <h2 className="text-heading-xl">
-            What's Next: V1.1 Development <span className="roadmap-date">(Q4 2025)</span>
-          </h2>
+          <h2 className="text-heading-xl">What's included</h2>
           <p className="text-body-lg">
-            Follow live development progress as we build the future of adaptive UI frameworks:
+            A public implementation you can inspect, test, and reuse as component source.
           </p>
         </div>
         <div className="roadmap-cards">
           <Card>
-            <h4>
-              Intelligent Forms <ProBadge variant="premium" />
-            </h4>
-            <p>Adaptive validation and progressive disclosure based on user expertise</p>
-            <div className="roadmap-date">Oct 2025</div>
+            <h4>Component source</h4>
+            <p>Buttons, forms, cards, overlays, navigation, loading states, and feedback.</p>
           </Card>
           <Card>
-            <h4>
-              Smart Data Display <ProBadge variant="premium" />
-            </h4>
-            <p>Tables and lists that adapt complexity to user needs</p>
-            <div className="roadmap-date">Nov 2025</div>
+            <h4>Design-system foundations</h4>
+            <p>Semantic themes, typography, spacing, shadows, layering, and motion tokens.</p>
           </Card>
           <Card>
-            <h4>
-              ML Integration <ProBadge variant="premium" />
-            </h4>
-            <p>Machine learning for predictive UI adaptation</p>
-            <div className="roadmap-date">Q1 2026</div>
+            <h4>Verified examples</h4>
+            <p>Interactive routes, Storybook stories, accessibility tests, and reduced-motion checks.</p>
           </Card>
         </div>
         <motion.div
@@ -254,45 +239,10 @@ const Home = () => {
         >
           <Link to="/docs/changelog" style={{ color: 'inherit', textDecoration: 'none' }}>
             <Button variant="outline" icon={<ArrowRightIcon />}>
-              View Full Roadmap
+              View Changelog
             </Button>
           </Link>
         </motion.div>
-      </motion.section>
-
-      <motion.section
-        className="upgrade-cta"
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
-        viewport={{ once: true }}
-      >
-        <h2 className="text-heading-lg">Want Premium Templates & Advanced Features?</h2>
-        <p className="text-body-md">
-          Join our waitlist for premium dashboard templates, advanced motion kits, and priority
-          support.
-        </p>
-        <motion.div
-          whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
-          transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 17 }}
-        >
-          <a
-            href={getProCTALink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cta-button"
-          >
-            <Button size="lg" icon={<SparklesIcon />}>
-              {getProCTAText()}
-            </Button>
-          </a>
-        </motion.div>
-        <p className="disclaimer">
-          <HeartIcon className="heart-icon" />
-          Everything above is free and open source. Pro tier adds premium templates and priority
-          support.
-        </p>
       </motion.section>
 
       {/* Pro-only content section */}
@@ -324,14 +274,14 @@ const Home = () => {
         transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
         viewport={{ once: true }}
       >
-        <h3>Open Source & Community Driven</h3>
+        <h3>Explore the source</h3>
         <p>
-          Built by Sebastian González, used by designers & developers experimenting with
-          motion-driven UIs.
+          Review the component implementation, token system, examples, and tests in the public
+          repository.
         </p>
         <p>
-          This complete Experience System v1.0 is open source. Star us on GitHub and follow v1.1
-          development!
+          MUIK is an open-source project for developers and design engineers building motion-aware
+          interfaces.
         </p>
         <motion.div
           className="github-button"

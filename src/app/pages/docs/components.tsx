@@ -11,15 +11,11 @@ import {
   MapIcon,
   ChatBubbleBottomCenterTextIcon,
   PlayIcon,
-  SparklesIcon,
   // Philosophy icons
   SwatchIcon,
   UserGroupIcon,
   DevicePhoneMobileIcon,
   PaintBrushIcon,
-  // Pro feature icons
-  BoltIcon,
-  WrenchScrewdriverIcon,
   // Toggle icon
   Bars3Icon,
 } from '@heroicons/react/24/outline';
@@ -29,7 +25,7 @@ interface ComponentItem {
   id: string;
   name: string;
   description: string;
-  status: 'available' | 'pro' | 'coming-soon';
+  status: 'available';
   path: string;
 }
 
@@ -43,14 +39,18 @@ interface ComponentCategory {
 const Components = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [selectedCategory, setSelectedCategory] = useState<string>('experience-system');
+  const [selectedCategory, setSelectedCategory] = useState<string>('ui-basics');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   // Initialize category from URL params on mount
   useEffect(() => {
     const categoryParam = searchParams.get('category');
     if (categoryParam) {
-      setSelectedCategory(categoryParam);
+      const categoryAliases: Record<string, string> = {
+        'experience-system': 'examples',
+        motion: 'examples',
+      };
+      setSelectedCategory(categoryAliases[categoryParam] ?? categoryParam);
     }
   }, [searchParams]);
 
@@ -63,65 +63,105 @@ const Components = () => {
   const categories: ComponentCategory[] = useMemo(
     () => [
       {
-        id: 'experience-system',
-        name: 'Experience System',
-        description: 'Context-aware, adaptive components that understand user intent',
-        components: [
-          {
-            id: 'smart-button',
-            name: 'Smart Button',
-            description: 'Intent-driven buttons that adapt to user context and behavior',
-            status: 'available',
-            path: '/examples/experience-demo',
-          },
-          {
-            id: 'confirmation-flow',
-            name: 'Confirmation Flow',
-            description: 'Intelligent confirmation dialogs that adapt to user expertise',
-            status: 'available',
-            path: '/examples/confirmation-flow',
-          },
-          {
-            id: 'adaptive-forms',
-            name: 'Adaptive Forms',
-            description: 'Forms that adapt validation and guidance based on user behavior',
-            status: 'coming-soon',
-            path: '/examples/adaptive-forms',
-          },
-        ],
-      },
-      {
         id: 'ui-basics',
-        name: 'UI Basics',
-        description: 'Essential interactive elements',
+        name: 'Form and interaction primitives',
+        description: 'Exported controls for everyday product interfaces',
         components: [
           {
             id: 'buttons',
-            name: 'Buttons',
-            description: 'Interactive buttons with hover animations and click feedback',
+            name: 'Button',
+            description:
+              'Native button attributes, forwarded ref, variants, sizes, and reduced-motion feedback',
             status: 'available',
             path: '/examples/buttons',
           },
           {
-            id: 'inputs',
-            name: 'Inputs',
-            description: 'Form inputs with validation states and animations',
+            id: 'icon-button',
+            name: 'IconButton',
+            description: 'Compact icon actions with required accessible names and interaction feedback',
+            status: 'available',
+            path: '/examples/buttons',
+          },
+          {
+            id: 'input',
+            name: 'Input',
+            description:
+              'Controlled and uncontrolled text fields with labels, validation, clear and loading states',
             status: 'available',
             path: '/examples/inputs',
           },
           {
-            id: 'toggles',
-            name: 'Toggles',
-            description: 'Switch toggles with smooth state transitions',
+            id: 'select',
+            name: 'Select',
+            description:
+              'Native select options with controlled values, floating labels, validation and ARIA associations',
+            status: 'available',
+            path: '/examples/inputs',
+          },
+          {
+            id: 'checkbox',
+            name: 'Checkbox',
+            description:
+              'Native checkbox control with labels, descriptions, errors and indeterminate state',
+            status: 'available',
+            path: '/examples/inputs',
+          },
+          {
+            id: 'toggle',
+            name: 'Toggle',
+            description:
+              'Controlled or uncontrolled switch semantics with onChange and onToggle callbacks',
             status: 'available',
             path: '/examples/toggles',
           },
+        ],
+      },
+      {
+        id: 'display',
+        name: 'Display and status',
+        description: 'Reusable containers and progress feedback',
+        components: [
           {
-            id: 'cards',
-            name: 'Cards',
-            description: 'Versatile cards with images, ratings, and badges',
+            id: 'card',
+            name: 'Card',
+            description: 'Flexible content container with optional imagery, badges and actions',
             status: 'available',
             path: '/examples/cards',
+          },
+          {
+            id: 'spinner',
+            name: 'Spinner',
+            description: 'Accessible loading indicator with reduced-motion-aware presentation',
+            status: 'available',
+            path: '/examples/loaders',
+          },
+          {
+            id: 'progress-indicator',
+            name: 'ProgressIndicator',
+            description: 'Determinate linear, circular and stepped progress presentation',
+            status: 'available',
+            path: '/examples/loaders',
+          },
+          {
+            id: 'search-input',
+            name: 'SearchInput',
+            description: 'Searchable catalog input with keyboard-friendly result selection',
+            status: 'available',
+            path: '/docs/components',
+          },
+          {
+            id: 'copy-button',
+            name: 'CopyButton',
+            description: 'Clipboard action with immediate copied feedback and an accessible label',
+            status: 'available',
+            path: '/docs/design-tokens',
+          },
+          {
+            id: 'color-swatch',
+            name: 'ColorSwatch',
+            description: 'Interactive token swatch with name, value and copy support',
+            status: 'available',
+            path: '/docs/design-tokens?category=colors',
           },
         ],
       },
@@ -133,16 +173,17 @@ const Components = () => {
           {
             id: 'tabs',
             name: 'Tabs',
-            description: 'Advanced tabbed interfaces with animations and lazy loading',
+            description: 'Controlled tab interface with keyboard and ARIA tab semantics',
             status: 'available',
             path: '/examples/tabs',
           },
           {
-            id: 'navbar',
-            name: 'Navbar',
-            description: 'Responsive navigation with mobile menu',
+            id: 'drawer',
+            name: 'Drawer',
+            description:
+              'Portal-based dialog panel with focus containment, scroll locking and directional motion',
             status: 'available',
-            path: '/examples/navbar',
+            path: '/examples/drawer',
           },
           {
             id: 'breadcrumbs',
@@ -152,11 +193,12 @@ const Components = () => {
             path: '/examples/breadcrumb',
           },
           {
-            id: 'sidebar',
-            name: 'Sidebar',
-            description: 'Collapsible sidebar navigation',
-            status: 'coming-soon',
-            path: '/examples/sidebar',
+            id: 'command-palette',
+            name: 'CommandPalette',
+            description:
+              'Controlled or uncontrolled command dialog with shortcuts, active descendant and disabled items',
+            status: 'available',
+            path: '/examples/command-palette',
           },
         ],
       },
@@ -167,65 +209,53 @@ const Components = () => {
         components: [
           {
             id: 'modals',
-            name: 'Modals',
-            description: 'Slide-in modals with backdrop and animations',
+            name: 'Modal',
+            description:
+              'Portal-based modal dialog with focus trapping, focus restoration and keyboard dismissal',
             status: 'available',
             path: '/examples/modals',
           },
           {
             id: 'toasts',
-            name: 'Toast Notifications',
-            description: 'Stackable toast notifications with auto-dismiss',
+            name: 'Toast',
+            description: 'Provider-driven notifications with labeled dismiss controls',
             status: 'available',
             path: '/examples/toast',
-          },
-          {
-            id: 'loaders',
-            name: 'Loading States',
-            description: 'Spinners, skeleton screens, and progress indicators',
-            status: 'available',
-            path: '/examples/loaders',
-          },
-          {
-            id: 'alerts',
-            name: 'Alerts',
-            description: 'Contextual alerts and banners',
-            status: 'coming-soon',
-            path: '/examples/alerts',
           },
         ],
       },
       {
-        id: 'motion',
-        name: 'Motion Components',
-        description: 'Advanced animation and interaction components',
+        id: 'examples',
+        name: 'Specialized examples',
+        description: 'Implemented demonstrations built from the exported components',
         components: [
           {
-            id: 'drawer',
-            name: 'Drawer',
-            description: 'Multi-directional sliding drawers with gestures',
+            id: 'smart-button',
+            name: 'SmartButton',
+            description:
+              'Button extension for intent, criticality and explicit context-derived adaptations',
             status: 'available',
-            path: '/examples/drawer',
+            path: '/examples/experience-demo',
           },
           {
-            id: 'command-palette',
-            name: 'Command Palette',
-            description: 'Advanced search interface with keyboard shortcuts',
+            id: 'confirmation-flow',
+            name: 'ConfirmationFlow',
+            description: 'Example confirmation composition using the current SmartButton API',
             status: 'available',
-            path: '/examples/command-palette',
+            path: '/examples/confirmation-flow',
           },
           {
             id: 'micro-interactions',
-            name: 'Micro-interactions',
-            description: 'Delightful micro-animations and hover effects',
-            status: 'pro',
+            name: 'Micro-interaction demos',
+            description: 'Interactive examples of hover, press and feedback motion',
+            status: 'available',
             path: '/examples/micro-interactions',
           },
           {
             id: 'page-transitions',
-            name: 'Page Transitions',
-            description: 'Smooth page and route transition animations',
-            status: 'pro',
+            name: 'Page transition demos',
+            description: 'Route motion examples with reduced-motion behavior',
+            status: 'available',
             path: '/examples/page-transitions',
           },
         ],
@@ -240,20 +270,18 @@ const Components = () => {
   const sidebarItems = useMemo(
     () => [
       {
-        id: 'experience-system',
-        label: 'Experience System',
-        description: 'Context-aware, adaptive components',
-        icon: <SparklesIcon width="16" height="16" />,
-        isPro: true,
-        isNew: true,
-        count: categories.find((cat) => cat.id === 'experience-system')?.components.length,
-      },
-      {
         id: 'ui-basics',
-        label: 'UI Basics',
-        description: 'Essential interactive elements',
+        label: 'Form Controls',
+        description: 'Button, input, select and choice controls',
         icon: <CubeIcon width="16" height="16" />,
         count: categories.find((cat) => cat.id === 'ui-basics')?.components.length,
+      },
+      {
+        id: 'display',
+        label: 'Display and Status',
+        description: 'Cards, loading and progress',
+        icon: <SwatchIcon width="16" height="16" />,
+        count: categories.find((cat) => cat.id === 'display')?.components.length,
       },
       {
         id: 'navigation',
@@ -270,12 +298,11 @@ const Components = () => {
         count: categories.find((cat) => cat.id === 'feedback')?.components.length,
       },
       {
-        id: 'motion',
-        label: 'Motion Components',
-        description: 'Advanced animation and interaction components',
+        id: 'examples',
+        label: 'Specialized Examples',
+        description: 'Experience and motion demonstrations',
         icon: <PlayIcon width="16" height="16" />,
-        isPro: true,
-        count: categories.find((cat) => cat.id === 'motion')?.components.length,
+        count: categories.find((cat) => cat.id === 'examples')?.components.length,
       },
     ],
     [categories]
@@ -316,7 +343,10 @@ const Components = () => {
     if (item.type === 'category') {
       handleCategoryChange(item.category as string);
     } else if (item.type === 'component') {
-      handleCategoryChange(item.category as string);
+      const component = categories
+        .flatMap((category) => category.components)
+        .find((candidate) => candidate.name === item.label);
+      if (component) navigate(component.path);
     }
   };
 
@@ -324,19 +354,13 @@ const Components = () => {
     switch (status) {
       case 'available':
         return <span className="status-badge status-badge--available">Free</span>;
-      case 'pro':
-        return <span className="status-badge status-badge--pro">Pro</span>;
-      case 'coming-soon':
-        return <span className="status-badge status-badge--coming-soon">Coming Soon</span>;
       default:
         return null;
     }
   };
 
   const handleComponentClick = (component: ComponentItem) => {
-    if (component.status === 'available' || component.status === 'pro') {
-      navigate(component.path);
-    }
+    navigate(component.path);
   };
 
   return (
@@ -353,7 +377,7 @@ const Components = () => {
 
       <Hero
         headline="Component Library"
-        description="Explore our comprehensive collection of UI components, featuring the new Experience System that creates context-aware, adaptive interfaces."
+        description="Browse the exported React components and implemented interactive examples in MUIK Free."
         backgroundColor="brand-light"
         borderRadius="lg"
         size="md"
@@ -402,7 +426,7 @@ const Components = () => {
                   >
                     <span className="nav-icon">{item.icon}</span>
                     <span className="nav-label">{item.label}</span>
-                    {item.isPro && <span className="pro-badge">Pro</span>}
+                    <span className="category-count">{item.count}</span>
                   </button>
                 ))}
               </nav>
@@ -423,7 +447,7 @@ const Components = () => {
                 {selectedCategoryData.components.map((component) => (
                   <div
                     key={component.id}
-                    className={`component-card-wrapper ${component.status === 'coming-soon' ? 'disabled' : ''}`}
+                    className="component-card-wrapper"
                     onClick={() => handleComponentClick(component)}
                   >
                     <Card className="component-card">
@@ -434,89 +458,15 @@ const Components = () => {
                       <p className="component-description">{component.description}</p>
 
                       <div className="component-actions">
-                        {component.status === 'available' && (
-                          <>
-                            <Button size="sm" variant="primary">
-                              View Component
-                            </Button>
-                            <Button size="sm" variant="outline">
-                              View Code
-                            </Button>
-                          </>
-                        )}
-                        {component.status === 'pro' && (
-                          <div className="pro-actions">
-                            <Button size="sm" variant="primary">
-                              View in Pro
-                            </Button>
-                            <Button size="sm" variant="outline">
-                              Preview
-                            </Button>
-                          </div>
-                        )}
-                        {component.status === 'coming-soon' && (
-                          <Button size="sm" variant="ghost">
-                            Coming Soon
-                          </Button>
-                        )}
+                        <Button size="sm" variant="primary">
+                          View Example
+                        </Button>
                       </div>
                     </Card>
                   </div>
                 ))}
               </div>
 
-              {/* Pro Value Proposition */}
-              {selectedCategory === 'motion' && (
-                <div className="pro-showcase">
-                  <Card className="cta-card" variant="icon" icon={SparklesIcon}>
-                    <h3>Motion Components - Pro Differentiator</h3>
-                    <p>
-                      Advanced motion components set the Pro version apart with sophisticated
-                      animations, gesture support, and delightful micro-interactions that elevate
-                      user experience.
-                    </p>
-                    <div className="pro-features">
-                      <div className="pro-feature">
-                        <BoltIcon width="16" height="16" />
-                        <div>
-                          <strong>Spring Physics:</strong> Natural, bouncy animations that feel
-                          responsive and modern
-                        </div>
-                      </div>
-                      <div className="pro-feature">
-                        <DevicePhoneMobileIcon width="16" height="16" />
-                        <div>
-                          <strong>Gesture Support:</strong> Touch and drag interactions optimized
-                          for mobile
-                        </div>
-                      </div>
-                      <div className="pro-feature">
-                        <SparklesIcon width="16" height="16" />
-                        <div>
-                          <strong>Micro-interactions:</strong> Delightful details and hover effects
-                          that users love
-                        </div>
-                      </div>
-                      <div className="pro-feature">
-                        <WrenchScrewdriverIcon width="16" height="16" />
-                        <div>
-                          <strong>Performance:</strong> Optimized animations that run smoothly at
-                          60fps
-                        </div>
-                      </div>
-                    </div>
-                    <div className="cta-actions">
-                      <Button
-                        variant="primary"
-                        size="md"
-                        onClick={() => navigate('/docs/design-tokens?category=motion')}
-                      >
-                        Explore Motion System →
-                      </Button>
-                    </div>
-                  </Card>
-                </div>
-              )}
             </section>
           )}
         </main>

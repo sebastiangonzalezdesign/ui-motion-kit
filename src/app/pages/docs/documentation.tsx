@@ -57,15 +57,12 @@ const Documentation = () => {
         {
           id: 'motion-system',
           label: 'Motion System',
-          description: 'Animation philosophy and best practices',
-          isPro: true,
+          description: 'Motion foundations and reduced-motion behavior',
         },
         {
           id: 'experience-system',
           label: 'Experience System',
-          description: 'Context-aware, adaptive components',
-          isPro: true,
-          isNew: true,
+          description: 'Specialized context-aware demo components',
         },
         {
           id: 'theming',
@@ -94,17 +91,14 @@ const Documentation = () => {
       {
         id: 'motion-system',
         label: 'Motion System',
-        description: 'Animation philosophy and best practices',
+        description: 'Motion foundations and reduced-motion behavior',
         icon: <PlayIcon width="16" height="16" />,
-        isPro: true,
       },
       {
         id: 'experience-system',
         label: 'Experience System',
-        description: 'Context-aware, adaptive components',
+        description: 'Specialized context-aware demo components',
         icon: <SparklesIcon width="16" height="16" />,
-        isPro: true,
-        isNew: true,
       },
       {
         id: 'theming',
@@ -142,24 +136,24 @@ const Documentation = () => {
   const tokenCustomizationCode = `// Override design tokens
 :root {
   /* Primary color customization */
-  --accent-primary: #your-brand-color;
-  --accent-secondary: #your-secondary-color;
+  --accent-primary: #2563eb;
+  --accent-secondary: #9333ea;
   
   /* Typography customization */
-  --font-family-base: 'Your Font', sans-serif;
-  --text-base: 1rem;
+  --font-family-ui: 'Inter', system-ui, sans-serif;
+  --font-size-base: 1rem;
   
   /* Spacing customization */
-  --space-unit: 0.5rem; /* Base unit for spacing scale */
+  --spacing-2: 0.5rem;
   
   /* Border radius customization */
-  --radius-base: 8px;
+  --border-radius-md: 8px;
 }
 
 /* Dark mode overrides */
 [data-theme="dark"] {
-  --surface-primary: #your-dark-bg;
-  --text-primary: #your-dark-text;
+  --background-primary: #111827;
+  --text-primary: #f9fafb;
 }`;
 
   const componentCustomizationCode = `// Override component styles using SCSS
@@ -186,39 +180,23 @@ const CustomButton = styled(Button)\`
   }
 \`;`;
 
-  const motionPhilosophyCode = `// Motion Design Principles
-const motionPrinciples = {
-  // 1. Purposeful - Every animation serves a purpose
-  purposeful: {
-    duration: "300ms", // Quick enough to not delay user
-    easing: "ease-out", // Feels natural and responsive
-  },
-  
-  // 2. Consistent - Use systematic timing and easing
-  consistent: {
-    durations: {
-      fast: "150ms",    // Micro-interactions (hover, focus)
-      normal: "300ms",  // Component transitions
-      slow: "500ms",    // Page transitions, complex animations
-    },
-    easings: {
-      inOut: "cubic-bezier(0.4, 0, 0.2, 1)", // Material Design
-      out: "cubic-bezier(0.0, 0, 0.2, 1)",   // Entering elements
-      in: "cubic-bezier(0.4, 0, 1, 1)",      // Exiting elements
-    }
-  },
-  
-  // 3. Delightful - Add personality without overdoing it
-  delightful: {
-    spring: {
-      stiffness: 300,
-      damping: 30,
-      mass: 1
-    }
-  }
-};`;
+  const motionPhilosophyCode = `@use '../../../styles/abstracts' as *;
 
-  const springPresetsCode = `// Pro: Spring Animation Presets
+.interactive-control {
+  transition-duration: motion-duration('fast');
+  transition-timing-function: motion-easing('ease-out');
+}
+
+.interactive-control {
+  @include motion('micro-interaction');
+
+  @include reduced-motion {
+    transition: none;
+    transform: none;
+  }
+}`;
+
+  const springPresetsCode = `// Local Framer Motion spring configuration
 import { motion } from 'framer-motion';
 
 // Gentle spring - subtle, polished
@@ -253,19 +231,17 @@ const stiffSpring = {
   const customThemeCode = `// Create a custom theme by overriding CSS custom properties
 :root {
   /* Custom color palette */
-  --color-primary: #3b82f6;
-  --color-secondary: #8b5cf6;
-  --color-accent: #f59e0b;
+  --brand-primary: #3b82f6;
+  --brand-secondary: #8b5cf6;
+  --accent-primary: #3b82f6;
   
   /* Custom spacing scale */
-  --space-unit: 0.5rem;
-  --space-xs: calc(var(--space-unit) * 0.5);
-  --space-sm: var(--space-unit);
-  --space-md: calc(var(--space-unit) * 2);
-  --space-lg: calc(var(--space-unit) * 3);
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
   
   /* Custom typography */
-  --font-family-base: 'Inter', system-ui, sans-serif;
+  --font-family-ui: 'Inter', system-ui, sans-serif;
   --font-size-base: 1rem;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -274,16 +250,15 @@ const stiffSpring = {
 
 /* Dark theme overrides */
 [data-theme="dark"] {
-  --surface-primary: #1a1a1a;
-  --surface-secondary: #2a2a2a;
+  --background-primary: #111827;
+  --background-secondary: #1f2937;
   --text-primary: #ffffff;
   --text-secondary: #a3a3a3;
 }`;
 
   // Experience System Code Examples
   const experienceSystemIntroCode = `// Traditional Button vs Smart Button
-import { Button } from '../../../components/primitives';
-import { SmartButton } from '../../../components/primitives';
+import { Button, SmartButton } from './src/components/primitives';
 
 // Old way: Just visual variants
 <Button variant="primary">Save</Button>
@@ -311,7 +286,7 @@ import { SmartButton } from '../../../components/primitives';
 </SmartButton>`;
 
   const experienceContextCode = `// Experience Context Provider Setup
-import { ExperienceProvider } from '../../../utils/experience-context';
+import { ExperienceProvider } from './src/utils/experience-context';
 
 const experienceConfig = {
   adaptationRules: [
@@ -341,6 +316,8 @@ const experienceConfig = {
   ],
   enableUsageTracking: true,
   enableAutomaticAdaptation: true,
+  enablePredictiveLoading: false,
+  enableSmartBatching: false,
 };
 
 function App() {
@@ -352,8 +329,8 @@ function App() {
 }`;
 
   const adaptiveComponentCode = `// Components that adapt to user context
-import { useExperienceContext } from '../../../utils/experience-context';
-import { SmartButton } from '../../../components/primitives';
+import { useExperienceContext } from './src/utils/experience-context';
+import { SmartButton } from './src/components/primitives';
 
 function AdaptiveInterface() {
   const { context } = useExperienceContext();
@@ -380,7 +357,7 @@ function AdaptiveInterface() {
 // Instead of asking "How should this look?"
 // Ask "What is the user trying to accomplish?"
 
-import { SmartButton } from '../../../components/primitives';
+import { SmartButton } from './src/components/primitives';
 
 const UserIntentExamples = () => (
   <div>
@@ -414,8 +391,8 @@ const UserIntentExamples = () => (
   </div>
 );`;
 
-  const learningSystemCode = `// Components that learn from user behavior
-import { SmartButton } from '../../../components/primitives';
+  const learningSystemCode = `// Track local interactions through the provider context
+import { SmartButton } from './src/components/primitives';
 
 function LearningComponent() {
   return (
@@ -439,12 +416,9 @@ function LearningComponent() {
   );
 }
 
-// Learning behaviors:
-// - If users frequently misclick destructive actions,
-//   the button becomes less prominent
-// - Mobile users automatically get larger touch targets
-// - First-time users see more guidance
-// - Power users get streamlined interfaces`;
+// The provider stores aggregate counts in component state.
+// It does not persist or send user data, train a model, or guarantee
+// an autonomous interface change for every interaction.`;
 
   return (
     <div className="design-tokens-page">
@@ -452,14 +426,14 @@ function LearningComponent() {
       <Breadcrumb
         items={[
           { label: 'Home', path: '/' },
-          { label: 'Documentation', path: '/docs/documentation' },
+          { label: 'Documentation', path: '/docs' },
         ]}
         className="documentation-breadcrumb"
       />
 
       <Hero
         headline="Documentation"
-        description="Complete guide to Motion UI Kit components and design system. Start building with our professionally crafted components, or explore the advanced Experience System for adaptive interfaces."
+        description="Source-accurate guidance for MUIK Free components, design tokens, motion, theming, and the specialized Experience System demo."
         backgroundColor="brand-light"
         size="md"
         showIllustrations={false}
@@ -507,8 +481,6 @@ function LearningComponent() {
                   >
                     <span className="nav-icon">{item.icon}</span>
                     <span className="nav-label">{item.label}</span>
-                    {item.isPro && <span className="pro-badge">Pro</span>}
-                    {item.isNew && <span className="new-badge">New</span>}
                   </button>
                 ))}
               </nav>
@@ -536,7 +508,8 @@ function LearningComponent() {
                     <h3>Installation</h3>
                   </div>
                   <p>
-                    Motion UI Kit Free is distributed as a public source repository:
+                   Motion UI Kit Free is a public source repository, not an npm package. Use
+                   Node.js <code>^20.19.0 or &gt;=22.12.0</code> and npm <code>&gt;=10</code>.
                   </p>
                   <CodePreview
                     title="Source Repository Installation"
@@ -565,26 +538,21 @@ import { Button } from './src/components/primitives';`}
                     <AcademicCapIcon className="section-icon" />
                     <h3>Setup</h3>
                   </div>
-                  <p>Start using Motion UI Kit components in your project:</p>
+                  <p>Use the public category barrels inside this repository:</p>
                   <CodePreview
                     title="Basic Setup"
                     preview={
                       <div className="setup-preview">
                         <p>
-                          Import components directly from the codebase or copy the component files
-                          you need.
+                          Import from the component barrels or copy the required component and
+                          style source into another project.
                         </p>
                       </div>
                     }
-                    code={`// Import components from your project structure
-import { Button } from '../../../components/primitives';
-import { Card } from '../../../components/primitives';
-import { Hero } from '../../components/Hero/Hero';
-import { ThemeToggle } from '../../components/ThemeToggle/ThemeToggle';
-
-// All components use SCSS with design system tokens
-// Components are styled with CSS custom properties for theming
-// No additional CSS imports needed - styles are included with components`}
+                    code={`import { Button, Card, Input } from './src/components/primitives';
+import { Modal, ToastProvider } from './src/components/feedback';
+import { Breadcrumb, Drawer, Tabs } from './src/components/navigation';
+import './src/styles/main.scss';`}
                   />
                 </Card>
 
@@ -599,12 +567,12 @@ import { ThemeToggle } from '../../components/ThemeToggle/ThemeToggle';
                     preview={
                       <div className="first-component-preview">
                         <Button size="md">My First Button</Button>
-                        <p style={{ marginTop: '$space-md', color: 'var(--text-secondary)' }}>
-                          A button with built-in hover animations and accessibility features.
+                        <p style={{ marginTop: 'var(--spacing-md)', color: 'var(--text-secondary)' }}>
+                          A button with native attributes, visible focus, and reduced-motion-aware feedback.
                         </p>
                       </div>
                     }
-                    code={`import { Button } from '../../../components/primitives';
+                    code={`import { Button } from './src/components/primitives';
 
 function MyComponent() {
   return (
@@ -617,10 +585,10 @@ function MyComponent() {
                 </Card>
 
                 <Card className="doc-card">
-                  <h3>🧠 Experience System (Pro)</h3>
-                  <div className="new-badge">New</div>
+                  <h3>Experience System Demo</h3>
                   <p>
-                    Upgrade to smart components that understand user intent and adapt to context:
+                    The public source includes a specialized SmartButton and ExperienceProvider
+                    example, demonstrated separately from the core component system.
                   </p>
                   <CodePreview
                     title="Smart Components"
@@ -629,30 +597,30 @@ function MyComponent() {
                         <div className="experience-feature">
                           <SparklesIcon width="20" height="20" />
                           <div>
-                            <strong>Intent-Driven</strong>
-                            <p>Components understand what users are trying to accomplish</p>
+                            <strong>Intent metadata</strong>
+                            <p>SmartButton accepts intent and criticality props</p>
                           </div>
                         </div>
                         <div className="experience-feature">
                           <CubeIcon width="20" height="20" />
                           <div>
-                            <strong>Context-Aware</strong>
+                            <strong>Context-aware example</strong>
                             <p>
-                              Automatically adapts to device, accessibility needs, and user type
+                              Adjusts selected props from device and accessibility context
                             </p>
                           </div>
                         </div>
                         <div className="experience-feature">
                           <DocumentTextIcon width="20" height="20" />
                           <div>
-                            <strong>Learning System</strong>
-                            <p>Improves over time based on user behavior patterns</p>
+                            <strong>Usage tracking</strong>
+                            <p>Collects local interaction patterns through the demo context</p>
                           </div>
                         </div>
                       </div>
                     }
-                    code={`import { SmartButton } from '../../../components/primitives';
-import { ExperienceProvider } from '../../../utils/experience-context';
+                    code={`import { SmartButton } from './src/components/primitives';
+import { ExperienceProvider } from './src/utils/experience-context';
 
 const experienceConfig = {
   adaptationRules: [
@@ -769,10 +737,9 @@ function App() {
             <section className="token-section">
               <div className="section-header">
                 <h2>Motion System</h2>
-                <div className="pro-badge">Pro Feature</div>
                 <p>
-                  Understand our motion design philosophy and learn to create delightful, purposeful
-                  animations that enhance user experience.
+                  Review the implemented Sass motion foundations, component transitions, and
+                  reduced-motion behavior.
                 </p>
               </div>
 
@@ -807,12 +774,15 @@ function App() {
                     <RocketLaunchIcon className="section-icon" />
                     <h3>Spring Presets</h3>
                   </div>
-                  <p>Pre-configured spring animations for common use cases:</p>
+                  <p>Local Framer Motion spring configurations for common use cases:</p>
                   <CodePreview
                     title="Spring Animation System"
                     preview={
                       <div className="spring-preview">
-                        <p>Hover the buttons to feel different spring characteristics:</p>
+                        <p>
+                          Apply the displayed spring objects to Framer Motion elements. These
+                          buttons keep the native MUIK component behavior.
+                        </p>
                         <div className="spring-examples">
                           <Button size="sm" style={{ marginRight: '0.5rem' }}>
                             Gentle Spring
@@ -831,12 +801,13 @@ function App() {
                 <Card className="doc-card">
                   <div className="card-header-with-icon">
                     <SparklesIcon className="section-icon" />
-                    <h3>Semantic Motion with Experience System</h3>
+                    <h3>Reduced-Motion Architecture</h3>
                   </div>
-                  <div className="new-badge">Enhanced</div>
-                  <p>Motion that adapts to user context and behavior patterns:</p>
+                  <p>
+                    Framer Motion uses a runtime preference adapter and component-local policies:
+                  </p>
                   <CodePreview
-                    title="Context-Aware Motion"
+                    title="Reduced-Motion Handling"
                     preview={
                       <div className="semantic-motion-preview">
                         <div className="motion-example">
@@ -849,42 +820,25 @@ function App() {
                           <strong>Emphasis motion:</strong> Draw attention when needed
                         </div>
                         <div className="motion-example">
-                          <strong>Adaptive timing:</strong> Faster for power users, gentler for
-                          first-time users
+                          <strong>Reduced motion:</strong> Immediate or static states without
+                          unnecessary travel
                         </div>
                       </div>
                     }
-                    code={`// Semantic motion roles that adapt to user context
-const motionSemantics = {
-  'micro-interaction': {
-    duration: context.userType === 'power-user' ? '100ms' : '150ms',
-    easing: 'ease-emphasized',
-  },
-  'entrance': {
-    duration: context.reducedMotion ? '150ms' : '300ms',
-    easing: 'ease-decelerate',
-  },
-  'emphasis': {
-    duration: context.device === 'mobile' ? '200ms' : '400ms',
-    easing: 'ease-spring',
-  },
-  'feedback': {
-    duration: '250ms',
-    easing: context.accessibilityNeeds.reducedMotion 
-      ? 'ease-out' 
-      : 'ease-emphasized',
-  }
-};
+                    code={`import { useReducedMotionPreference } from './src/utils/motion';
 
-// Usage with Experience System
-<SmartButton
-  intent="primary-action"
-  motion="micro-interaction"  // Automatically adapts based on context
-  adaptToUser={true}
->
-  Save Changes
-</SmartButton>`}
+const shouldReduceMotion = useReducedMotionPreference();
+
+<motion.div
+  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+/>`}
                   />
+                  <p className="section-note">
+                    Reviewed CSS utilities explicitly stop decorative animation. A temporary
+                    global 0.01ms fallback remains for legacy transitions.
+                  </p>
                 </Card>
               </div>
             </section>
@@ -895,11 +849,9 @@ const motionSemantics = {
             <section className="token-section">
               <div className="section-header">
                 <h2>Experience System</h2>
-                <div className="pro-badge">Pro Feature</div>
-                <div className="new-badge">New</div>
                 <p>
-                  Revolutionary approach to component design. Build components that understand user
-                  intent, adapt to context, and learn from behavior patterns.
+                  A specialized public demo of intent-driven components and local interaction
+                  tracking. It is not the core positioning for the MUIK component library.
                 </p>
               </div>
 
@@ -907,11 +859,13 @@ const motionSemantics = {
                 <Card className="doc-card">
                   <div className="card-header-with-icon">
                     <CpuChipIcon className="section-icon" />
-                    <h3>Philosophy: Beyond Static Components</h3>
+                    <h3>Intent and Context</h3>
                   </div>
-                  <p>Traditional component libraries ask "How should this look?"</p>
                   <p>
-                    <strong>Experience Systems ask "What is the user trying to accomplish?"</strong>
+                    <strong>
+                      The demo adds intent metadata and context-driven prop adjustments to a
+                      standard Button.
+                    </strong>
                   </p>
 
                   <div className="philosophy-comparison">
@@ -930,13 +884,13 @@ const motionSemantics = {
                         <li>Intent-driven components</li>
                         <li>Context-aware adaptation</li>
                         <li>User-focused APIs</li>
-                        <li>Behavioral intelligence priority</li>
+                        <li>Local usage metadata</li>
                       </ul>
                     </div>
                   </div>
 
                   <CodePreview
-                    title="Traditional vs Experience System"
+                    title="Button vs SmartButton"
                     preview={
                       <div className="experience-comparison-preview">
                         <div className="old-way">
@@ -967,12 +921,12 @@ const motionSemantics = {
                     preview={
                       <div className="setup-preview">
                         <p>
-                          Wrap your app with ExperienceProvider to enable context-aware components
+                          Wrap the demo with ExperienceProvider to provide the current context
                         </p>
                         <div className="feature-list">
                           <div>✅ Automatic device detection</div>
                           <div>✅ Accessibility preference detection</div>
-                          <div>✅ User behavior tracking</div>
+                          <div>✅ In-memory usage counters</div>
                           <div>✅ Component adaptation rules</div>
                         </div>
                       </div>
@@ -987,7 +941,7 @@ const motionSemantics = {
                     <h3>Intent-Driven Design</h3>
                   </div>
                   <p>
-                    Components understand <em>what</em> users are trying to accomplish:
+                    Developers declare the intent and criticality of an action:
                   </p>
                   <CodePreview
                     title="Intent-Based Components"
@@ -1020,7 +974,7 @@ const motionSemantics = {
                     <Cog6ToothIcon className="section-icon" />
                     <h3>Adaptive Components</h3>
                   </div>
-                  <p>Components that automatically adapt based on user context:</p>
+                  <p>The demo can adjust selected button props from the supplied user context:</p>
                   <CodePreview
                     title="Context-Aware Adaptation"
                     preview={
@@ -1036,8 +990,7 @@ const motionSemantics = {
                           <strong>⚡ Power Users:</strong> Streamlined interfaces, advanced features
                         </div>
                         <div className="adaptation-example">
-                          <strong>♿ Accessibility:</strong> Reduced motion, high contrast, larger
-                          fonts
+                          <strong>♿ Accessibility:</strong> Reduced motion and large-font context
                         </div>
                       </div>
                     }
@@ -1048,11 +1001,11 @@ const motionSemantics = {
                 <Card className="doc-card">
                   <div className="card-header-with-icon">
                     <AcademicCapIcon className="section-icon" />
-                    <h3>Learning System</h3>
+                    <h3>Interaction Tracking</h3>
                   </div>
-                  <p>Components that learn from user behavior and improve over time:</p>
+                  <p>SmartButton can report interactions and increment local usage counters:</p>
                   <CodePreview
-                    title="Behavioral Learning"
+                    title="Interaction Metadata"
                     preview={
                       <div className="learning-preview">
                         <div className="learning-example">
@@ -1063,10 +1016,10 @@ const motionSemantics = {
                           misclicked actions
                         </div>
                         <div className="learning-example">
-                          <strong>Optimization:</strong> Adapt layouts based on success rates
+                          <strong>Current scope:</strong> Aggregate counts in provider state
                         </div>
                         <div className="learning-example">
-                          <strong>Personalization:</strong> Remember user preferences and behaviors
+                          <strong>Persistence:</strong> Not included by the demo provider
                         </div>
                       </div>
                     }
@@ -1081,11 +1034,11 @@ const motionSemantics = {
                   </div>
                   <p>Experience the system in action with our interactive demonstration:</p>
                   <div className="demo-link-container">
-                    <Link to="/experience-demo" className="demo-link">
+                    <Link to="/examples/experience-demo" className="demo-link">
                       <SparklesIcon width="20" height="20" />
                       Open Experience System Demo
                       <span className="demo-description">
-                        See components adapt in real-time based on user context
+                        Inspect the current intent, device and interaction demo
                       </span>
                     </Link>
                   </div>
@@ -1099,7 +1052,7 @@ const motionSemantics = {
                   <div className="implementation-steps">
                     <div className="step">
                       <h4>1. Basic Setup</h4>
-                      <p>Copy the ExperienceProvider from utils/experience-context.ts</p>
+                      <p>Import ExperienceProvider from src/utils/experience-context.ts</p>
                     </div>
                     <div className="step">
                       <h4>2. Replace Components</h4>
@@ -1110,8 +1063,8 @@ const motionSemantics = {
                       <p>Add intent and criticality props to clarify component purpose</p>
                     </div>
                     <div className="step">
-                      <h4>4. Enable Learning</h4>
-                      <p>Turn on usage tracking and behavioral adaptation in config</p>
+                      <h4>4. Enable Tracking</h4>
+                      <p>Optionally enable the provider's in-memory usage counters</p>
                     </div>
                     <div className="step">
                       <h4>5. Customize Rules</h4>
@@ -1149,12 +1102,12 @@ const motionSemantics = {
                         <div className="theme-toggle-demo">
                           <ThemeToggle />
                           <span className="toggle-description">
-                            Theme toggle with smooth animations
+                            Theme toggle with native keyboard and reduced-motion behavior
                           </span>
                         </div>
                       </div>
                     }
-                    code={`import ThemeToggle from '../../components/ThemeToggle/ThemeToggle';
+                    code={`import ThemeToggle from './src/app/components/ThemeToggle/ThemeToggle';
 
 function App() {
   return (
@@ -1170,7 +1123,7 @@ function App() {
 // The ThemeToggle component automatically:
 // - Persists theme choice in localStorage
 // - Applies theme to document.documentElement
-// - Includes smooth animations between states
+// - Removes unnecessary icon motion when reduced motion is enabled
 // - Supports keyboard navigation`}
                   />
                 </Card>
@@ -1244,30 +1197,6 @@ function App() {
         </div>
       </section>
 
-      {/* Pro Feature CTA */}
-      <div className="pro-feature-cta">
-        <Card className="cta-card">
-          <h3>
-            <SparklesIcon width="24" height="24" />
-            Upgrade to Pro
-          </h3>
-          <p>
-            Unlock advanced motion components, semantic motion tokens, and enterprise-ready design
-            patterns. Take your projects to the next level with professional-grade animations.
-          </p>
-          <div className="cta-actions">
-            <Button
-              variant="primary"
-              size="md"
-              onClick={() =>
-                window.open('https://sebastiangonzalez.design/motion-ui-kit', '_blank')
-              }
-            >
-              Get Pro →
-            </Button>
-          </div>
-        </Card>
-      </div>
     </div>
   );
 };

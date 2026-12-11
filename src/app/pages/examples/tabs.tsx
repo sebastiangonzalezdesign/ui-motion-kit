@@ -17,7 +17,9 @@ import {
 const TabsPage: React.FC = () => {
   const [variant, setVariant] = useState<'default' | 'pills' | 'underline' | 'bordered'>('default');
 
-  const basicTabsCode = `<Tabs defaultValue="overview">
+  const basicTabsCode = `import { Tabs, TabList, TabTrigger, TabContent } from './src/components/navigation';
+
+<Tabs defaultValue="overview">
   <TabList aria-label="Product Information">
     <TabTrigger value="overview">Overview</TabTrigger>
     <TabTrigger value="specs">Specifications</TabTrigger>
@@ -60,7 +62,17 @@ const TabsPage: React.FC = () => {
   </TabContent>
 </Tabs>`;
 
-  const variantsCode = `// Pills variant
+  const variantsCode = `// Controlled tabs
+const [activeTab, setActiveTab] = useState('tab1');
+
+<Tabs value={activeTab} onValueChange={setActiveTab} variant="pills">
+  <TabList aria-label="Sections">
+    <TabTrigger value="tab1">Tab 1</TabTrigger>
+    <TabTrigger value="tab2">Tab 2</TabTrigger>
+  </TabList>
+</Tabs>
+
+// Pills variant
 <Tabs defaultValue="tab1" variant="pills">
   <TabList>
     <TabTrigger value="tab1">Tab 1</TabTrigger>
@@ -153,8 +165,8 @@ const TabsPage: React.FC = () => {
                 <div className="tab-demo-content">
                   <h3>Product Overview</h3>
                   <p>
-                    This is a comprehensive overview of our premium product. It includes detailed
-                    information about the main features, benefits, and use cases.
+                    This example tab contains representative product information, features,
+                    benefits, and use cases for demonstrating the Tabs API.
                   </p>
                   <ul>
                     <li>High-quality materials and construction</li>
@@ -409,7 +421,7 @@ const TabsPage: React.FC = () => {
                 <div>
                   <h4 className="heading-sm text-primary mb-2">Accessible</h4>
                   <p className="text-secondary margin-0">
-                    Full keyboard navigation, ARIA support, and WCAG 2.1 AA compliance
+                    Arrow, Home, End and disabled-tab handling with tab, tablist and tabpanel roles
                   </p>
                 </div>
               </div>
@@ -420,7 +432,7 @@ const TabsPage: React.FC = () => {
                 <div>
                   <h4 className="heading-sm text-primary mb-2">Customizable</h4>
                   <p className="text-secondary margin-0">
-                    Multiple variants and orientation options to fit any design
+                    Four visual variants and horizontal or vertical keyboard orientation
                   </p>
                 </div>
               </div>
@@ -464,7 +476,7 @@ const TabsPage: React.FC = () => {
                 <div>
                   <h4 className="heading-sm text-primary mb-2">Animated</h4>
                   <p className="text-secondary margin-0">
-                    Smooth transitions with Framer Motion and spring physics
+                    Reduced-motion-aware tab indicators and content transitions
                   </p>
                 </div>
               </div>

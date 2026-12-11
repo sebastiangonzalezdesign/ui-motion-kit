@@ -49,7 +49,7 @@ const MotionShowcase = () => {
         >
           <h2 className="text-heading-xl">Motion Tokens in Action</h2>
           <p className="text-body-lg">
-            Systematized motion design with semantic timing and easing tokens
+            Explore implemented timing and easing patterns in real component examples
           </p>
         </motion.div>
 

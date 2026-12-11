@@ -1,8 +1,9 @@
 import React from 'react';
-import { CommandPalette, useCommandPalette } from '../../../components/navigation/CommandPalette';
+import { CommandPalette, useCommandPalette } from '../../../components/navigation';
 import { Button } from '../../../components/primitives';
 import { Card } from '../../../components/primitives';
 import { Breadcrumb } from '../../../components/navigation';
+import { CodePreview } from '../../components';
 import Hero from '../../components/Hero/Hero';
 import {
   MagnifyingGlassIcon,
@@ -80,6 +81,14 @@ const CommandPalettePage: React.FC = () => {
       keywords: ['search', 'find', 'components'],
       action: () => console.log('Search components'),
     },
+    {
+      id: 'disabled-example',
+      title: 'Disabled command example',
+      description: 'Unavailable commands remain visible and are skipped by arrow navigation',
+      category: 'Help',
+      disabled: true,
+      action: () => undefined,
+    },
   ];
 
   return (
@@ -87,7 +96,7 @@ const CommandPalettePage: React.FC = () => {
       <Breadcrumb />
       <Hero
         headline="Command Palette"
-        description="A searchable command interface that helps users quickly find and execute actions throughout your application. Features fuzzy search, keyboard navigation, and global shortcuts."
+        description="A controlled command dialog with fuzzy search, global shortcuts, active-descendant selection, and disabled command handling."
         size="md"
         backgroundColor="brand-medium"
         borderRadius="md"
@@ -145,6 +154,32 @@ const CommandPalettePage: React.FC = () => {
           </Card>
         </div>
       </div>
+
+      <CodePreview
+        title="Controlled and uncontrolled state"
+        preview={
+          <Button onClick={commandPalette.open} variant="outline">
+            Open controlled palette
+          </Button>
+        }
+        code={`import { CommandPalette, useCommandPalette } from './src/components/navigation';
+
+// Controlled
+const palette = useCommandPalette();
+<CommandPalette
+  isOpen={palette.isOpen}
+  onOpen={palette.open}
+  onClose={palette.close}
+  commands={commands}
+/>;
+
+// Uncontrolled
+<CommandPalette
+  defaultOpen
+  onClose={() => {}}
+  commands={commands}
+/>;`}
+      />
 
       <section className="features-section">
         <h2>Key Features</h2>
@@ -222,7 +257,7 @@ const CommandPalettePage: React.FC = () => {
               <div>
                 <h4 className="benefit-title">Accessible</h4>
                 <p className="benefit-description">
-                  Screen reader friendly with proper ARIA labels
+                  Dialog, listbox, combobox, active-descendant and named-label semantics
                 </p>
               </div>
             </div>
@@ -236,7 +271,12 @@ const CommandPalettePage: React.FC = () => {
         onClose={commandPalette.close}
         commands={commands}
         placeholder="Search commands..."
+        aria-label="Component command palette"
+        aria-describedby="command-palette-description"
       />
+      <p id="command-palette-description" className="sr-only">
+        Use arrow keys to select an available command and Enter to run it.
+      </p>
     </div>
   );
 };

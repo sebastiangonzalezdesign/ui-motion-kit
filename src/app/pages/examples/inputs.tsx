@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Input } from '../../../components/primitives';
+import { Checkbox, Input, Select } from '../../../components/primitives';
 import { CodePreview } from '../../components';
 import { Hero } from '../../components';
 import { Breadcrumb } from '../../../components/navigation';
@@ -16,6 +16,8 @@ const Inputs = () => {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState<Record<string, boolean>>({});
+  const [country, setCountry] = useState('');
+  const [termsAccepted, setTermsAccepted] = useState(false);
 
   const handleInputChange = (field: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({ ...prev, [field]: e.target.value }));
@@ -75,6 +77,7 @@ const Inputs = () => {
         preview={
           <div style={{ maxWidth: '400px' }}>
             <Input
+              id="profile-name"
               label="Full Name"
               value={formData.name}
               onChange={handleInputChange('name')}
@@ -82,13 +85,14 @@ const Inputs = () => {
             />
           </div>
         }
-        code={`import { Input } from '../../../components/primitives';
+        code={`        import { Input } from './src/components/primitives';
 
 function BasicInputExample() {
   const [name, setName] = useState('');
 
   return (
     <Input
+      id="profile-name"
       label="Full Name"
       placeholder="Enter your full name"
       value={name}
@@ -104,6 +108,7 @@ function BasicInputExample() {
         preview={
           <div style={{ maxWidth: '400px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <Input
+              id="email-address"
               label="Email Address"
               type="email"
               icon="email"
@@ -114,6 +119,7 @@ function BasicInputExample() {
               loading={loading.email}
             />
             <Input
+              id="phone-number"
               label="Phone Number"
               type="tel"
               icon="phone"
@@ -121,6 +127,7 @@ function BasicInputExample() {
               onChange={handleInputChange('phone')}
             />
             <Input
+              id="site-search"
               label="Search"
               type="search"
               icon="search"
@@ -131,7 +138,7 @@ function BasicInputExample() {
             />
           </div>
         }
-        code={`import { Input } from '../../../components/primitives';
+        code={`        import { Input } from './src/components/primitives';
 
 function IconInputExample() {
   const [formData, setFormData] = useState({
@@ -143,6 +150,7 @@ function IconInputExample() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Input
+        id="email-address"
         label="Email Address"
         type="email"
         icon="email"
@@ -151,6 +159,7 @@ function IconInputExample() {
         onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
       />
       <Input
+        id="phone-number"
         label="Phone Number"
         type="tel"
         icon="phone"
@@ -159,6 +168,7 @@ function IconInputExample() {
         onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
       />
       <Input
+        id="site-search"
         label="Search"
         type="search"
         icon="search"
@@ -185,6 +195,7 @@ function IconInputExample() {
                 style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '400px' }}
               >
                 <Input
+                  id="floating-email"
                   label="Email Address"
                   labelVariant="floating"
                   variant="outlined"
@@ -194,6 +205,7 @@ function IconInputExample() {
                   onChange={handleInputChange('email')}
                 />
                 <Input
+                  id="floating-name"
                   label="Full Name"
                   labelVariant="floating"
                   variant="filled"
@@ -202,6 +214,7 @@ function IconInputExample() {
                   onChange={handleInputChange('name')}
                 />
                 <Input
+                  id="floating-search"
                   label="Search"
                   labelVariant="floating"
                   variant="default"
@@ -218,6 +231,7 @@ function IconInputExample() {
                 style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '400px' }}
               >
                 <Input
+                  id="fixed-email"
                   label="Email Address"
                   labelVariant="fixed"
                   variant="outlined"
@@ -228,6 +242,7 @@ function IconInputExample() {
                   onChange={handleInputChange('email')}
                 />
                 <Input
+                  id="fixed-phone"
                   label="Phone Number"
                   labelVariant="fixed"
                   variant="filled"
@@ -240,7 +255,7 @@ function IconInputExample() {
             </div>
           </div>
         }
-        code={`import { Input } from '../../../components/primitives';
+        code={`        import { Input } from './src/components/primitives';
 
 function LabelVariantsExample() {
   const [formData, setFormData] = useState({
@@ -256,6 +271,7 @@ function LabelVariantsExample() {
       <div>
         <h4>Floating Labels</h4>
         <Input
+          id="floating-email"
           label="Email Address"
           labelVariant="floating"
           variant="outlined"
@@ -265,6 +281,7 @@ function LabelVariantsExample() {
           onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
         />
         <Input
+          id="floating-name"
           label="Full Name"
           labelVariant="floating"
           variant="filled"
@@ -278,6 +295,7 @@ function LabelVariantsExample() {
       <div>
         <h4>Fixed Labels</h4>
         <Input
+          id="fixed-email"
           label="Email Address"
           labelVariant="fixed"
           variant="outlined"
@@ -288,6 +306,7 @@ function LabelVariantsExample() {
           onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
         />
         <Input
+          id="fixed-phone"
           label="Phone Number"
           labelVariant="fixed"
           variant="filled"
@@ -303,10 +322,92 @@ function LabelVariantsExample() {
       />
 
       <CodePreview
+        title="Select and Checkbox State"
+        preview={
+          <div style={{ maxWidth: '400px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <Select
+              id="country-controlled"
+              label="Country"
+              value={country}
+              onChange={(event) => setCountry(event.target.value)}
+              options={[
+                { value: 'co', label: 'Colombia' },
+                { value: 'us', label: 'United States' },
+                { value: 'es', label: 'Spain' },
+              ]}
+              hint="Controlled with a native select value"
+            />
+            <Select
+              id="country-uncontrolled"
+              label="Preferred region"
+              defaultValue="us"
+              options={[
+                { value: 'us', label: 'United States' },
+                { value: 'eu', label: 'European Union' },
+              ]}
+            />
+            <Checkbox
+              id="terms-controlled"
+              label="Accept the terms"
+              description="Controlled checkbox state"
+              checked={termsAccepted}
+              onChange={(event) => setTermsAccepted(event.target.checked)}
+            />
+            <Checkbox
+              id="billing-indeterminate"
+              label="Billing options"
+              description="At least one option is selected"
+              defaultChecked
+              indeterminate
+            />
+            <Checkbox
+              id="archive-records"
+              label="Archive records"
+              error="Archiving is unavailable for this account"
+              disabled
+            />
+          </div>
+        }
+        code={`import { Checkbox, Select } from './src/components/primitives';
+
+const [country, setCountry] = useState('');
+const [accepted, setAccepted] = useState(false);
+
+<Select
+  label="Country"
+  value={country}
+  onChange={(event) => setCountry(event.target.value)}
+  options={[
+    { value: 'co', label: 'Colombia' },
+    { value: 'us', label: 'United States' },
+  ]}
+/>
+
+<Select
+  label="Preferred region"
+  defaultValue="us"
+  options={[{ value: 'us', label: 'United States' }]}
+/>
+
+<Checkbox
+  label="Accept the terms"
+  checked={accepted}
+  onChange={(event) => setAccepted(event.target.checked)}
+/>
+
+<Checkbox
+  label="Billing options"
+  defaultChecked
+  indeterminate
+/>`}
+      />
+
+      <CodePreview
         title="Password Input with Validation"
         preview={
           <div style={{ maxWidth: '400px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <Input
+              id="account-password"
               label="Password"
               type="password"
               icon="password"
@@ -317,6 +418,7 @@ function LabelVariantsExample() {
               hint="Password must be at least 8 characters"
             />
             <Input
+              id="confirm-password"
               label="Confirm Password"
               type="password"
               icon="password"
@@ -335,7 +437,7 @@ function LabelVariantsExample() {
             />
           </div>
         }
-        code={`import { Input } from '../../../components/primitives';
+        code={`        import { Input } from './src/components/primitives';
 
 function PasswordInputExample() {
   const [password, setPassword] = useState('');
@@ -353,6 +455,7 @@ function PasswordInputExample() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Input
+        id="account-password"
         label="Password"
         type="password"
         icon="password"
@@ -364,6 +467,7 @@ function PasswordInputExample() {
         hint="Password must be at least 8 characters"
       />
       <Input
+        id="confirm-password"
         label="Confirm Password"
         type="password"
         icon="password"
@@ -395,9 +499,9 @@ function PasswordInputExample() {
               <div
                 style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '400px' }}
               >
-                <Input label="Small Input" size="sm" icon="user" />
-                <Input label="Medium Input (Default)" size="md" icon="user" />
-                <Input label="Large Input" size="lg" icon="user" />
+                <Input id="input-small" label="Small Input" size="sm" icon="user" />
+                <Input id="input-medium" label="Medium Input (Default)" size="md" icon="user" />
+                <Input id="input-large" label="Large Input" size="lg" icon="user" />
               </div>
             </div>
 
@@ -406,14 +510,14 @@ function PasswordInputExample() {
               <div
                 style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '400px' }}
               >
-                <Input label="Default Variant" variant="default" />
-                <Input label="Outlined Variant" variant="outlined" />
-                <Input label="Filled Variant" variant="filled" />
+                <Input id="input-default" label="Default Variant" variant="default" />
+                <Input id="input-outlined" label="Outlined Variant" variant="outlined" />
+                <Input id="input-filled" label="Filled Variant" variant="filled" />
               </div>
             </div>
           </div>
         }
-        code={`import { Input } from '../../../components/primitives';
+        code={`        import { Input } from './src/components/primitives';
 
 function InputVariantsExample() {
   return (
@@ -421,17 +525,17 @@ function InputVariantsExample() {
       {/* Sizes */}
       <div>
         <h4>Sizes</h4>
-        <Input size="sm" label="Small Input" placeholder="Small size" />
-        <Input size="md" label="Medium Input" placeholder="Medium size" />
-        <Input size="lg" label="Large Input" placeholder="Large size" />
+        <Input id="input-small" size="sm" label="Small Input" placeholder="Small size" />
+        <Input id="input-medium" size="md" label="Medium Input" placeholder="Medium size" />
+        <Input id="input-large" size="lg" label="Large Input" placeholder="Large size" />
       </div>
 
       {/* Variants */}
       <div>
         <h4>Variants</h4>
-        <Input variant="default" label="Default" placeholder="Default style" />
-        <Input variant="outlined" label="Outlined" placeholder="Outlined style" />
-        <Input variant="filled" label="Filled" placeholder="Filled style" />
+        <Input id="input-default" variant="default" label="Default" placeholder="Default style" />
+        <Input id="input-outlined" variant="outlined" label="Outlined" placeholder="Outlined style" />
+        <Input id="input-filled" variant="filled" label="Filled" placeholder="Filled style" />
       </div>
     </div>
   );
@@ -443,6 +547,7 @@ function InputVariantsExample() {
         preview={
           <div style={{ maxWidth: '400px' }}>
             <Input
+              id="async-email"
               label="Email Address"
               type="email"
               icon="email"
@@ -455,7 +560,7 @@ function InputVariantsExample() {
             />
           </div>
         }
-        code={`import { Input } from '../../../components/primitives';
+        code={`        import { Input } from './src/components/primitives';
 
 function AsyncValidationExample() {
   const [email, setEmail] = useState('');
@@ -477,6 +582,7 @@ function AsyncValidationExample() {
 
   return (
     <Input
+      id="async-email"
       label="Email Address"
       type="email"
       icon="email"

@@ -1,5 +1,3 @@
-import { Button } from '../../../components/primitives';
-import { SparklesIcon } from '@heroicons/react/24/outline';
 import './Footer.scss';
 
 const Footer = () => {
@@ -44,7 +42,7 @@ const Footer = () => {
               />
             </svg>
             <span className="footer-tagline">
-              UI Motion Kit — micro-interactions built with React, SCSS & Framer Motion
+              UI Motion Kit, components built with React, TypeScript, SCSS and Framer Motion
             </span>
           </div>
         </div>
@@ -74,26 +72,6 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Right Section - Pro Waitlist CTA */}
-        <div className="footer-cta">
-          <a
-            href="https://sebastiangonzalez.design/motion-ui-kit"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              color: 'inherit',
-              textDecoration: 'none',
-              display: 'block',
-              maxWidth: '200px',
-              margin: '0 auto',
-            }}
-          >
-            <Button size="sm" icon={<SparklesIcon />}>
-              Join Pro Waitlist
-            </Button>
-          </a>
-          <p className="cta-subtitle">Premium templates & priority support</p>
-        </div>
       </div>
 
       {/* Bottom Bar - Copyright */}

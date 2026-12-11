@@ -1,8 +1,9 @@
 import React from 'react';
-import { Drawer, useDrawer } from '../../../components/navigation/Drawer';
+import { Drawer, useDrawer } from '../../../components/navigation';
 import { Button } from '../../../components/primitives';
 import { Card } from '../../../components/primitives';
 import { Breadcrumb } from '../../../components/navigation';
+import { CodePreview } from '../../components';
 import Hero from '../../components/Hero/Hero';
 import {
   Bars3Icon,
@@ -56,7 +57,7 @@ const DrawerPage: React.FC = () => {
       <Breadcrumb />
       <Hero
         headline="Drawer Components"
-        description="Slide-out panels that can be opened from any side of the screen. Features gesture support, multiple sizes, and smooth animations."
+        description="Portal dialog panels with directional motion, focus containment, focus restoration, scroll locking, and Escape dismissal."
         size="md"
         backgroundColor="brand-medium"
         borderRadius="md"
@@ -118,6 +119,29 @@ const DrawerPage: React.FC = () => {
         </div>
       </div>
 
+      <CodePreview
+        title="Controlled Drawer"
+        preview={
+          <Button onClick={drawerWithContent.open} variant="outline">
+            Open named drawer
+          </Button>
+        }
+        code={`import { Button } from './src/components/primitives';
+import { Drawer, useDrawer } from './src/components/navigation';
+
+const drawer = useDrawer();
+
+<Button onClick={drawer.open}>Open drawer</Button>
+<Drawer
+  isOpen={drawer.isOpen}
+  onClose={drawer.close}
+  title="Navigation"
+  direction="right"
+>
+  <nav>Drawer content</nav>
+</Drawer>`}
+      />
+
       <section className="features-section">
         <h2>Key Features</h2>
         <div className="features-grid">
@@ -172,7 +196,9 @@ const DrawerPage: React.FC = () => {
               </div>
               <div>
                 <h4 className="benefit-title">Keyboard Accessible</h4>
-                <p className="benefit-description">Focus management and keyboard navigation</p>
+                <p className="benefit-description">
+                  Focus containment, restoration, Escape dismissal, and scroll locking
+                </p>
               </div>
             </div>
           </Card>
@@ -191,7 +217,13 @@ const DrawerPage: React.FC = () => {
       </section>
 
       {/* Basic Drawers */}
-      <Drawer isOpen={leftDrawer.isOpen} onClose={leftDrawer.close} direction="left" size="md">
+      <Drawer
+        isOpen={leftDrawer.isOpen}
+        onClose={leftDrawer.close}
+        direction="left"
+        size="md"
+        aria-label="Left navigation drawer"
+      >
         <div className="simple-drawer-content">
           <h3>Left Drawer</h3>
           <p>This drawer slides in from the left side.</p>
@@ -201,7 +233,13 @@ const DrawerPage: React.FC = () => {
         </div>
       </Drawer>
 
-      <Drawer isOpen={rightDrawer.isOpen} onClose={rightDrawer.close} direction="right" size="md">
+      <Drawer
+        isOpen={rightDrawer.isOpen}
+        onClose={rightDrawer.close}
+        direction="right"
+        size="md"
+        aria-label="Right navigation drawer"
+      >
         <div className="simple-drawer-content">
           <h3>Right Drawer</h3>
           <p>This drawer slides in from the right side.</p>
@@ -211,7 +249,13 @@ const DrawerPage: React.FC = () => {
         </div>
       </Drawer>
 
-      <Drawer isOpen={topDrawer.isOpen} onClose={topDrawer.close} direction="top" size="md">
+      <Drawer
+        isOpen={topDrawer.isOpen}
+        onClose={topDrawer.close}
+        direction="top"
+        size="md"
+        aria-label="Top navigation drawer"
+      >
         <div className="simple-drawer-content">
           <h3>Top Drawer</h3>
           <p>This drawer slides down from the top.</p>
@@ -226,6 +270,7 @@ const DrawerPage: React.FC = () => {
         onClose={bottomDrawer.close}
         direction="bottom"
         size="md"
+        aria-label="Bottom navigation drawer"
       >
         <div className="simple-drawer-content">
           <h3>Bottom Drawer</h3>

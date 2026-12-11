@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Card, Button, Spinner } from '../../../components/primitives';
+import { Card, Button, ProgressIndicator, Spinner } from '../../../components/primitives';
 import { Hero, CodePreview } from '../../components';
 import { Breadcrumb } from '../../../components/navigation';
 import { useReducedMotionPreference } from '../../../utils/motion';
@@ -123,7 +123,33 @@ const LoadersPage: React.FC = () => {
               <CodePreview
                 title="Spinner Usage"
                 preview={<Spinner size={spinnerSize} />}
-                code={`<Spinner size="${spinnerSize}" />`}
+                code={`import { Spinner } from './src/components/primitives';
+
+<Spinner size="${spinnerSize}" />`}
+              />
+            </div>
+          </Card>
+        </motion.div>
+
+        <motion.div variants={itemVariants} className="demo-wrapper">
+          <Card
+            title="ProgressIndicator"
+            subtitle="Determinate linear, circular, and stepped progress"
+          >
+            <div className="demo-content">
+              <div className="demo-area">
+                <ProgressIndicator value={65} type="linear" showLabel label="Upload progress" />
+                <ProgressIndicator value={65} type="circular" showLabel label="65%" />
+                <ProgressIndicator value={65} type="stepped" steps={5} showLabel />
+              </div>
+              <CodePreview
+                title="Progress Indicator Usage"
+                preview={<ProgressIndicator value={65} type="linear" showLabel label="Upload" />}
+                code={`import { ProgressIndicator } from './src/components/primitives';
+
+<ProgressIndicator value={65} type="linear" showLabel label="Upload" />
+<ProgressIndicator value={65} type="circular" showLabel />
+<ProgressIndicator value={65} type="stepped" steps={5} />`}
               />
             </div>
           </Card>
@@ -190,7 +216,7 @@ const LoadersPage: React.FC = () => {
               </div>
               <div className="feature-item">
                 <h4>Accessible</h4>
-                <p>Screen reader support and reduced motion preferences respected</p>
+                <p>Named status and progressbar roles with reduced-motion-aware animation</p>
               </div>
               <div className="feature-item">
                 <h4>Customizable</h4>

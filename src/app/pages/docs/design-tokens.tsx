@@ -11,7 +11,6 @@ import {
   BoltIcon,
   SwatchIcon,
   WrenchScrewdriverIcon,
-  SparklesIcon,
   EyeIcon,
   BuildingOffice2Icon,
   DevicePhoneMobileIcon,
@@ -119,16 +118,14 @@ const DesignTokens = () => {
       {
         id: 'motion' as const,
         label: 'Motion Tokens',
-        description: 'Durations, easings & spring presets',
+        description: 'Durations, easing and reduced-motion behavior',
         icon: <PlayIcon width="16" height="16" />,
-        isPro: true,
       },
       {
         id: 'status' as const,
         label: 'Status Tokens',
         description: 'Success, error, warning states',
         icon: <CheckCircleIcon width="16" height="16" />,
-        isPro: true,
       },
     ],
     []
@@ -142,16 +139,16 @@ const DesignTokens = () => {
         description: 'Core brand colors - consistent across all themes',
         tokens: [
           {
-            name: '--color-primary',
-            value: 'rgb(99, 102, 241)',
-            hex: '#6366f1',
-            description: 'Primary brand color',
+            name: '--brand-primary',
+            value: '#2563eb',
+            hex: '#2563eb',
+            description: 'Fixed primary brand color',
           },
           {
-            name: '--color-secondary',
-            value: 'rgb(244, 63, 94)',
-            hex: '#f43f5e',
-            description: 'Secondary accent color',
+            name: '--brand-secondary',
+            value: '#9333ea',
+            hex: '#9333ea',
+            description: 'Fixed secondary brand color',
           },
         ],
       },
@@ -161,20 +158,20 @@ const DesignTokens = () => {
         tokens: [
           {
             name: '--text-primary',
-            value: 'var(--gray-900)',
+            value: '#111827 light / #f9fafb dark',
             hex: '#111827',
             description: 'Primary text color',
           },
           {
             name: '--text-secondary',
-            value: 'var(--gray-600)',
-            hex: '#6b7280',
+            value: '#374151 light / #d1d5db dark',
+            hex: '#374151',
             description: 'Secondary text color',
           },
           {
             name: '--text-tertiary',
-            value: 'var(--gray-400)',
-            hex: '#9ca3af',
+            value: '#6b7280 light / #9ca3af dark',
+            hex: '#6b7280',
             description: 'Tertiary text color',
           },
         ],
@@ -185,20 +182,20 @@ const DesignTokens = () => {
         tokens: [
           {
             name: '--background-primary',
-            value: 'var(--gray-50)',
+            value: '#f9fafb light / #111827 dark',
             hex: '#f9fafb',
             description: 'Primary background',
           },
           {
             name: '--background-secondary',
-            value: 'var(--gray-100)',
-            hex: '#f3f4f6',
+            value: '#e5e7eb light / #1f2937 dark',
+            hex: '#e5e7eb',
             description: 'Secondary background',
           },
           {
             name: '--background-tertiary',
-            value: 'var(--gray-200)',
-            hex: '#e5e7eb',
+            value: '#d1d5db light / #374151 dark',
+            hex: '#d1d5db',
             description: 'Tertiary background',
           },
         ],
@@ -209,14 +206,14 @@ const DesignTokens = () => {
         tokens: [
           {
             name: '--border-primary',
-            value: 'var(--gray-200)',
-            hex: '#e5e7eb',
+            value: 'var(--accent-primary): blue 600 / blue 500',
+            hex: '#2563eb',
             description: 'Primary borders',
           },
           {
             name: '--border-secondary',
-            value: 'var(--gray-300)',
-            hex: '#d1d5db',
+            value: 'rgba border alias',
+            hex: '#0000000d',
             description: 'Secondary borders',
           },
         ],
@@ -231,15 +228,15 @@ const DesignTokens = () => {
         category: 'Success States',
         tokens: [
           {
-            name: '--success-primary',
-            value: 'rgb(16, 185, 129)',
-            hex: '#10b981',
+            name: '--feedback-success',
+            value: '#16a34a',
+            hex: '#16a34a',
             description: 'Success color',
           },
           {
-            name: '--success-background',
-            value: 'rgba(16, 185, 129, 0.1)',
-            hex: '#10b9811a',
+            name: '--feedback-success-light',
+            value: '#f0fdf4 light / #14532d dark',
+            hex: '#f0fdf4',
             description: 'Success background',
           },
         ],
@@ -248,15 +245,15 @@ const DesignTokens = () => {
         category: 'Error States',
         tokens: [
           {
-            name: '--error-primary',
-            value: 'rgb(239, 68, 68)',
-            hex: '#ef4444',
+            name: '--feedback-error',
+            value: '#dc2626',
+            hex: '#dc2626',
             description: 'Error color',
           },
           {
-            name: '--error-background',
-            value: 'rgba(239, 68, 68, 0.1)',
-            hex: '#ef44441a',
+            name: '--feedback-error-light',
+            value: '#fef2f2 light / #7f1d1d dark',
+            hex: '#fef2f2',
             description: 'Error background',
           },
         ],
@@ -265,15 +262,15 @@ const DesignTokens = () => {
         category: 'Warning States',
         tokens: [
           {
-            name: '--warning-primary',
-            value: 'rgb(245, 158, 11)',
-            hex: '#f59e0b',
+            name: '--feedback-warning',
+            value: '#d97706',
+            hex: '#d97706',
             description: 'Warning color',
           },
           {
-            name: '--warning-background',
-            value: 'rgba(245, 158, 11, 0.1)',
-            hex: '#f59e0b1a',
+            name: '--feedback-warning-light',
+            value: '#fefce8 light / #78350f dark',
+            hex: '#fefce8',
             description: 'Warning background',
           },
         ],
@@ -282,15 +279,15 @@ const DesignTokens = () => {
         category: 'Info States',
         tokens: [
           {
-            name: '--info-primary',
-            value: 'rgb(59, 130, 246)',
-            hex: '#3b82f6',
+            name: '--feedback-info',
+            value: '#2563eb',
+            hex: '#2563eb',
             description: 'Info color',
           },
           {
-            name: '--info-background',
-            value: 'rgba(59, 130, 246, 0.1)',
-            hex: '#3b82f61a',
+            name: '--feedback-info-light',
+            value: '#eff6ff light / #1e3a8a dark',
+            hex: '#eff6ff',
             description: 'Info background',
           },
         ],
@@ -353,8 +350,8 @@ const DesignTokens = () => {
   };
 
   // Enhanced code examples
-  const colorExampleCode = `// Using the Button component with semantic tokens
-import { Button } from '@motion-ui-kit/primitives';
+  const colorExampleCode = `// Source import from this repository
+import { Button } from './src/components/primitives';
 
 <Button variant="primary" size="md">
   Primary Button
@@ -396,11 +393,11 @@ import { Button } from '@motion-ui-kit/primitives';
               variant="outline"
               onClick={handleAnimate}
               style={{
-                transition: `all 50ms linear`,
+                transition: `none`,
                 transform: isAnimating ? 'scale(1.1)' : 'scale(1)',
               }}
             >
-              Instant (50ms)
+              Instant (0ms)
             </Button>
           );
         case 'fast':
@@ -429,6 +426,20 @@ import { Button } from '@motion-ui-kit/primitives';
               }}
             >
               Normal (300ms)
+            </Button>
+          );
+        case 'transition-normal':
+          return (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleAnimate}
+              style={{
+                transition: 'all 200ms ease-in-out',
+                transform: isAnimating ? 'scale(1.05)' : 'scale(1)',
+              }}
+            >
+              Transition (200ms)
             </Button>
           );
         case 'slow':
@@ -590,7 +601,7 @@ import { Button } from '@motion-ui-kit/primitives';
 
       <Hero
         headline="Design Tokens"
-        description="Enterprise-grade design token system with centralized theme configuration. Raw palettes, semantic tokens, and automatic theme generation."
+        description="Inspect the current Sass theme map, semantic CSS custom properties, compatibility aliases, and light/dark mappings."
         backgroundColor="brand-light"
         size="md"
         showIllustrations={false}
@@ -638,7 +649,6 @@ import { Button } from '@motion-ui-kit/primitives';
                   >
                     <span className="nav-icon">{category.icon}</span>
                     <span className="nav-label">{category.label}</span>
-                    {category.isPro && <span className="pro-badge">Pro</span>}
                   </button>
                 ))}
               </nav>
@@ -699,7 +709,7 @@ import { Button } from '@motion-ui-kit/primitives';
                   <p>Brand colors stay consistent, UI adapts</p>
                   <div className="code-snippet">
                     <CopyButton
-                      text="--color-primary: fixed | --background-primary: contextual"
+                      text="--brand-primary: fixed | --background-primary: contextual"
                       size="sm"
                       className="code-copy"
                     />
@@ -728,6 +738,34 @@ import { Button } from '@motion-ui-kit/primitives';
                   </div>
                 </div>
               ))}
+
+              <div className="token-group">
+                <h3>Token Layers</h3>
+                <p className="group-description">
+                  Raw color primitives live in `_colors.scss`. Theme-aware semantic properties
+                  are generated from `_tokens.scss`. Names such as `--color-primary`,
+                  `--surface-primary`, `--space-sm`, and `--radius-md` remain as compatibility
+                  aliases for existing consumers.
+                </p>
+                <div className="implementation-guide">
+                  <div className="file-structure">
+                    <div className="file-item">
+                      <h4>Radius</h4>
+                      <code>
+                        --border-radius-sm: 4px, --border-radius-md: 8px,
+                        --border-radius-lg: 16px, --border-radius-xl: 24px
+                      </code>
+                    </div>
+                    <div className="file-item">
+                      <h4>Layering</h4>
+                      <code>
+                        z('dropdown'): 1010, z('modal'): 1050, z('command-palette'): 1070,
+                        z('toast'): 1080, z('tooltip'): 1090
+                      </code>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               <div className="code-example">
                 <h3>Usage Example</h3>
@@ -765,9 +803,7 @@ import { Button } from '@motion-ui-kit/primitives';
           {selectedCategory === 'status' && (
             <section ref={statusRef} className="token-section">
               <div className="section-header">
-                <h2>
-                  Status Tokens <span className="pro-badge">Pro</span>
-                </h2>
+                <h2>Status Tokens</h2>
                 <p>Semantic status colors for success, error, warning, and info states.</p>
               </div>
 
@@ -790,35 +826,13 @@ import { Button } from '@motion-ui-kit/primitives';
                 </div>
               ))}
 
-              <div className="pro-feature-cta">
-                <Card className="cta-card" variant="icon" icon={CheckCircleIcon}>
-                  <h3>Unlock Pro Features</h3>
-                  <p>
-                    Get access to complete status token system, advanced motion tokens, and
-                    enterprise-ready design patterns.
-                  </p>
-                  <div className="cta-actions">
-                    <Button
-                      variant="primary"
-                      size="md"
-                      onClick={() =>
-                        window.open('https://sebastiangonzalez.design/motion-ui-kit', '_blank')
-                      }
-                    >
-                      Upgrade to Pro →
-                    </Button>
-                  </div>
-                </Card>
-              </div>
             </section>
           )}
 
           {selectedCategory === 'motion' && (
             <section ref={motionRef} className="token-section">
               <div className="section-header">
-                <h2>
-                  Motion System <span className="pro-badge">Pro</span>
-                </h2>
+                <h2>Motion System</h2>
                 <p>
                   Professional animation system with semantic motion tokens, accessibility-first
                   approach, and performance-optimized easing curves. Built for modern UI
@@ -835,11 +849,11 @@ import { Button } from '@motion-ui-kit/primitives';
                   <p>Meaningful motion names for UI patterns</p>
                   <div className="code-snippet">
                     <CopyButton
-                      text="@include motion('interaction'); // Button hovers"
+                      text="@include motion('micro-interaction'); // Button hovers"
                       size="sm"
                       className="code-copy"
                     />
-                    <code>@include motion('interaction'); // Button hovers</code>
+                    <code>@include motion('micro-interaction'); // Button hovers</code>
                   </div>
                 </Card>
 
@@ -847,7 +861,7 @@ import { Button } from '@motion-ui-kit/primitives';
                   <h3>
                     <BoltIcon className="architecture-icon" /> Performance Optimized
                   </h3>
-                  <p>Curated easing curves for smooth animations</p>
+                  <p>Named easing values from the public Sass motion map</p>
                   <div className="code-snippet">
                     <CopyButton
                       text="cubic-bezier(0.34, 1.56, 0.64, 1) // spring"
@@ -862,14 +876,14 @@ import { Button } from '@motion-ui-kit/primitives';
                   <h3>
                     <EyeIcon className="architecture-icon" /> Accessibility First
                   </h3>
-                  <p>Respects user motion preferences</p>
+                  <p>Explicit component and utility policies preserve static feedback</p>
                   <div className="code-snippet">
                     <CopyButton
-                      text="@include reduced-motion { transition: none; }"
+                      text="animation: none; transition: none;"
                       size="sm"
                       className="code-copy"
                     />
-                    <code>@include reduced-motion {`{ transition: none; }`}</code>
+                    <code>animation: none; transition: none;</code>
                   </div>
                 </Card>
 
@@ -877,14 +891,14 @@ import { Button } from '@motion-ui-kit/primitives';
                   <h3>
                     <BuildingOffice2Icon className="architecture-icon" /> Centralized System
                   </h3>
-                  <p>All motion tokens in `_tokens.scss` and `_motion.scss`</p>
+                  <p>Durations, easings and presets live in `_motion.scss`</p>
                   <div className="code-snippet">
                     <CopyButton
-                      text="$motion-duration-normal: 300ms;"
+                      text="transition-duration: motion-duration('normal');"
                       size="sm"
                       className="code-copy"
                     />
-                    <code>$motion-duration-normal: 300ms;</code>
+                    <code>transition-duration: motion-duration('normal');</code>
                   </div>
                 </Card>
               </div>
@@ -898,6 +912,7 @@ import { Button } from '@motion-ui-kit/primitives';
                   {[
                     { name: 'instant', value: '0ms', use: 'Immediate feedback' },
                     { name: 'fast', value: '150ms', use: 'Quick interactions' },
+                    { name: 'transition-normal', value: '200ms', use: 'State transitions' },
                     { name: 'normal', value: '300ms', use: 'Standard transitions' },
                     { name: 'slow', value: '500ms', use: 'Complex animations' },
                     { name: 'slower', value: '700ms', use: 'Dramatic effects' },
@@ -976,7 +991,7 @@ import { Button } from '@motion-ui-kit/primitives';
                   <div className="semantic-motion-item">
                     <h4>Interaction Motion</h4>
                     <p>
-                      <code>motion-semantic('interaction')</code> - Button hovers, clicks, focus
+                      <code>motion-semantic('micro-interaction')</code> - Button hovers, clicks, focus
                       states - Hover to see effect
                     </p>
                     <div className="motion-demo-container">
@@ -1002,10 +1017,10 @@ import { Button } from '@motion-ui-kit/primitives';
                   </div>
 
                   <div className="semantic-motion-item">
-                    <h4>Navigation Motion</h4>
+                    <h4>Continuity Motion</h4>
                     <p>
-                      <code>motion-semantic('navigation')</code> - Page transitions, drawer opens,
-                      route changes - Hover to see effect
+                      <code>motion-semantic('continuity')</code> - Page transitions, drawer opens,
+                      route changes. Hover to see effect
                     </p>
                     <div className="motion-demo-container">
                       <div
@@ -1069,40 +1084,6 @@ import { Button } from '@motion-ui-kit/primitives';
                     </div>
                   </div>
 
-                  <div className="semantic-motion-item">
-                    <h4>Content Motion</h4>
-                    <p>
-                      <code>motion-semantic('content')</code> - Accordions, content reveals,
-                      progressive disclosure - Hover to see effect
-                    </p>
-                    <div className="motion-demo-container">
-                      <div
-                        onMouseEnter={(e: React.MouseEvent) => {
-                          const card = e.currentTarget.querySelector('.card') as HTMLElement;
-                          if (card) {
-                            card.style.borderColor = 'var(--accent-primary)';
-                            card.style.transform = 'scale(1.02)';
-                            card.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
-                          }
-                        }}
-                        onMouseLeave={(e: React.MouseEvent) => {
-                          const card = e.currentTarget.querySelector('.card') as HTMLElement;
-                          if (card) {
-                            card.style.borderColor = 'var(--border-primary)';
-                            card.style.transform = 'scale(1)';
-                            card.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
-                          }
-                        }}
-                        style={{
-                          transition: 'all 250ms ease-in-out',
-                        }}
-                      >
-                        <Card variant="default" className="content-motion-demo">
-                          📝 Content card - Hover to reveal
-                        </Card>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
 
@@ -1112,77 +1093,43 @@ import { Button } from '@motion-ui-kit/primitives';
 
                 <div className="file-structure">
                   <div className="file-item">
-                    <h4>📄 _tokens.scss</h4>
-                    <p>Base motion tokens with consistent timing:</p>
+                    <h4>📄 _motion.scss</h4>
+                    <p>Canonical durations, easings, presets and semantic roles:</p>
                     <div className="code-snippet">
                       <CopyButton
-                        text={`// Motion duration tokens
-$motion-duration-fast: 150ms;
-$motion-duration-normal: 300ms;
-$motion-duration-slow: 500ms;
+                        text={`@use '../../../styles/abstracts' as *;
 
-// Motion easing tokens
-$motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-$motion-easing-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);`}
+transition-duration: motion-duration('normal');
+transition-timing-function: motion-easing('ease-out');
+@include motion('micro-interaction');`}
                         size="sm"
                         className="code-copy"
                       />
                       <pre>
-                        <code>{`// Motion duration tokens
-$motion-duration-fast: 150ms;
-$motion-duration-normal: 300ms;
-$motion-duration-slow: 500ms;
+                        <code>{`@use '../../../styles/abstracts' as *;
 
-// Motion easing tokens
-$motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-$motion-easing-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);`}</code>
+transition-duration: motion-duration('normal');
+transition-timing-function: motion-easing('ease-out');
+@include motion('micro-interaction');`}</code>
                       </pre>
                     </div>
                   </div>
 
                   <div className="file-item">
-                    <h4>📄 _motion.scss</h4>
-                    <p>Semantic motion system with utility functions:</p>
+                    <h4>📄 _tokens.scss compatibility</h4>
+                    <p>Runtime transition aliases remain available for legacy consumers:</p>
                     <div className="code-snippet">
                       <CopyButton
-                        text={`// Semantic motion mapping
-$motion-semantic: (
-  'interaction': map.get($motion-presets, 'scale'),
-  'navigation': map.get($motion-presets, 'slide'),
-  'feedback': map.get($motion-presets, 'fade'),
-  'content': map.get($motion-presets, 'gentle'),
-);
-
-@mixin motion($preset) {
-  // Apply semantic motion
-}
-
-@mixin reduced-motion {
-  @media (prefers-reduced-motion: reduce) {
-    @content;
-  }
-}`}
+                        text={`--transition-fast: all 150ms ease-in-out;
+--transition-normal: all 200ms ease-in-out;
+--transition-slow: all 300ms ease-in-out;`}
                         size="sm"
                         className="code-copy"
                       />
                       <pre>
-                        <code>{`// Semantic motion mapping
-$motion-semantic: (
-  'interaction': map.get($motion-presets, 'scale'),
-  'navigation': map.get($motion-presets, 'slide'),
-  'feedback': map.get($motion-presets, 'fade'),
-  'content': map.get($motion-presets, 'gentle'),
-);
-
-@mixin motion($preset) {
-  // Apply semantic motion
-}
-
-@mixin reduced-motion {
-  @media (prefers-reduced-motion: reduce) {
-    @content;
-  }
-}`}</code>
+                        <code>{`--transition-fast: all 150ms ease-in-out;
+--transition-normal: all 200ms ease-in-out;
+--transition-slow: all 300ms ease-in-out;`}</code>
                       </pre>
                     </div>
                   </div>
@@ -1279,7 +1226,7 @@ $motion-semantic: (
                   }
                   code={`/* SCSS with semantic motion */
 .button {
-  @include motion('interaction');
+  @include motion('micro-interaction');
   
   &:hover {
     transform: scale(1.05);
@@ -1306,7 +1253,7 @@ $motion-semantic: (
 /* Accessibility-aware motion */
 .animated-element {
   @include motion-safe {
-    @include motion('content');
+    @include motion('feedback');
   }
   
   @include reduced-motion {
@@ -1315,28 +1262,12 @@ $motion-semantic: (
 }`}
                 />
               </div>
+              <p className="section-note">
+                Reduced-motion utilities stop decorative animation and keep content visible. React
+                motion reads the live operating-system preference. The global 0.01ms rule remains a
+                temporary fallback for unreviewed legacy transitions.
+              </p>
 
-              {/* Pro Features CTA */}
-              <div className="pro-feature-cta">
-                <Card className="cta-card" variant="icon" icon={SparklesIcon}>
-                  <h3>Professional Motion System</h3>
-                  <p>
-                    Unlock advanced motion tokens, Framer Motion presets, gesture-based
-                    interactions, and performance-optimized animation patterns.
-                  </p>
-                  <div className="cta-actions">
-                    <Button
-                      variant="primary"
-                      size="md"
-                      onClick={() =>
-                        window.open('https://sebastiangonzalez.design/motion-ui-kit', '_blank')
-                      }
-                    >
-                      Get Motion System →
-                    </Button>
-                  </div>
-                </Card>
-              </div>
             </section>
           )}
 
@@ -1345,9 +1276,8 @@ $motion-semantic: (
               <div className="section-header">
                 <h2>Typography System</h2>
                 <p>
-                  Enterprise-grade typography architecture with centralized tokens, semantic utility
-                  classes, and automatic theme-aware generation. Built on `_typography.scss` and
-                  `_tokens.scss` for maximum scalability.
+                  Typography primitives live in `_tokens.scss`; responsive semantic styles and
+                  generated utility classes live in `_typography.scss`.
                 </p>
               </div>
 
@@ -1652,11 +1582,11 @@ $font-size-sm: 0.875rem; // 14px
 $font-size-base: 1rem;   // 16px (base)
 // ... etc
 
-// Font weights (100-900)
-$font-weight-thin: 100;
-$font-weight-light: 300;
+// Public font weights
 $font-weight-normal: 400;
-// ... etc`}
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;`}
                         size="sm"
                         className="code-copy"
                       />
@@ -1671,11 +1601,11 @@ $font-size-sm: 0.875rem; // 14px
 $font-size-base: 1rem;   // 16px (base)
 // ... etc
 
-// Font weights (100-900)
-$font-weight-thin: 100;
-$font-weight-light: 300;
+// Public font weights
 $font-weight-normal: 400;
-// ... etc`}</code>
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;`}</code>
                       </pre>
                     </div>
                   </div>
@@ -2027,29 +1957,23 @@ $typography-scale: (
                 <div className="file-structure">
                   <div className="file-item">
                     <h4>📄 _tokens.scss</h4>
-                    <p>Centralized spacing tokens with consistent 8px grid:</p>
+                    <p>Runtime CSS properties and compatibility aliases:</p>
                     <div className="code-snippet">
                       <CopyButton
-                        text={`// 8px grid spacing system
-$space-0: 0;
-$space-1: 0.25rem;  // 4px
-$space-2: 0.5rem;   // 8px
-$space-4: 1rem;     // 16px
-$space-8: 2rem;     // 32px
-$space-16: 4rem;    // 64px
-// ... continues to $space-96`}
+                        text={`--spacing-1: 0.25rem;
+--spacing-2: 0.5rem;
+--spacing-4: 1rem;
+--spacing-md: var(--spacing-4);
+--space-sm: var(--spacing-sm);`}
                         size="sm"
                         className="code-copy"
                       />
                       <pre>
-                        <code>{`// 8px grid spacing system
-$space-0: 0;
-$space-1: 0.25rem;  // 4px
-$space-2: 0.5rem;   // 8px
-$space-4: 1rem;     // 16px
-$space-8: 2rem;     // 32px
-$space-16: 4rem;    // 64px
-// ... continues to $space-96`}</code>
+                        <code>{`--spacing-1: 0.25rem;
+--spacing-2: 0.5rem;
+--spacing-4: 1rem;
+--spacing-md: var(--spacing-4);
+--space-sm: var(--spacing-sm);`}</code>
                       </pre>
                     </div>
                   </div>
@@ -2164,7 +2088,7 @@ $spacing-semantic: (
                     </div>
                   }
                   code={`// Using Card component with spacing tokens
-import { Card, Button } from '@motion-ui-kit/primitives';
+import { Card, Button } from './src/components/primitives';
 
 // Single card with automatic actions gap
 <Card
