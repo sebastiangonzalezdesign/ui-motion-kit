@@ -128,6 +128,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotionPreference();
   const isControlled = isOpen !== undefined;
@@ -224,13 +225,42 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
       if (!open) return;
 
+      if (e.key === 'Tab') {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        const focusableElements = Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'button:not([disabled]):not([tabindex="-1"]), input:not([disabled]):not([tabindex="-1"])'
+            + ', [tabindex="0"]'
+          )
+        );
+        if (focusableElements.length === 0) {
+          e.preventDefault();
+          dialog.focus();
+          return;
+        }
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        const activeElement = document.activeElement;
+        if (e.shiftKey && (activeElement === firstElement || !dialog.contains(activeElement))) {
+          e.preventDefault();
+          lastElement.focus();
+        } else if (!e.shiftKey && (activeElement === lastElement || !dialog.contains(activeElement))) {
+          e.preventDefault();
+          firstElement.focus();
+        }
+        return;
+      }
+
       if (e.key === 'Escape') {
         e.preventDefault();
         requestClose();
         return;
       }
 
-      if (e.target !== inputRef.current) return;
+      const keyboardTarget = e.target === inputRef.current || e.target === listRef.current;
+      if (!keyboardTarget) return;
 
       switch (e.key) {
         case 'ArrowDown':
@@ -317,11 +347,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         }}
       >
         <motion.div
+          ref={dialogRef}
           className="command-palette"
           role="dialog"
           aria-modal="true"
           aria-label={ariaLabel}
           aria-describedby={ariaDescribedBy}
+          tabIndex={-1}
           variants={modalVariants}
           transition={shouldReduceMotion ? { duration: 0 } : undefined}
         >
@@ -371,10 +403,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 id={listboxId}
                 role="listbox"
                 aria-label="Command results"
+                tabIndex={0}
+                aria-activedescendant={
+                  filteredCommands[selectedIndex]
+                    ? `${generatedId}-option-${selectedIndex}`
+                    : undefined
+                }
               >
                 {Object.entries(groupedCommands).map(([category, commands]) => (
-                  <div key={category} className="command-group">
-                    <div className="command-group__header">{category}</div>
+                  <div key={category} className="command-group" role="group" aria-label={category}>
+                    <div className="command-group__header" role="presentation">
+                      {category}
+                    </div>
                     {commands.map(({ command, index }) => (
                       <button
                         key={command.id}

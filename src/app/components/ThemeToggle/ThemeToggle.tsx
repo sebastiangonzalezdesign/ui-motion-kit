@@ -24,8 +24,10 @@ const ThemeToggle = () => {
   return (
     <motion.button
       className="theme-toggle"
+      type="button"
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+      aria-pressed={theme === 'dark'}
       whileHover={shouldReduceMotion ? undefined : { scale: 1.1 }}
       whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}
       transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}

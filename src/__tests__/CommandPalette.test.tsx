@@ -223,6 +223,19 @@ describe('CommandPalette', () => {
     opener.remove();
   });
 
+  it('contains Tab and Shift+Tab focus inside the dialog', () => {
+    render(<CommandPalette defaultOpen onClose={vi.fn()} commands={commands} />);
+    const input = screen.getByRole('combobox');
+    const listbox = screen.getByRole('listbox');
+
+    expect(input).toHaveFocus();
+    fireEvent.keyDown(input, { key: 'Tab', shiftKey: true });
+    expect(listbox).toHaveFocus();
+
+    fireEvent.keyDown(listbox, { key: 'Tab' });
+    expect(input).toHaveFocus();
+  });
+
   it('cleans up its global listener on unmount', () => {
     const addSpy = vi.spyOn(document, 'addEventListener');
     const removeSpy = vi.spyOn(document, 'removeEventListener');

@@ -123,7 +123,7 @@
     top: 50%;
     left: 16px;
     transform-origin: left top;
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
     font-size: 1rem;
     pointer-events: none;
     transition: color 0.2s ease;
@@ -134,7 +134,7 @@
     }
 
     &--error {
-      color: var(--feedback-error);
+      color: var(--text-danger);
     }
   }
 }
@@ -187,6 +187,11 @@
   &:focus {
     border-color: var(--text-accent);
     box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
   }
 
   // Error state overrides focus colors
@@ -305,7 +310,7 @@
 }
 
 .input__error {
-  color: var(--error);
+  color: var(--text-danger);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -361,7 +366,7 @@
 
       // Error state takes precedence over focused color
       &.input__label--error {
-        color: var(--feedback-error);
+        color: var(--text-danger);
       }
     }
   }
@@ -383,7 +388,7 @@
 
       // Error state takes precedence over focused color
       &.input__label--error {
-        color: var(--feedback-error);
+        color: var(--text-danger);
       }
     }
   }
@@ -406,7 +411,7 @@
 
       // Error state takes precedence over focused color
       &.input__label--error {
-        color: var(--feedback-error);
+        color: var(--text-danger);
       }
     }
   }

@@ -9,10 +9,14 @@
 
   &--disabled {
     cursor: not-allowed;
-    opacity: 0.6;
 
     .checkbox__wrapper {
       pointer-events: none;
+    }
+
+    .checkbox__box,
+    .checkbox__content {
+      opacity: 0.6;
     }
   }
 
@@ -22,7 +26,7 @@
     }
 
     .checkbox__label {
-      color: var(--feedback-error);
+      color: var(--text-danger);
     }
   }
 }
@@ -235,7 +239,7 @@
 .checkbox__error {
   margin-top: $space-xs;
   font-size: $font-size-sm;
-  color: var(--feedback-error);
+  color: var(--text-danger);
   line-height: 1.5;
 }
 

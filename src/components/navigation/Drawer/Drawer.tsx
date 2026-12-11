@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import type { PanInfo } from 'framer-motion';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { useReducedMotionPreference } from '../../../utils/motion';
+import { acquireBodyScrollLock } from '../../../utils/bodyScrollLock';
 import './Drawer.scss';
 
 export type DrawerDirection = 'left' | 'right' | 'top' | 'bottom';
@@ -47,24 +48,6 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
   '[contenteditable="true"]',
 ].join(',');
-
-let scrollLockCount = 0;
-let overflowBeforeScrollLock = '';
-
-const acquireBodyScrollLock = () => {
-  if (scrollLockCount === 0) {
-    overflowBeforeScrollLock = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-  }
-
-  scrollLockCount += 1;
-  return () => {
-    scrollLockCount = Math.max(0, scrollLockCount - 1);
-    if (scrollLockCount === 0) {
-      document.body.style.overflow = overflowBeforeScrollLock;
-    }
-  };
-};
 
 export const Drawer: React.FC<DrawerProps> = ({
   isOpen,

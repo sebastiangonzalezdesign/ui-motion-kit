@@ -53,7 +53,7 @@ const Navbar = () => {
 
   return (
     <nav className="navbar" ref={navbarRef}>
-      <div className="navbar-brand" aria-label="Motion UI Kit">
+      <div className="navbar-brand">
         <Link to="/" aria-label="Motion UI Kit">
           <svg
             width="48"

@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import IconButton from '../../primitives/IconButton/IconButton';
 import { useReducedMotionPreference } from '../../../utils/motion';
+import { acquireBodyScrollLock } from '../../../utils/bodyScrollLock';
 import './Modal.scss';
 
 export interface ModalProps {
@@ -51,8 +52,7 @@ export const Modal: React.FC<ModalProps> = ({
 
     previousFocusRef.current =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseBodyScrollLock = acquireBodyScrollLock();
 
     const modal = modalRef.current;
     const initialTarget =
@@ -62,7 +62,7 @@ export const Modal: React.FC<ModalProps> = ({
     initialTarget?.focus();
 
     return () => {
-      document.body.style.overflow = originalOverflow;
+      releaseBodyScrollLock();
       previousFocusRef.current?.focus();
       previousFocusRef.current = null;
     };

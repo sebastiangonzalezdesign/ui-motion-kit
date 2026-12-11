@@ -310,10 +310,12 @@ const ToastItem: React.FC<ToastItemProps> = ({ toast, onDismiss }) => {
           : { opacity: 0, scale: 0.5, transition: { duration: 0.2 } }
       }
       className={`toast toast--${toast.type}`}
-      role="alert"
-      aria-live="polite"
+      role={toast.type === 'error' ? 'alert' : 'status'}
+      aria-atomic="true"
     >
-      <div className="toast__icon">{getIcon()}</div>
+      <div className="toast__icon" aria-hidden="true">
+        {getIcon()}
+      </div>
 
       <div className="toast__content">
         {toast.title && <div className="toast__title">{toast.title}</div>}
@@ -339,7 +341,13 @@ const ToastItem: React.FC<ToastItemProps> = ({ toast, onDismiss }) => {
           className="toast__dismiss"
           aria-label="Dismiss notification"
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
             <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
           </svg>
         </Button>
@@ -360,7 +368,11 @@ const ToastContainer: React.FC = () => {
   const { toasts, position } = state;
 
   return (
-    <div className={`toast-container toast-container--${position}`}>
+    <div
+      className={`toast-container toast-container--${position}`}
+      role={toasts.length > 0 ? 'region' : undefined}
+      aria-label={toasts.length > 0 ? 'Notifications' : undefined}
+    >
       <AnimatePresence mode="popLayout">
         {toasts.map((toast) => (
           <ToastItem key={toast.id} toast={toast} onDismiss={dismiss} />

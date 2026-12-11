@@ -52,7 +52,7 @@ describe('overlay and state-transition reduced motion', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Show toast' }));
-    const alert = screen.getByRole('alert');
+    const alert = screen.getByRole('status');
 
     expect(alert).toHaveAttribute('data-initial', 'false');
     expect(alert).toHaveAttribute('data-layout', 'false');
@@ -64,7 +64,7 @@ describe('overlay and state-transition reduced motion', () => {
 
     const dismiss = screen.getByRole('button', { name: 'Dismiss notification' });
     fireEvent.click(dismiss);
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('disables Toast progress CSS under reduced motion', () => {
@@ -86,7 +86,7 @@ describe('overlay and state-transition reduced motion', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Show toast' }));
-    const alert = screen.getByRole('alert');
+    const alert = screen.getByRole('status');
     expect(alert).toHaveAttribute('data-layout', 'true');
     expect(alert).toHaveAttribute(
       'data-initial',

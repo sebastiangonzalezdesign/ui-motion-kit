@@ -1,4 +1,12 @@
-import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+  useRef,
+  useEffect,
+  useId,
+} from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useReducedMotionPreference } from '../../../utils/motion';
 import './Tabs.scss';
@@ -9,6 +17,9 @@ interface TabsContextValue {
   onValueChange: (value: string) => void;
   orientation: 'horizontal' | 'vertical';
   variant: 'default' | 'pills' | 'underline' | 'bordered';
+  idBase: string;
+  panelValues: Set<string>;
+  registerPanel: (value: string) => () => void;
 }
 
 const TabsContext = createContext<TabsContextValue | null>(null);
@@ -42,6 +53,9 @@ export const Tabs: React.FC<TabsProps> = ({
   children,
 }) => {
   const [internalValue, setInternalValue] = useState(defaultValue);
+  const [panelValues, setPanelValues] = useState<Set<string>>(() => new Set());
+  const generatedId = useId();
+  const idBase = `tabs-${generatedId}`;
 
   const value = controlledValue ?? internalValue;
 
@@ -52,11 +66,30 @@ export const Tabs: React.FC<TabsProps> = ({
     onValueChange?.(newValue);
   };
 
+  const registerPanel = useCallback((panelValue: string) => {
+    setPanelValues((current) => {
+      if (current.has(panelValue)) return current;
+      return new Set(current).add(panelValue);
+    });
+
+    return () => {
+      setPanelValues((current) => {
+        if (!current.has(panelValue)) return current;
+        const next = new Set(current);
+        next.delete(panelValue);
+        return next;
+      });
+    };
+  }, []);
+
   const contextValue: TabsContextValue = {
     value,
     onValueChange: handleValueChange,
     orientation,
     variant,
+    idBase,
+    panelValues,
+    registerPanel,
   };
 
   return (
@@ -165,7 +198,7 @@ export const TabTrigger: React.FC<TabTriggerProps> = ({
   className = '',
   children,
 }) => {
-  const { value: selectedValue, onValueChange, variant } = useTabsContext();
+  const { value: selectedValue, onValueChange, variant, idBase, panelValues } = useTabsContext();
   const isSelected = selectedValue === value;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const shouldReduceMotion = useReducedMotionPreference();
@@ -179,9 +212,12 @@ export const TabTrigger: React.FC<TabTriggerProps> = ({
   return (
     <button
       ref={triggerRef}
+      id={`${idBase}-tab-${value}`}
       role="tab"
       tabIndex={isSelected ? 0 : -1}
       aria-selected={isSelected}
+      aria-controls={panelValues.has(value) ? `${idBase}-panel-${value}` : undefined}
+      disabled={disabled}
       aria-disabled={disabled}
       data-state={isSelected ? 'active' : 'inactive'}
       data-disabled={disabled ? '' : undefined}
@@ -227,10 +263,12 @@ export const TabContent: React.FC<TabContentProps> = ({
   className = '',
   children,
 }) => {
-  const { value: selectedValue } = useTabsContext();
+  const { value: selectedValue, idBase, registerPanel } = useTabsContext();
   const isSelected = selectedValue === value;
   const [hasBeenSelected, setHasBeenSelected] = useState(!lazy || isSelected);
   const shouldReduceMotion = useReducedMotionPreference();
+
+  useEffect(() => registerPanel(value), [registerPanel, value]);
 
   useEffect(() => {
     if (isSelected && !hasBeenSelected) {
@@ -248,8 +286,9 @@ export const TabContent: React.FC<TabContentProps> = ({
       {isSelected && (
         <motion.div
           role="tabpanel"
+          id={`${idBase}-panel-${value}`}
           tabIndex={0}
-          aria-labelledby={`tab-${value}`}
+          aria-labelledby={`${idBase}-tab-${value}`}
           data-state={isSelected ? 'active' : 'inactive'}
           className={`tab-content ${className}`}
           initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}

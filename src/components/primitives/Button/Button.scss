@@ -13,8 +13,8 @@
   // Consistent base styles
   border: var(--button-border-width) solid transparent;
   border-radius: var(--button-border-radius);
-  background-color: $primary;
-  color: $background-primary;
+  background-color: var(--brand-primary);
+  color: white;
   font-size: 1rem;
   cursor: pointer;
   transition: all $motion-normal;
@@ -25,7 +25,12 @@
   box-sizing: border-box;
 
   &:hover {
-    background-color: $brand-hover;
+    background-color: #1d4ed8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
   }
 
   // Size variants with consistent border compensation
@@ -76,30 +81,30 @@
   // Variant styles - all use consistent border approach
   &--outline {
     background-color: transparent;
-    color: $primary;
-    border-color: $primary; // Same border width, different color
+    color: var(--accent-primary-hover);
+    border-color: var(--accent-primary-hover); // Same border width, different color
 
     &:hover {
-      background-color: $primary;
-      color: $background-primary;
-      border-color: $primary; // Maintain border on hover
+      background-color: var(--brand-primary);
+      color: white;
+      border-color: var(--brand-primary); // Maintain border on hover
     }
 
     [data-theme='dark'] & {
-      color: $primary;
-      border-color: $primary;
+      color: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
 
       &:hover {
-        background-color: $primary;
-        color: $background-primary;
-        border-color: $primary;
+        background-color: var(--brand-primary);
+        color: white;
+        border-color: var(--brand-primary);
       }
     }
   }
 
   &--ghost {
     background-color: transparent;
-    color: $primary;
+    color: var(--accent-primary-hover);
     border-color: transparent; // Consistent border width, transparent
 
     &:hover {
@@ -108,7 +113,7 @@
     }
 
     [data-theme='dark'] & {
-      color: $primary;
+      color: var(--accent-primary-hover);
 
       &:hover {
         background-color: rgba($primary, 0.2);

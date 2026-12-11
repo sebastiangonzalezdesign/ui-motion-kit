@@ -123,3 +123,11 @@ Object.defineProperty(window, 'getComputedStyle', {
   value: (element: Element, pseudoElement?: string | null) =>
     getComputedStyle.call(window, element, pseudoElement),
 });
+
+Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+  configurable: true,
+  value: vi.fn(() => ({
+    font: '',
+    measureText: (text: string) => ({ width: text.length * 8 }),
+  })),
+});

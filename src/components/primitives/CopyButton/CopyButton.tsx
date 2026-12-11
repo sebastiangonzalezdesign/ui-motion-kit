@@ -61,6 +61,9 @@ const CopyButton: React.FC<CopyButtonProps> = ({
         </svg>
       )}
       {variant === 'default' && <span className="copy-text">{copied ? 'Copied!' : 'Copy'}</span>}
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {copied ? 'Copied to clipboard' : ''}
+      </span>
     </button>
   );
 };
