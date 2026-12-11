@@ -105,3 +105,18 @@
 .copy-button .copy-icon--success {
   animation: copySuccess 0.3s ease;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-button,
+  .copy-button .copy-icon {
+    transition: none;
+  }
+
+  .copy-button:active {
+    transform: none;
+  }
+
+  .copy-button .copy-icon--success {
+    animation: none;
+  }
+}

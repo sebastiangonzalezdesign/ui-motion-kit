@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } f
 import type { InputHTMLAttributes } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckIcon } from '@heroicons/react/24/outline';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './Checkbox.scss';
 
 interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
@@ -44,6 +45,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const inputRef = useRef<HTMLInputElement>(null);
     const [uncontrolledChecked, setUncontrolledChecked] = useState(defaultChecked ?? false);
     const isChecked = checked ?? uncontrolledChecked;
+    const shouldReduceMotion = useReducedMotionPreference();
     const describedBy =
       [ariaDescribedBy, description ? descriptionId : undefined, error ? errorId : undefined]
         .filter(Boolean)
@@ -90,17 +92,20 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
           <motion.div
             className={`checkbox__box ${isChecked || indeterminate ? 'checkbox__box--checked' : ''}`}
-            whileTap={!disabled ? { scale: 0.95 } : {}}
-            transition={{ duration: 0.1 }}
+            whileTap={!disabled && !shouldReduceMotion ? { scale: 0.95 } : {}}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.1 }}
           >
             <AnimatePresence>
               {(isChecked || indeterminate) && (
                 <motion.div
                   className="checkbox__icon"
-                  initial={{ opacity: 0, scale: 0.5 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.5 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.5 }}
-                  transition={{ duration: 0.15, ease: 'easeOut' }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.15,
+                    ease: 'easeOut',
+                  }}
                 >
                   {indeterminate ? (
                     <div className="checkbox__indeterminate" />
@@ -134,10 +139,10 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               className="checkbox__error"
               id={errorId}
               role="alert"
-              initial={{ opacity: 0, y: -10 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
+              exit={shouldReduceMotion ? { opacity: 0, y: 0 } : { opacity: 0, y: -10 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
             >
               {error}
             </motion.div>

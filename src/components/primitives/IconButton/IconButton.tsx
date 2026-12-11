@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './IconButton.scss';
 
 interface IconButtonProps {
@@ -23,6 +24,7 @@ const IconButton: React.FC<IconButtonProps> = ({
   style,
   'aria-label': ariaLabel,
 }) => {
+  const shouldReduceMotion = useReducedMotionPreference();
   const iconSize = {
     sm: '1rem',
     md: '1.25rem',
@@ -36,9 +38,9 @@ const IconButton: React.FC<IconButtonProps> = ({
       disabled={disabled}
       style={style}
       aria-label={ariaLabel}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ duration: 0.1 }}
+      whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+      whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.1 }}
     >
       <Icon
         className="icon-button__icon"

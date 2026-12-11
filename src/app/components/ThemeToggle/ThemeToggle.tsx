@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { SunIcon, MoonIcon } from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './ThemeToggle.scss';
 
 const ThemeToggle = () => {
   const [theme, setTheme] = useState('dark');
+  const shouldReduceMotion = useReducedMotionPreference();
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') || 'dark';
@@ -23,16 +25,17 @@ const ThemeToggle = () => {
     <motion.button
       className="theme-toggle"
       onClick={toggleTheme}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-      transition={{ duration: 0.2 }}
+      aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+      whileHover={shouldReduceMotion ? undefined : { scale: 1.1 }}
+      whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
     >
       <motion.div
         key={theme}
-        initial={{ rotate: -90, opacity: 0 }}
+        initial={shouldReduceMotion ? false : { rotate: -90, opacity: 0 }}
         animate={{ rotate: 0, opacity: 1 }}
-        exit={{ rotate: 90, opacity: 0 }}
-        transition={{ duration: 0.3 }}
+        exit={shouldReduceMotion ? { opacity: 0 } : { rotate: 90, opacity: 0 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
       >
         {theme === 'light' ? (
           <MoonIcon className="theme-icon" />

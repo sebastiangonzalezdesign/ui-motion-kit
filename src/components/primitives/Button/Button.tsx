@@ -1,6 +1,7 @@
 import { forwardRef } from 'react';
 import { motion } from 'framer-motion';
 import type { HTMLMotionProps } from 'framer-motion';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './Button.scss';
 
 interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children' | 'size'> {
@@ -26,21 +27,22 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const defaultClassName = `button button-${size} button--${variant}`;
     const finalClassName = className ? `${defaultClassName} ${className}` : defaultClassName;
+    const shouldReduceMotion = useReducedMotionPreference();
 
     return (
       <motion.button
         {...buttonProps}
         ref={ref}
         className={finalClassName}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        transition={{ duration: 0.2 }}
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+        whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
       >
         {icon && iconPosition === 'left' && (
           <motion.span
             className="button__icon button__icon--left"
-            whileTap={{ scale: 1.2, rotate: 10 }}
-            transition={{ duration: 0.15 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 1.2, rotate: 10 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.15 }}
           >
             {icon}
           </motion.span>
@@ -49,8 +51,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {icon && iconPosition === 'right' && (
           <motion.span
             className="button__icon button__icon--right"
-            whileTap={{ scale: 1.2, rotate: -10 }}
-            transition={{ duration: 0.15 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 1.2, rotate: -10 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.15 }}
           >
             {icon}
           </motion.span>

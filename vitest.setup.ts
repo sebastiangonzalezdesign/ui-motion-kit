@@ -22,7 +22,19 @@ vi.mock('framer-motion', () => {
 
           const MotionComponent = React.forwardRef<HTMLElement, MotionProps>(
             (
-              { children, transition, drag, onDragEnd, initial, animate, exit, variants, ...props },
+              {
+                children,
+                transition,
+                drag,
+                onDragEnd,
+                initial,
+                animate,
+                exit,
+                variants,
+                whileHover,
+                whileTap,
+                ...props
+              },
               ref
             ) => {
               const domProps = { ...props };
@@ -69,6 +81,8 @@ vi.mock('framer-motion', () => {
                         : undefined,
                   'data-layout':
                     typeof props.layout === 'boolean' ? String(props.layout) : undefined,
+                  'data-while-hover': whileHover ? JSON.stringify(whileHover) : undefined,
+                  'data-while-tap': whileTap ? JSON.stringify(whileTap) : undefined,
                   'data-transition': transition ? JSON.stringify(transition) : undefined,
                   'data-variants': variants ? JSON.stringify(variants) : undefined,
                   onDragEnd: onDragEnd
