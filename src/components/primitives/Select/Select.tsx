@@ -5,12 +5,12 @@ import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import { useReducedMotionPreference } from '../../../utils/motion';
 import './Select.scss';
 
-interface SelectOption {
+export interface SelectOption {
   value: string;
   label: string;
 }
 
-interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
+export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
   label?: string;
   error?: string;
   success?: string;

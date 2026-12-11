@@ -7,7 +7,7 @@ const OverviewComponent = () => (
     <h1 className="overview-title">📋 Component Overview</h1>
 
     <p className="overview-subtitle">
-      A comprehensive overview of all available components in Motion UI Kit Pro.
+      A comprehensive overview of the components available in Motion UI Kit Free.
     </p>
 
     <div className="overview-grid">

@@ -1,4 +1,7 @@
-# Motion UI Kit Pro - Component API Reference
+# Motion UI Kit - Historical Component Planning
+
+> Historical planning document. The current component API is documented in
+> `COMPONENTS.md` and the exported TypeScript prop types.
 
 ## 📖 **API Design Principles**
 

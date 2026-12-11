@@ -16,7 +16,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import type { HTMLMotionProps } from 'framer-motion';
 import './Toggle.scss';
 
-interface ToggleProps
+export interface ToggleProps
   extends Omit<
     HTMLMotionProps<'button'>,
     'children' | 'onChange' | 'onToggle' | 'ref' | 'size'

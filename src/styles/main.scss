@@ -224,6 +224,13 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .new-badge::before {
+    animation: none;
+    left: 0;
+  }
+}
+
 // Motion philosophy section
 .motion-philosophy {
   text-align: center;

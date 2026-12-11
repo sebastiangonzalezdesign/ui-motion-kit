@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useReducedMotionPreference } from '../../../utils/motion';
 import './IconButton.scss';
 
-interface IconButtonProps {
+export interface IconButtonProps {
   icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
   onClick?: () => void;
   size?: 'sm' | 'md' | 'lg';

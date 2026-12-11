@@ -1,4 +1,7 @@
-# 📊 Progress Summary - Motion UI Kit Pro
+# Progress Summary - Historical Notes
+
+> Historical status report. It is not the current release validation or feature
+> inventory.
 
 ## � **Experience System Revolution** _(September 2025)_
 

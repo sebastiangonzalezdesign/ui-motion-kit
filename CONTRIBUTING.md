@@ -1,10 +1,10 @@
-# Contributing to Motion UI Kit Pro
+# Contributing to Motion UI Kit Free
 
 Thanks for your interest in contributing! 🎉
 
 We welcome bug fixes, improvements, and new ideas. To keep things simple and consistent, please follow these guidelines:
 
-## � Project Structure
+## Project Structure
 
 Our codebase follows a clear architecture:
 
@@ -17,7 +17,7 @@ Our codebase follows a clear architecture:
   - `components/` — Demo-specific components
   - `pages/` — Demo site pages
 
-## �💻 Pull Requests
+## Pull Requests
 
 - Keep PRs small and focused — one visual or functional change per PR.
 - Always run `npm run format` before submitting to ensure code style consistency.
@@ -96,7 +96,8 @@ Our sophisticated token system uses a centralized theme configuration approach w
 ## ✅ Checklist before submitting
 
 - Code compiles (`npm run build`)
-- Tests pass (`npm test`)
+- TypeScript passes (`npx tsc -b --pretty false`)
+- Tests pass (`npm test -- --run`)
 - No linting or formatting errors
 - Component placed in correct directory
 - Follows established patterns
@@ -104,4 +105,4 @@ Our sophisticated token system uses a centralized theme configuration approach w
 
 ---
 
-Thanks for helping improve **Motion UI Kit Pro**! 🚀
+Thanks for helping improve **Motion UI Kit Free**! 🚀

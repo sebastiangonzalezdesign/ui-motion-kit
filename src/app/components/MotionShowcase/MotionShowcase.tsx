@@ -2,9 +2,11 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Card, Button } from '../../../components/primitives';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './MotionShowcase.scss';
 
 const MotionShowcase = () => {
+  const shouldReduceMotion = useReducedMotionPreference();
   const motionTokens = [
     { name: '--motion-fast', duration: 150, description: 'Quick feedback' },
     { name: '--motion-normal', duration: 300, description: 'Standard transitions' },
@@ -32,16 +34,16 @@ const MotionShowcase = () => {
   return (
     <motion.section
       className="motion-showcase"
-      initial={{ opacity: 0, y: 30 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
       viewport={{ once: true }}
     >
       <div className="motion-showcase-content">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.2 }}
           viewport={{ once: true }}
           className="section-header"
         >
@@ -53,9 +55,9 @@ const MotionShowcase = () => {
 
         {/* Duration Tokens */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.4 }}
           viewport={{ once: true }}
           className="duration-tokens-section"
         >
@@ -70,9 +72,12 @@ const MotionShowcase = () => {
                   </div>
                   <p className="token-description">{token.description}</p>
                   <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    transition={{ duration: token.duration / 1000, ease: 'easeOut' }}
+                    whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : token.duration / 1000,
+                      ease: 'easeOut',
+                    }}
                     className="duration-demo"
                     style={{
                       background: `linear-gradient(45deg, hsl(${220 + index * 30}, 70%, 60%), hsl(${240 + index * 30}, 70%, 70%))`,
@@ -88,9 +93,9 @@ const MotionShowcase = () => {
 
         {/* Easing Tokens */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.6 }}
           viewport={{ once: true }}
           className="easing-tokens-section"
         >
@@ -105,9 +110,9 @@ const MotionShowcase = () => {
                   <p className="token-description">{token.description}</p>
                   <div className="easing-demo-container">
                     <motion.div
-                      whileHover={{ x: 40 }}
+                      whileHover={shouldReduceMotion ? undefined : { x: 40 }}
                       transition={{
-                        duration: 0.6,
+                        duration: shouldReduceMotion ? 0 : 0.6,
                         ease:
                           token.curve === 'cubic-bezier(0.34, 1.56, 0.64, 1)'
                             ? [0.34, 1.56, 0.64, 1]
@@ -132,9 +137,9 @@ const MotionShowcase = () => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.8 }}
           viewport={{ once: true }}
           className="motion-cta-section"
         >

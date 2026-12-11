@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Card, Button, Spinner } from '../../../components/primitives';
 import { Hero, CodePreview } from '../../components';
 import { Breadcrumb } from '../../../components/navigation';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './loaders.scss';
 
 const LoadersPage: React.FC = () => {
@@ -10,6 +11,7 @@ const LoadersPage: React.FC = () => {
   const [spinnerSize, setSpinnerSize] = useState<'sm' | 'md' | 'lg'>('md');
   const [showSpinnerDemo, setShowSpinnerDemo] = useState(true);
   const [isCardLoading, setIsCardLoading] = useState(true);
+  const shouldReduceMotion = useReducedMotionPreference();
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -33,7 +35,7 @@ const LoadersPage: React.FC = () => {
     <motion.div
       className="loading-states-page"
       variants={containerVariants}
-      initial="hidden"
+      initial={shouldReduceMotion ? false : 'hidden'}
       animate="visible"
     >
       <Breadcrumb />

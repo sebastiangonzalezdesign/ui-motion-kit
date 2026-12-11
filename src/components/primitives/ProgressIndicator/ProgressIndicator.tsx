@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import './ProgressIndicator.scss';
 
-interface ProgressIndicatorProps {
+export interface ProgressIndicatorProps {
   value: number; // 0-100
   type?: 'linear' | 'circular' | 'stepped';
   size?: 'sm' | 'md' | 'lg';

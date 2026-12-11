@@ -4,6 +4,7 @@ import { Card, Button } from '../../components/primitives';
 import { Hero, MotionShowcase } from '../components';
 import ProBadge from '../../components/ProBadge';
 import { featureFlags, getProCTAText, getProCTALink } from '../../utils/featureFlags';
+import { useReducedMotionPreference } from '../../utils/motion';
 import {
   CursorArrowRaysIcon,
   RectangleStackIcon,
@@ -16,10 +17,12 @@ import { HeartIcon } from '@heroicons/react/24/solid';
 import './Home.scss';
 
 const Home = () => {
+  const shouldReduceMotion = useReducedMotionPreference();
+
   return (
     <main className="home page">
       <Hero
-        headline="Motion UI Kit Pro v1.0"
+        headline="Motion UI Kit Free v1.0"
         description="Context-aware components, motion-first tokens, and adaptive UI patterns — with interactive docs and examples."
         backgroundColor="brand-gradient"
         borderRadius="lg"
@@ -27,18 +30,18 @@ const Home = () => {
         actions={
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 17 }}
             >
               <Link to="/examples/buttons" style={{ color: 'inherit', textDecoration: 'none' }}>
                 <Button size="md">Explore Components</Button>
               </Link>
             </motion.div>
             <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 17 }}
             >
               <Link to="/docs" style={{ color: 'inherit', textDecoration: 'none' }}>
                 <Button size="md" variant="outline">
@@ -53,16 +56,16 @@ const Home = () => {
       {/* Motion-First Philosophy Section */}
       <motion.section
         className="motion-philosophy"
-        initial={{ opacity: 0, y: 30 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: 'easeOut' }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: 'easeOut' }}
         viewport={{ once: true }}
       >
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.2 }}
           viewport={{ once: true }}
         >
           <h2 className="text-heading-xl">Motion as a First-Class Design Token</h2>
@@ -77,34 +80,34 @@ const Home = () => {
         <div className="motion-demo-chips">
           <motion.div
             className="motion-demo-chip"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.1, ease: 'easeOut' }}
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.1 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.1, ease: 'easeOut' }}
           >
             motion-fast (150ms)
           </motion.div>
           <motion.div
             className="motion-demo-chip"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.1 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease: 'easeInOut' }}
           >
             motion-normal (300ms)
           </motion.div>
           <motion.div
             className="motion-demo-chip"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.1 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 17 }}
           >
             ease-spring
           </motion.div>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.6 }}
           viewport={{ once: true }}
         >
           <Link to="/docs/design-tokens" style={{ color: 'inherit', textDecoration: 'none' }}>
@@ -116,9 +119,9 @@ const Home = () => {
       {/* Features Section */}
       <motion.div
         className="features-header"
-        initial={{ opacity: 0, y: 30 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
         viewport={{ once: true }}
       >
         <h2 className="text-heading-xl">Revolutionary Experience System</h2>
@@ -130,9 +133,9 @@ const Home = () => {
 
       <section className="feature-cards-grid grid grid-3">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut', delay: 0.2 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut', delay: shouldReduceMotion ? 0 : 0.2 }}
           viewport={{ once: true }}
         >
           <Card variant="icon" icon={CursorArrowRaysIcon}>
@@ -147,9 +150,9 @@ const Home = () => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut', delay: 0.4 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut', delay: shouldReduceMotion ? 0 : 0.4 }}
           viewport={{ once: true }}
         >
           <Card variant="icon" icon={RectangleStackIcon}>
@@ -164,9 +167,9 @@ const Home = () => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut', delay: 0.6 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut', delay: shouldReduceMotion ? 0 : 0.6 }}
           viewport={{ once: true }}
         >
           <Card variant="icon" icon={Squares2X2Icon}>
@@ -181,9 +184,9 @@ const Home = () => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut', delay: 0.8 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut', delay: shouldReduceMotion ? 0 : 0.8 }}
           viewport={{ once: true }}
         >
           <Card variant="icon" icon={SparklesIcon}>
@@ -208,9 +211,9 @@ const Home = () => {
 
       <motion.section
         className="roadmap-preview"
-        initial={{ opacity: 0, y: 30 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
         viewport={{ once: true }}
       >
         <div className="section-header">
@@ -246,8 +249,8 @@ const Home = () => {
         </div>
         <motion.div
           className="roadmap-cta"
-          whileHover={{ scale: 1.02 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+          whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+          transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 17 }}
         >
           <Link to="/docs/changelog" style={{ color: 'inherit', textDecoration: 'none' }}>
             <Button variant="outline" icon={<ArrowRightIcon />}>
@@ -259,9 +262,9 @@ const Home = () => {
 
       <motion.section
         className="upgrade-cta"
-        initial={{ opacity: 0, y: 30 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
         viewport={{ once: true }}
       >
         <h2 className="text-heading-lg">Want Premium Templates & Advanced Features?</h2>
@@ -270,9 +273,9 @@ const Home = () => {
           support.
         </p>
         <motion.div
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+          whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+          transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 17 }}
         >
           <a
             href={getProCTALink()}
@@ -296,9 +299,9 @@ const Home = () => {
       {featureFlags.enableProFeatures && (
         <motion.section
           className="pro-features"
-          initial={{ opacity: 0, y: 30 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
           viewport={{ once: true }}
         >
           <h2 className="text-heading-lg">
@@ -316,9 +319,9 @@ const Home = () => {
 
       <motion.section
         className="github-cta"
-        initial={{ opacity: 0, y: 30 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: 'easeOut' }}
         viewport={{ once: true }}
       >
         <h3>Open Source & Community Driven</h3>
@@ -332,8 +335,8 @@ const Home = () => {
         </p>
         <motion.div
           className="github-button"
-          whileHover={{ scale: 1.02 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+          whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+          transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 17 }}
         >
           <a
             href="https://github.com/sebastiangonzalezdesign/ui-motion-kit"

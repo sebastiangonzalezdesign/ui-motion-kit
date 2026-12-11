@@ -5,7 +5,7 @@ import { CheckIcon } from '@heroicons/react/24/outline';
 import { useReducedMotionPreference } from '../../../utils/motion';
 import './Checkbox.scss';
 
-interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
+export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   label?: string;
   description?: string;
   error?: string;

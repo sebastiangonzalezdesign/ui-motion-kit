@@ -1,4 +1,7 @@
-# Motion UI Kit Pro - Strategic Development Roadmap
+# Motion UI Kit - Historical Roadmap
+
+> Historical planning document. Dates, commercial milestones and future commitments are
+> not current Free release guarantees.
 
 > **Purpose:** Long-term strategic planning with phases, timelines, and future vision  
 > **Focus:** What we're building next and when  

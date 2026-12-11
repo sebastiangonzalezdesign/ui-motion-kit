@@ -1,4 +1,7 @@
-# Motion UI Kit Pro - Deployment Strategy
+# Motion UI Kit - Historical Deployment Planning
+
+> Historical planning document. It includes earlier commercial packaging ideas and is
+> not the current public Free release process.
 
 ## 🚀 **Immediate Action Plan**
 

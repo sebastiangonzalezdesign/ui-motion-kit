@@ -36,7 +36,7 @@ const Changelog = () => {
       date: '2025-09-14',
       type: 'major',
       description:
-        'Initial release of Motion UI Kit Pro with comprehensive component library and design system.',
+        'Initial release of Motion UI Kit Free with the public component library and design system.',
       changes: [
         {
           category: 'added',
@@ -131,7 +131,7 @@ const Changelog = () => {
 
       <Hero
         headline="Changelog & Roadmap"
-        description="Track our development journey and see what's coming next. Follow new features, improvements, and the evolution of Motion UI Kit Pro."
+        description="Track the public Free release journey, component improvements, and current development roadmap."
         backgroundColor="brand-medium"
         borderRadius="lg"
         size="md"

@@ -11,6 +11,13 @@
     margin-bottom: $space-8;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .motion-element,
+    .new-badge::before {
+      animation: none;
+    }
+  }
+
   // Card header with icon styles
   .card-header-with-icon {
     display: flex;

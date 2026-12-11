@@ -1,4 +1,7 @@
-# Motion UI Kit Pro - Current Status & Implementation Guide
+# Motion UI Kit - Historical Status & Planning Notes
+
+> Historical planning document. For the current Free release, use the root README,
+> Component Reference, tests and source implementation.
 
 > **Purpose:** Comprehensive inventory of functional components and immediate next steps  
 > **Focus:** What's working now, what's ready to use, and what's coming next  

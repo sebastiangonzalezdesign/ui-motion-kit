@@ -24,6 +24,15 @@ import type { SmartButtonProps } from '../components/primitives/SmartButton/Smar
 import type { SmartButtonProps as LegacySmartButtonProps } from '../components/SmartButton/SmartButton';
 import type { ModalProps } from '../components/feedback/Modal/Modal';
 import type { ModalProps as LegacyModalProps } from '../components/feedback/Modal';
+import type {
+  ButtonProps,
+  CheckboxProps,
+  InputProps,
+  SelectOption,
+  SelectProps,
+  SmartButtonProps as PublicSmartButtonProps,
+  ToggleProps,
+} from '../components/primitives';
 
 describe('structural compatibility exports', () => {
   it('uses canonical and legacy Breadcrumb imports with path and href precedence', () => {
@@ -90,5 +99,24 @@ describe('structural compatibility exports', () => {
     expect(LegacyModal).toBe(NamedLegacyModal);
     expect(LegacyModal).toBe(CanonicalModal);
     expect(legacyProps).toBe(props);
+  });
+
+  it('exports the core primitive prop types from the public barrel', () => {
+    const option: SelectOption = { value: 'free', label: 'Free' };
+    const buttonProps: ButtonProps = { children: 'Save' };
+    const checkboxProps: CheckboxProps = { label: 'Accept' };
+    const inputProps: InputProps = { label: 'Email' };
+    const selectProps: SelectProps = { label: 'Plan', options: [option] };
+    const toggleProps: ToggleProps = { label: 'Enabled' };
+    const smartButtonProps: PublicSmartButtonProps = { children: 'Continue' };
+
+    expect([
+      buttonProps,
+      checkboxProps,
+      inputProps,
+      selectProps,
+      toggleProps,
+      smartButtonProps,
+    ]).toHaveLength(6);
   });
 });

@@ -1,4 +1,7 @@
-# Experience System - Complete Implementation Guide
+# Experience System - Historical Implementation Notes
+
+> Historical implementation notes. Confirm current APIs against `COMPONENTS.md`, the
+> source exports and tests.
 
 ## 🌟 Overview
 

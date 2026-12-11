@@ -4,7 +4,7 @@ import './Welcome.scss';
 // Create a simple Welcome component
 const WelcomeComponent = () => (
   <div className="welcome-container">
-    <h1 className="welcome-title">🚀 Motion UI Kit Pro</h1>
+    <h1 className="welcome-title">Motion UI Kit Free</h1>
 
     <p className="welcome-subtitle">
       A premium UI component library with sophisticated animations and comprehensive design system.

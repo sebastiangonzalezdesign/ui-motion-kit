@@ -4,7 +4,7 @@ import type { HTMLMotionProps } from 'framer-motion';
 import { useReducedMotionPreference } from '../../../utils/motion';
 import './Button.scss';
 
-interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children' | 'size'> {
+export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children' | 'size'> {
   children: React.ReactNode;
   size?: 'sm' | 'md' | 'lg';
   icon?: React.ReactNode;

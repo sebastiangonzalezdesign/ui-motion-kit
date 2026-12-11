@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './CopyButton.scss';
 
-interface CopyButtonProps {
+export interface CopyButtonProps {
   text: string;
   className?: string;
   size?: 'sm' | 'md';

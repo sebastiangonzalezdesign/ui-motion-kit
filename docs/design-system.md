@@ -1,4 +1,7 @@
-# Motion UI Kit Pro - Design System
+# Motion UI Kit - Historical Design-System Notes
+
+> Historical planning document. Use `DESIGN_TOKENS.md` and the source foundation for
+> current token behavior.
 
 ## 🎨 **Design Philosophy**
 
@@ -6,7 +9,7 @@ Motion UI Kit Pro is built on the principle of **progressive enhancement** with 
 
 - **Semantic tokens** with CSS custom properties for runtime theming
 - **Separation of concerns** - raw colors, semantic meaning, and utility functions properly organized
-- **Accessibility first** - WCAG 2.1 AA compliance with `prefers-reduced-motion` support
+- **Accessibility efforts** - Keyboard, semantic and reduced-motion behavior with targeted tests; no blanket WCAG conformance claim
 - **Performance optimized** - animations and interactions designed for 60fps
 - **Scalability** through systematic design patterns and modular architecture
 - **Developer experience** - comprehensive tooling and clear documentation

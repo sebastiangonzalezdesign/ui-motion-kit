@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import './Spinner.scss';
 
-interface SpinnerProps {
+export interface SpinnerProps {
   size?: 'sm' | 'md' | 'lg';
 }
 

@@ -536,30 +536,27 @@ function LearningComponent() {
                     <h3>Installation</h3>
                   </div>
                   <p>
-                    Motion UI Kit is currently in development. Installation via npm will be
-                    available soon:
+                    Motion UI Kit Free is distributed as a public source repository:
                   </p>
                   <CodePreview
-                    title="Future Package Installation"
+                    title="Source Repository Installation"
                     preview={
                       <div className="installation-preview">
                         <div className="future-feature-notice">
-                          <span className="coming-soon-badge">Coming Soon</span>
                           <p>
-                            NPM package installation will be available in the next release. For now,
-                            explore the components and copy the code you need from the examples.
+                            Clone the repository, install the locked dependencies with npm, and
+                            use the public component barrels.
                           </p>
                         </div>
                       </div>
                     }
-                    code={`# Future installation (coming soon)
-npm install @motion-ui/kit
+                    code={`git clone https://github.com/sebastiangonzalezdesign/ui-motion-kit.git
+cd ui-motion-kit
+npm ci
+npm run dev
 
-# Or with yarn
-yarn add @motion-ui/kit
-
-# Current approach: Copy component code from examples
-# Visit /components to see all available components`}
+# Components are source-exported from src/components
+import { Button } from './src/components/primitives';`}
                   />
                 </Card>
 

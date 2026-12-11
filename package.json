@@ -1,6 +1,6 @@
 {
   "name": "ui-motion-kit",
-  "private": false,
+  "private": true,
   "version": "1.0.0",
   "type": "module",
   "description": "Open-source UI component library with sophisticated animations and comprehensive design system",
@@ -16,13 +16,9 @@
   ],
   "scripts": {
     "dev": "vite",
-    "dev:pro": "cp .env.pro .env.local && vite",
     "build": "tsc -b && vite build",
-    "build:free": "cp .env.example .env.local && tsc -b && vite build",
-    "build:pro": "cp .env.pro .env.local && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "preview:pro": "npm run build:pro && vite preview",
     "format": "prettier --write .",
     "test": "vitest",
     "storybook": "storybook dev -p 6006",
@@ -61,5 +57,9 @@
     "typescript-eslint": "8.39.1",
     "vite": "7.1.2",
     "vitest": "1.0.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0",
+    "npm": ">=10"
   }
 }

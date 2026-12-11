@@ -136,4 +136,5 @@ The component uses semantic CSS classes that integrate with the design system:
 
 ---
 
-> **Note**: This component is designed to work seamlessly with the Motion UI Kit Pro navigation system and automatically adapts to your application's routing structure.
+> **Note**: This component is designed for the MUIK Free navigation structure and
+> adapts to the current application's routing structure.

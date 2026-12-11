@@ -2,7 +2,7 @@ import { useState } from 'react';
 import CopyButton from '../CopyButton';
 import './ColorSwatch.scss';
 
-interface ColorSwatchProps {
+export interface ColorSwatchProps {
   color: string;
   name: string;
   value?: string;

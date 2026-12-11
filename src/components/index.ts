@@ -1,4 +1,4 @@
-// Motion UI Kit Pro - Component Exports
+// Motion UI Kit Free - Component Exports
 
 // Primitive Components
 export * from './primitives';

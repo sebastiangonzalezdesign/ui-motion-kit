@@ -9,7 +9,7 @@ export interface SearchableItem {
   [key: string]: unknown;
 }
 
-interface SearchInputProps {
+export interface SearchInputProps {
   placeholder?: string;
   onSearch?: (query: string) => void;
   onResults?: (results: SearchableItem[]) => void;

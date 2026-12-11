@@ -129,6 +129,11 @@ export const SmartButton: React.FC<SmartButtonProps> = ({
     ...(learningEnabled ? getPredictiveProps() : {}),
     ...adaptiveProps,
   };
+  const buttonProps: Partial<ButtonProps> & Record<string, unknown> = { ...finalProps };
+  delete buttonProps.motion;
+  delete buttonProps.showHints;
+  delete buttonProps.simplified;
+  delete buttonProps.layout;
 
   // Handle variant combinations for proper CSS class generation
   let buttonClass = `button button-${finalProps.size || 'md'}`;
@@ -154,7 +159,7 @@ export const SmartButton: React.FC<SmartButtonProps> = ({
 
   return (
     <div onMouseEnter={() => handleInteraction('hover')} onFocus={() => handleInteraction('focus')}>
-      <Button {...finalProps} className={buttonClass} onClick={enhancedOnClick}>
+      <Button {...buttonProps} className={buttonClass} onClick={enhancedOnClick}>
         {children}
       </Button>
     </div>
