@@ -15,35 +15,30 @@ vi.mock('../app/components', () => ({
   Footer: () => <footer>Footer</footer>,
 }));
 
-vi.mock('../app/pages', () => {
-  const Page = ({ name }: { name: string }) => <div>{name}</div>;
-  const routePages = {
-    Home: () => <Page name="Home page" />,
-    DesignTokens: () => <Page name="Design tokens" />,
-    Components: () => <Page name="Components" />,
-    Documentation: () => <Page name="Documentation" />,
-    Changelog: () => <Page name="Changelog" />,
-    Buttons: () => <Page name="Buttons" />,
-    Cards: () => <Page name="Cards" />,
-    Modals: () => <Page name="Modals" />,
-    ExperienceDemo: () => <Page name="Experience demo" />,
-    ConfirmationFlow: () => <Page name="Confirmation flow" />,
-    TabsPage: () => <Page name="Tabs page" />,
-    ToastPage: () => <Page name="Toast page" />,
-    CommandPalettePage: () => <Page name="Command palette" />,
-    DrawerPage: () => <Page name="Drawer page" />,
-    InputsPage: () => <Page name="Inputs page" />,
-    TogglesPage: () => <Page name="Toggles page" />,
-    NavbarPage: () => <Page name="Navbar page" />,
-    SidebarPage: () => <Page name="Sidebar page" />,
-    LoadersPage: () => <Page name="Loaders page" />,
-    MicroInteractionsPage: () => <Page name="Micro interactions" />,
-    PageTransitionsPage: () => <Page name="Page transitions" />,
-    BreadcrumbPage: () => <Page name="Breadcrumb page" />,
-  };
+const page = vi.hoisted(() => (name: string) => ({ default: () => <div>{name}</div> }));
 
-  return routePages;
-});
+vi.mock('../app/pages/Home', () => page('Home page'));
+vi.mock('../app/pages/docs/design-tokens', () => page('Design tokens'));
+vi.mock('../app/pages/docs/components', () => page('Components'));
+vi.mock('../app/pages/docs/documentation', () => page('Documentation'));
+vi.mock('../app/pages/docs/changelog', () => page('Changelog'));
+vi.mock('../app/pages/examples/Buttons', () => page('Buttons'));
+vi.mock('../app/pages/examples/Cards', () => page('Cards'));
+vi.mock('../app/pages/examples/Modals', () => page('Modals'));
+vi.mock('../app/pages/examples/ExperienceDemo', () => page('Experience demo'));
+vi.mock('../app/pages/examples/ConfirmationFlow', () => page('Confirmation flow'));
+vi.mock('../app/pages/examples/tabs', () => page('Tabs page'));
+vi.mock('../app/pages/examples/toast', () => page('Toast page'));
+vi.mock('../app/pages/examples/command-palette', () => page('Command palette'));
+vi.mock('../app/pages/examples/drawer', () => page('Drawer page'));
+vi.mock('../app/pages/examples/inputs', () => page('Inputs page'));
+vi.mock('../app/pages/examples/toggles', () => page('Toggles page'));
+vi.mock('../app/pages/examples/navbar', () => page('Navbar page'));
+vi.mock('../app/pages/examples/sidebar', () => page('Sidebar page'));
+vi.mock('../app/pages/examples/loaders', () => page('Loaders page'));
+vi.mock('../app/pages/examples/micro-interactions', () => page('Micro interactions'));
+vi.mock('../app/pages/examples/page-transitions', () => page('Page transitions'));
+vi.mock('../app/pages/examples/breadcrumb', () => page('Breadcrumb page'));
 
 afterEach(() => {
   vi.mocked(useReducedMotion).mockReturnValue(false);
@@ -127,7 +122,7 @@ describe('route motion policy', () => {
     expect(screen.getByText('Home page')).toBe(originalContent);
   });
 
-  it('navigates and mounts the requested route without waiting for animation completion', () => {
+  it('navigates and mounts the requested route without waiting for animation completion', async () => {
     vi.mocked(useReducedMotion).mockReturnValue(true);
     render(
       <MemoryRouter initialEntries={['/']}>
@@ -137,7 +132,7 @@ describe('route motion policy', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Navigate to tabs' }));
-    expect(screen.getByText('Tabs page')).toBeInTheDocument();
+    expect(await screen.findByText('Tabs page')).toBeInTheDocument();
     expect(routeWrapper()).toHaveAttribute(
       'data-transition',
       JSON.stringify(reducedPageTransition)
