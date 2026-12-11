@@ -2,6 +2,7 @@ import { forwardRef, useId, useState } from 'react';
 import type { SelectHTMLAttributes } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './Select.scss';
 
 interface SelectOption {
@@ -56,6 +57,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
     const [uncontrolledHasValue, setUncontrolledHasValue] = useState(
       defaultValue !== undefined && String(defaultValue).length > 0
     );
+    const shouldReduceMotion = useReducedMotionPreference();
     const isControlled = value !== undefined;
     const hasValue = isControlled
       ? String(value).length > 0
@@ -154,10 +156,10 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
             <motion.div
               className="select__message"
               id={messageId}
-              initial={{ opacity: 0, y: -10 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
+              exit={shouldReduceMotion ? { opacity: 0, y: 0 } : { opacity: 0, y: -10 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
             >
               {error && (
                 <span className="select__error" role="alert">

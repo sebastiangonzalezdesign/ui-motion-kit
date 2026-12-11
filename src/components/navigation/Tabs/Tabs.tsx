@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './Tabs.scss';
 
 // Context for tabs state management
@@ -167,6 +168,7 @@ export const TabTrigger: React.FC<TabTriggerProps> = ({
   const { value: selectedValue, onValueChange, variant } = useTabsContext();
   const isSelected = selectedValue === value;
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const shouldReduceMotion = useReducedMotionPreference();
 
   const handleClick = () => {
     if (!disabled) {
@@ -196,11 +198,15 @@ export const TabTrigger: React.FC<TabTriggerProps> = ({
           className="tab-indicator"
           layoutId="tab-indicator"
           initial={false}
-          transition={{
-            type: 'spring',
-            stiffness: 500,
-            damping: 30,
-          }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : {
+                  type: 'spring',
+                  stiffness: 500,
+                  damping: 30,
+                }
+          }
         />
       )}
     </button>
@@ -224,6 +230,7 @@ export const TabContent: React.FC<TabContentProps> = ({
   const { value: selectedValue } = useTabsContext();
   const isSelected = selectedValue === value;
   const [hasBeenSelected, setHasBeenSelected] = useState(!lazy || isSelected);
+  const shouldReduceMotion = useReducedMotionPreference();
 
   useEffect(() => {
     if (isSelected && !hasBeenSelected) {
@@ -245,11 +252,11 @@ export const TabContent: React.FC<TabContentProps> = ({
           aria-labelledby={`tab-${value}`}
           data-state={isSelected ? 'active' : 'inactive'}
           className={`tab-content ${className}`}
-          initial={{ opacity: 0, y: 10 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
+          exit={shouldReduceMotion ? { opacity: 0, y: 0 } : { opacity: 0, y: -10 }}
           transition={{
-            duration: 0.2,
+            duration: shouldReduceMotion ? 0 : 0.2,
             ease: 'easeInOut',
           }}
         >

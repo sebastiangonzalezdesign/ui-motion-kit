@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Modal } from '../components/feedback';
 
 function ControlledModal() {
@@ -18,6 +19,10 @@ function ControlledModal() {
 }
 
 describe('Modal', () => {
+  afterEach(() => {
+    vi.mocked(useReducedMotion).mockReturnValue(false);
+  });
+
   it('does not render when closed', () => {
     render(
       <Modal isOpen={false} onClose={vi.fn()}>
@@ -194,5 +199,26 @@ describe('Modal', () => {
     expect(opener).toHaveFocus();
     opener.remove();
     document.body.style.overflow = '';
+  });
+
+  it('removes entrance and exit travel for reduced motion', () => {
+    vi.mocked(useReducedMotion).mockReturnValue(true);
+    render(
+      <Modal isOpen onClose={vi.fn()}>
+        <button>Immediate action</button>
+      </Modal>
+    );
+
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveAttribute('data-initial', 'false');
+    expect(dialog).toHaveAttribute(
+      'data-transition',
+      JSON.stringify({ duration: 0 })
+    );
+    expect(dialog).toHaveAttribute(
+      'data-exit',
+      JSON.stringify({ y: 0, opacity: 0 })
+    );
+    expect(screen.getByRole('button', { name: 'Immediate action' })).toHaveFocus();
   });
 });

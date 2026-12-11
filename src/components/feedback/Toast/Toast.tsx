@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useCallback, useReducer } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../../primitives';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './Toast.scss';
 
 // Toast Types
@@ -249,6 +250,8 @@ interface ToastItemProps {
 }
 
 const ToastItem: React.FC<ToastItemProps> = ({ toast, onDismiss }) => {
+  const shouldReduceMotion = useReducedMotionPreference();
+
   const getIcon = () => {
     switch (toast.type) {
       case 'success':
@@ -298,10 +301,14 @@ const ToastItem: React.FC<ToastItemProps> = ({ toast, onDismiss }) => {
 
   return (
     <motion.div
-      layout
-      initial={{ opacity: 0, y: -50, scale: 0.3 }}
+      layout={!shouldReduceMotion}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: -50, scale: 0.3 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.5, transition: { duration: 0.2 } }}
+      exit={
+        shouldReduceMotion
+          ? { opacity: 0, y: 0, scale: 1, transition: { duration: 0 } }
+          : { opacity: 0, scale: 0.5, transition: { duration: 0.2 } }
+      }
       className={`toast toast--${toast.type}`}
       role="alert"
       aria-live="polite"

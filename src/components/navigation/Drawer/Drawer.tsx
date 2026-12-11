@@ -1,8 +1,9 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import type { PanInfo } from 'framer-motion';
 import { XMarkIcon } from '@heroicons/react/24/outline';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './Drawer.scss';
 
 export type DrawerDirection = 'left' | 'right' | 'top' | 'bottom';
@@ -89,7 +90,7 @@ export const Drawer: React.FC<DrawerProps> = ({
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const generatedId = useId();
   const titleId = `${generatedId}-title`;
-  const shouldReduceMotion = useReducedMotion() ?? false;
+  const shouldReduceMotion = useReducedMotionPreference();
   const labelledBy =
     ariaLabelledBy || (title ? titleId : undefined);
   const accessibleLabel = labelledBy ? undefined : (ariaLabel ?? 'Drawer');
@@ -292,7 +293,7 @@ export const Drawer: React.FC<DrawerProps> = ({
       <motion.div
         className={`drawer__backdrop ${backdropClassName}`}
         variants={backdropVariants}
-        initial="hidden"
+        initial={shouldReduceMotion ? false : 'hidden'}
         animate="visible"
         exit="exit"
         transition={transition}
@@ -307,7 +308,7 @@ export const Drawer: React.FC<DrawerProps> = ({
           className={`drawer drawer--${direction} drawer--${size} ${className}`}
           style={{ ...getDrawerStyle(), ...getDrawerPosition(), ...style }}
           variants={getDrawerVariants()}
-          initial="hidden"
+          initial={shouldReduceMotion ? false : 'hidden'}
           animate="visible"
           exit="exit"
           transition={transition}

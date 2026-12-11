@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import {
   MagnifyingGlassIcon,
   XMarkIcon,
@@ -128,7 +129,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
-  const shouldReduceMotion = useReducedMotion() ?? false;
+  const shouldReduceMotion = useReducedMotionPreference();
   const isControlled = isOpen !== undefined;
   const open = isOpen ?? uncontrolledOpen;
   const onCloseRef = useRef(onClose);
@@ -310,6 +311,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         initial="hidden"
         animate="visible"
         exit="hidden"
+        transition={shouldReduceMotion ? { duration: 0 } : undefined}
         onClick={(event) => {
           if (event.target === event.currentTarget) requestClose();
         }}

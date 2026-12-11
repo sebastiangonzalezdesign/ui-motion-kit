@@ -1,5 +1,34 @@
+import { useSyncExternalStore } from 'react';
 import type { Variants } from 'framer-motion';
 import { easeInOut, useReducedMotion } from 'framer-motion';
+
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+
+const subscribeToReducedMotion = (onStoreChange: () => void) => {
+  if (typeof window === 'undefined' || !window.matchMedia) {
+    return () => undefined;
+  }
+
+  const mediaQuery = window.matchMedia(reducedMotionQuery);
+  mediaQuery.addEventListener('change', onStoreChange);
+  return () => mediaQuery.removeEventListener('change', onStoreChange);
+};
+
+const getReducedMotionSnapshot = () =>
+  typeof window !== 'undefined' &&
+  !!window.matchMedia &&
+  window.matchMedia(reducedMotionQuery).matches;
+
+export const useReducedMotionPreference = () => {
+  const framerPreference = useReducedMotion() ?? false;
+  const mediaPreference = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  );
+
+  return framerPreference || mediaPreference;
+};
 
 // Page transition variants
 export const pageVariants: Variants = {
@@ -45,7 +74,7 @@ export const reducedPageTransition = {
 };
 
 export const useRouteMotion = () => {
-  const shouldReduceMotion = useReducedMotion() ?? false;
+  const shouldReduceMotion = useReducedMotionPreference();
 
   return {
     initial: shouldReduceMotion ? (false as const) : ('initial' as const),

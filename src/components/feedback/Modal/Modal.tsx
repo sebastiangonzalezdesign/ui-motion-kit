@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useEffect, useRef } from 'react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import IconButton from '../../primitives/IconButton/IconButton';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import './Modal.scss';
 
 export interface ModalProps {
@@ -39,6 +40,7 @@ export const Modal: React.FC<ModalProps> = ({
   const modalRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
+  const shouldReduceMotion = useReducedMotionPreference();
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -121,9 +123,10 @@ export const Modal: React.FC<ModalProps> = ({
       {isOpen && (
         <motion.div
           className="modal-overlay"
-          initial={{ opacity: 0 }}
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
           onClick={handleBackdropClick}
         >
           <motion.div
@@ -135,10 +138,10 @@ export const Modal: React.FC<ModalProps> = ({
             aria-labelledby={ariaLabelledBy}
             aria-describedby={ariaDescribedBy}
             tabIndex={-1}
-            initial={{ y: 50, opacity: 0 }}
+            initial={shouldReduceMotion ? false : { y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 50, opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            exit={shouldReduceMotion ? { y: 0, opacity: 0 } : { y: 50, opacity: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
           >
             {children}
             <IconButton

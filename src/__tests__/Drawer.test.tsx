@@ -284,6 +284,11 @@ describe('Drawer', () => {
       'data-transition',
       JSON.stringify({ duration: 0 })
     );
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-initial', 'false');
+    expect(document.querySelector('.drawer__backdrop')).toHaveAttribute(
+      'data-initial',
+      'false'
+    );
   });
 
   it('preserves controlled callbacks and can disable gestures', () => {

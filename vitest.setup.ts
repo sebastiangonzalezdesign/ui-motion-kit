@@ -30,6 +30,7 @@ vi.mock('framer-motion', () => {
                 'dragConstraints',
                 'dragElastic',
                 'layout',
+                'layoutId',
                 'whileFocus',
                 'whileHover',
                 'whileInView',
@@ -50,7 +51,9 @@ vi.mock('framer-motion', () => {
                       ? 'false'
                       : typeof initial === 'string'
                         ? initial
-                        : undefined,
+                        : initial
+                          ? JSON.stringify(initial)
+                          : undefined,
                   'data-animate': animate
                     ? JSON.stringify(
                         typeof animate === 'string'
@@ -58,7 +61,14 @@ vi.mock('framer-motion', () => {
                           : animate
                       )
                     : undefined,
-                  'data-exit': typeof exit === 'string' ? exit : undefined,
+                  'data-exit':
+                    typeof exit === 'string'
+                      ? exit
+                      : exit
+                        ? JSON.stringify(exit)
+                        : undefined,
+                  'data-layout':
+                    typeof props.layout === 'boolean' ? String(props.layout) : undefined,
                   'data-transition': transition ? JSON.stringify(transition) : undefined,
                   'data-variants': variants ? JSON.stringify(variants) : undefined,
                   onDragEnd: onDragEnd

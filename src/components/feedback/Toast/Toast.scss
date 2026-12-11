@@ -285,6 +285,18 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .toast__progress {
+    animation: none;
+  }
+
+  .toast-enter-active,
+  .toast-exit-active {
+    transition: opacity 0ms ease-out;
+    transform: none;
+  }
+}
+
 // Stack limit indicator
 .toast-container::after {
   content: '';

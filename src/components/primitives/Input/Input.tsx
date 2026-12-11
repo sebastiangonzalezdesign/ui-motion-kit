@@ -1,6 +1,7 @@
 import { useState, forwardRef, useEffect } from 'react';
 import type { InputHTMLAttributes } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useReducedMotionPreference } from '../../../utils/motion';
 import {
   EyeIcon,
   EyeSlashIcon,
@@ -52,7 +53,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const [showPassword, setShowPassword] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
     const [hasValue, setHasValue] = useState(!!props.value || !!props.defaultValue);
-    const shouldReduceMotion = useReducedMotion() ?? false;
+    const shouldReduceMotion = useReducedMotionPreference();
 
     // Update hasValue when props.value changes (for controlled components)
     useEffect(() => {
@@ -218,10 +219,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           {(error || success || hint) && (
             <motion.div
               className="input__message"
-              initial={{ opacity: 0, y: -10 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
+              exit={shouldReduceMotion ? { opacity: 0, y: 0 } : { opacity: 0, y: -10 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
             >
               {error && <span className="input__error">{error}</span>}
               {success && !error && <span className="input__success">{success}</span>}
